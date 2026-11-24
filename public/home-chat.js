@@ -94,16 +94,16 @@ function buildRow(m){
   const text=h("div","cx-text");if(m.message)fill(text,m.message);else text.hidden=true;bub.append(text);
   const meta=h("div","cx-meta");const time=h("span","cx-time",t2(m.created_at));time.title=new Date(m.created_at).toLocaleString();
   const st=h("span","cx-st");const acts=h("span","cx-acts");meta.append(time,st,acts);
-  if(m.ai===true&&m.message){
+  if(m.message){
     const copy=h("button","cx-ai-copy","Copy");
-    copy.type="button";copy.setAttribute("aria-label","Copy AI reply");
+    copy.type="button";copy.setAttribute("aria-label","Copy message");
     copy.addEventListener("click",async e=>{
       e.stopPropagation();
       try{
         await navigator.clipboard.writeText(m.message);
-        toast("AI reply copied");
+        toast("Message copied");
       }catch{
-        toast("Couldn't copy. You can select the reply text.");
+        toast("Couldn't copy. You can select the message text.");
       }
     });
     meta.append(copy);
