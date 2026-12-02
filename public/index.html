@@ -299,6 +299,20 @@ body { color:var(--world-ink); background:#070809 !important; }
 .uf-wordstorm .uf-energy-halo{position:absolute;left:50%;top:45%;width:220px;height:220px;border:1px solid #c468f933;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 80px #9d20e422,inset 0 0 60px #ab2bd422;pointer-events:none;z-index:0}
 @media(prefers-reduced-motion:reduce){.uf-wordstorm .uf-rise{animation:none}.uf-wordstorm .uf-happy-word{transition:none;transform:none}.uf-wordstorm canvas{display:none}}
 </style>
+<style id="charcoal-refinement">
+:root{--world-ice:#d1b9f4;--world-edge:#3c3d46}
+.deep-hero.world-hero{background:radial-gradient(ellipse at 82% 15%,#b9a0e31c,transparent 55%),linear-gradient(130deg,#24252b,#101115 62%,#0a0b0e)!important;border-color:#85818f59!important;box-shadow:inset 0 1px 0 #ffffff26,0 22px 55px #0007!important}
+.world-hero::before{background:repeating-linear-gradient(125deg,transparent 0 48px,#a4a0b00d 49px 50px);mask-image:linear-gradient(110deg,transparent 25%,#000)}
+.world-hero .world-hero-title{font-size:clamp(48px,9vw,132px);line-height:.92;letter-spacing:-.064em;overflow-wrap:normal}
+.deep-hero .world-hero-title span{color:#d6c4f0!important;text-shadow:none}
+.world-hero-kicker{color:#c5bfd0;font:600 11px/1.4 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:0 0 16px}
+.deep-nav{background:linear-gradient(110deg,#1a1b20,#101114)!important}
+.cx-card,.world-card,.corner-card,.media-entry-card,.deeplist-stats,.public-moments,.activity-panel{border-color:#ffffff24!important;background:radial-gradient(ellipse at 100% 0%,#b9a0e30c,transparent 60%),linear-gradient(145deg,#202126,#0e0f12 82%)!important;box-shadow:inset 0 1px 0 #ffffff12,0 12px 30px #0004!important}
+.deep-social-link,.corner-card,.media-entry-card,.world-button,.cx-send{transition:border-color .18s ease,transform .18s ease,background-color .18s ease}
+@media(hover:hover) and (pointer:fine){.deep-social-link:hover,.corner-card:hover,.media-entry-card:hover{border-color:#d1b9f478!important;transform:translateY(-2px)}}
+@media(max-width:540px){.deep-hero.world-hero{padding:24px;min-height:270px}.world-hero .world-hero-title{font-size:clamp(38px,11.5vw,62px)}.world-hero-kicker{font-size:10px;letter-spacing:.17em}}
+@media(prefers-reduced-motion:reduce){.deep-social-link,.corner-card,.media-entry-card,.world-button,.cx-send{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body data-world-motion="premium">
 <div class="geometric-background" aria-hidden="true"></div><canvas class="holiday-snow" aria-hidden="true"></canvas><noscript><style>.player-skeleton{display:none}.lfm{min-height:180px}</style></noscript><a class="skip-link" href="#mainContent">Skip to content</a>
@@ -306,7 +320,7 @@ body { color:var(--world-ink); background:#070809 !important; }
 <main class="wrap" id="mainContent">
 <nav aria-label="Main navigation" class="deep-nav"><a aria-label="Inside Deep’s World home" class="deep-brand" href="/">deep<span>.</span></a><div><a href="#cxChat">Chat</a><a href="#deepExplore">Explore</a></div></nav>
 <header class="deep-hero world-hero">
-  <h1 class="world-hero-title">Inside Deeps <span>World</span></h1>
+  <div><p class="world-hero-kicker">Personal archive / 2026</p><h1 class="world-hero-title">Inside Deep’s <span>World</span></h1></div>
 </header>
 <style>
 #cxChat #cxMentionSpideyAI{background:repeating-conic-gradient(from 12deg at 96% 50%,#c6daff15 0 1deg,transparent 1deg 22deg),linear-gradient(110deg,#522039,#152545);border:1px solid #f678894f}
@@ -316,8 +330,6 @@ body { color:var(--world-ink); background:#070809 !important; }
 .cx-spidey-mask::before,.cx-spidey-mask::after{content:"";position:absolute;top:38%;width:34%;height:32%;background:#f6f8ff;border:2px solid #22192c}
 .cx-spidey-mask::before{left:8%;transform:skewY(24deg);border-radius:14% 60% 40% 70%}
 .cx-spidey-mask::after{right:8%;transform:skewY(-24deg);border-radius:60% 14% 70% 40%}
-#cxChat .cx-spidey-hello{position:absolute;z-index:9;right:8px;bottom:calc(100% + 9px);color:#ffdde5;background:#342042;border:1px solid #fb839c77;border-radius:14px;padding:5px 10px;font-size:11px;pointer-events:none}
-#cxChat .cx-spidey-hello:empty{display:none}
 #cxChat .cx-mentions:not([hidden]){z-index:10}
 #cxChat .cx-spidey-hint{margin-right:auto;color:#c4b9d8;font-size:11px}
 #cxChat .cx-spidey-reply .cx-ai-badge{color:#ffd5dc;background:#8d234d55;border-color:#fd77976b}
@@ -344,9 +356,9 @@ body { color:var(--world-ink); background:#070809 !important; }
 </div>
 <div class="cx-reply" hidden="" id="cxReply"><div class="cx-reply-text" id="cxReplyText"></div><button aria-label="Cancel reply" class="cx-x" id="cxReplyX" type="button">×</button></div>
 <div class="cx-prev" hidden="" id="cxPrev"><img alt="" id="cxPrevImg"/><div class="cx-prev-name" id="cxPrevName"></div><button aria-label="Remove image" class="cx-x" id="cxPrevX" type="button">×</button></div>
-<span id="spidey-dock-anchor" aria-hidden="true" style="display:block;height:1px"></span><button id="spidey-track" type="button" title="Add track to chat draft" hidden><strong></strong><small></small></button>
+<span id="now-playing-anchor" aria-hidden="true" style="display:block;height:1px"></span><button id="now-playing-share" type="button" title="Add track to chat draft" hidden><strong></strong><small></small></button>
 <div class="cx-composer">
-<span id="spideyHello" class="cx-spidey-hello" aria-live="polite"></span>
+
 <div class="cx-mentions" id="cxMentions" role="listbox" aria-label="Mention suggestions" hidden><button class="cx-mention-option" id="cxMentionDeepAI" type="button" role="option" aria-selected="true" tabindex="-1"><span class="cx-mention-avatar" aria-hidden="true">✦</span><span><strong>@deepAi <small>AI</small></strong><span>Ask the AI</span></span></button><button class="cx-mention-option" id="cxMentionSAI" data-ai-handle="S.Ai" type="button" role="option" tabindex="-1"><span class="cx-mention-avatar" aria-hidden="true">♡</span><span><strong>@S.Ai <small>AI</small></strong><span>Ask the AI</span></span></button><button class="cx-mention-option" id="cxMentionSpideyAI" data-ai-handle="SpideyAI" type="button" role="option" tabindex="-1"><span class="cx-mention-avatar cx-spidey-mask" aria-hidden="true"></span><span><strong>Spidey AI <small>@SpideyAI</small></strong><span>Ask Spidey AI</span></span></button></div>
 <form autocomplete="off" class="cx-form" id="cxForm">
 <button aria-label="Attach image" class="cx-attach" id="cxAttach" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"></path></svg></button>
@@ -584,744 +596,17 @@ syncInbox();
 </section></dialog>
 <script defer="" src="/home-thoughts.js"></script>
 
-<!-- Spider-Man scroll animation. Frames rendered from Swing to Land by Molon Modeler. -->
 <style>
-#spidey-grip,#spidey-catch-caption{position:fixed;left:0;top:0;z-index:8}
-#spidey-grip{width:36px;height:36px;border:0;background:transparent;padding:0;touch-action:none;cursor:grab}
-#spidey-grip::after,#spidey-trail button::after{content:"";display:block;width:8px;height:8px;margin:auto;border:1px solid #dcf6ff;border-radius:50%;background:#6094ab;box-shadow:0 0 8px #8fdfff}
-#spidey-grip:active{cursor:grabbing}
-#spidey-catch-caption{pointer-events:none;color:white;background:#17182c;border-radius:12px;padding:4px 9px;font-size:12px}
-#spidey-catch-caption:empty{display:none}
-#spidey-trail{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:8;display:flex;border-radius:16px;background:linear-gradient(5deg,transparent 48%,#99bed88c 50%,transparent 52%)}
-#spidey-trail button{width:24px;height:28px;padding:0;background:none;border:0;cursor:pointer}
-#spidey-trail button:nth-child(even){transform:translateY(3px)}
-#spidey-track{position:relative;display:grid;text-align:left;max-width:min(100%,330px);padding:6px 13px;margin:0 0 5px;border:1px solid #7194aa;border-radius:12px;color:#ecf6ff;cursor:pointer;background:linear-gradient(to right,#29374d var(--played,0%),#151c2d var(--played,0%));line-height:1.25}
-#spidey-track small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b6d6f3;background:linear-gradient(to right,#fff var(--glow,0%),#b6d6f3 var(--glow,0%));background-clip:text;-webkit-text-fill-color:transparent}
-#spidey-track.travelling{pointer-events:none;z-index:8}
-#spidey-trail[hidden],#spidey-grip[hidden],#spidey-track[hidden]{display:none}
+#now-playing-share{position:relative;display:grid;text-align:left;max-width:min(100%,330px);padding:6px 13px;margin:0 0 5px;border:1px solid #7194aa;border-radius:12px;color:#ecf6ff;cursor:pointer;background:linear-gradient(to right,#29374d var(--played,0%),#151c2d var(--played,0%));line-height:1.25}
+#now-playing-share small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b6d6f3;background:linear-gradient(to right,#fff var(--glow,0%),#b6d6f3 var(--glow,0%));background-clip:text;-webkit-text-fill-color:transparent}
+#now-playing-share[hidden]{display:none}
 </style>
-<nav id="spidey-trail" aria-label="Return to visited cards" hidden></nav>
-<button type="button" id="spidey-grip" aria-label="Catch the web" hidden></button>
-<span id="spidey-catch-caption" role="status"></span>
-<canvas id="deep-spider-swing" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:6"></canvas>
-<canvas id="deep-spider-sprite" aria-hidden="true" hidden style="position:fixed;top:0;left:0;z-index:7;pointer-events:none;will-change:transform"></canvas>
 <script>
-(()=>{
-
-const canvas = document.getElementById('deep-spider-swing');
-const pen = canvas?.getContext('2d');
-if(!canvas || !pen) return;
-const sprite=document.getElementById('deep-spider-sprite');
-const spritePen=sprite.getContext('2d');
-if(!spritePen)return;
-const spriteWidth=244, spriteHeight=324, spriteOriginY=126;
-const touch=matchMedia('(pointer: coarse)').matches;
-if(!touch)sprite.style.filter='drop-shadow(4px 7px 2px #020916a0)';
-let spriteKey='',spriteX,spriteY;
-const cards = [...document.querySelectorAll(
-  '#cxChat, #lfm, #deeplistStats, .media-entry, #memoryFilm, #publicThoughts, #music .song-player, #music .public-video-player'
-)];
-if(cards.length<2) return;
-const demonstration = cards.filter(card=>!card.hidden);
-demonstration.forEach((card,index)=>{
-  if(getComputedStyle(card).position==='static') card.classList.add('deep-web-surface');
-  const decoration=document.createElement('span');
-  decoration.className='deep-web-decoration'+(index%2?' right':'');
-  decoration.setAttribute('aria-hidden','true');
-  card.append(decoration);
-});
-let move=null, lastAnchor=-1, nextMove=0, patrolTimer;
-let previousBounds=null;
-let bounds=null;
-let web=null;
-const fallingWebs=[];
-const webPile=[];
-const webParts=10;
-const holdTime=.24;
-let pageFloor=0;
-let hasCast=false;
-let hasLanded=false;
-let landingAnimation;
-let impact=null;
-let layoutFrame=0;
-let viewportTop=0;
-let surfaces=new Map();
-let routeGeometry;
-function measure(){
-  layoutFrame=0;
-  const top=window.scrollY;
-  const rows=demonstration.map((card,index)=>({box:card.getBoundingClientRect(),index}))
-    .filter(({box})=>box.width>0 && box.height>0);
-  const floor=document.documentElement.scrollHeight-8;
-  const geometry=[width,height,floor,...rows.flatMap(({box,index})=>
-    [index,box.left,box.top+top,box.width,box.height].map(Math.round))].join(':');
-  if(geometry===routeGeometry)return;
-  routeGeometry=geometry;
-  pageFloor=floor;
-  surfaces=new Map(rows.map(({box,index})=>[index,
-    {x:box.left,y:box.top+top,width:box.width,height:box.height}]));
-  requestDraw();
-}
-function scheduleMeasure(){
-  if(!layoutFrame) layoutFrame=requestAnimationFrame(measure);
-}
-function include(x,y,padding){
-  const next={l:x-padding,t:y-padding,r:x+padding,b:y+padding};
-  if(!bounds){bounds=next;return;}
-  bounds.l=Math.min(bounds.l,next.l);
-  bounds.t=Math.min(bounds.t,next.t);
-  bounds.r=Math.max(bounds.r,next.r);
-  bounds.b=Math.max(bounds.b,next.b);
-}
-function clearPrevious(){
-  if(!previousBounds) return;
-  const {l,t,r,b}=previousBounds;
-  pen.clearRect(Math.floor(l),Math.floor(t),Math.ceil(r-l)+2,Math.ceil(b-t)+2);
-  previousBounds=null;
-}
-const preference = matchMedia('(prefers-reduced-motion: reduce)');
-const clamp = value => Math.max(0, Math.min(1, value));
-const lerp = (a,b,t) => a+(b-a)*t;
-const ease = t => t*t*(3-2*t);
-let width, height, frame;
-let greeting=null,greetingTimer;
-const greetingLabel=document.getElementById('spideyHello');
-let paused = preference.matches;
-const castAt=.17;
-const releaseAt=.65;
-function resize(){
-  const density=1;
-  const spriteDensity=Math.min(devicePixelRatio||1,touch?1:1.4);
-  sprite.width=Math.round(spriteWidth*spriteDensity);
-  sprite.height=Math.round(spriteHeight*spriteDensity);
-  sprite.style.width=spriteWidth+'px';
-  sprite.style.height=spriteHeight+'px';
-  spritePen.setTransform(sprite.width/spriteWidth,0,0,sprite.height/spriteHeight,0,0);
-  spriteKey='';
-  width = innerWidth;
-  height = innerHeight;
-  canvas.width = width*density;
-  canvas.height = height*density;
-  canvas.style.width = width+'px';
-  canvas.style.height = height+'px';
-  pen.setTransform(density,0,0,density,0,0);
-  pen.imageSmoothingEnabled=true;
-  // Keep the prefiltered sheet detail with inexpensive per-frame sampling.
-  pen.imageSmoothingQuality='low';
-  clearGrip();
-  releaseWeb(performance.now());
-  move=null;
-  previousBounds=null;
-  scheduleMeasure();
-  requestDraw();
-}
-function onSurface(surface,draw){
-  if(!surface){draw();return;}
-  pen.save();
-  pen.beginPath();
-  const y=surface.y-viewportTop;
-  if(typeof pen.roundRect==='function') pen.roundRect(surface.x,y,surface.width,surface.height,20);
-  else pen.rect(surface.x,y,surface.width,surface.height);
-  pen.clip();
-  draw();
-  pen.restore();
-}
-function silk(points,alpha,surface){
-  if(alpha<=0) return;
-  function draw(path,color,size){
-    pen.beginPath();
-    pen.moveTo(path[0].x,path[0].y-viewportTop);
-    for(let i=1;i<path.length-1;i++){
-      const point=path[i],next=path[i+1];
-      pen.quadraticCurveTo(point.x,point.y-viewportTop,(point.x+next.x)/2,(point.y+next.y)/2-viewportTop);
-    }
-    const end=path.at(-1);
-    pen.lineTo(end.x,end.y-viewportTop);
-    pen.strokeStyle=color;
-    pen.lineWidth=size;
-    pen.lineCap='round';
-    pen.stroke();
-  }
-  // Project the same moving strand onto the landing surface, away from the key light.
-  if(surface&&!touch){
-    const shadow=points.map((point,i)=>{
-      const separation=5+13*(1-i/(points.length-1));
-      return {x:point.x+separation*.72,y:point.y+separation};
-    });
-    shadow.forEach(point=>include(point.x,point.y-viewportTop,5));
-    onSurface(surface,()=>{
-      draw(shadow,'rgba(2,6,14,'+alpha*.18+')',4.2);
-      draw(shadow,'rgba(2,6,14,'+alpha*.40+')',1.45);
-    });
-  }
-  points.forEach(point=>include(point.x,point.y-viewportTop,8));
-  if(!touch) draw(points,'rgba(53,174,255,'+alpha*.12+')',10);
-  draw(points,'rgba(85,202,255,'+alpha*.38+')',4.2);
-  draw(points,'rgba(223,252,255,'+alpha*.98+')',1.25);
-}
-function landOnCard(index){
-  if(index<0)return;
-  const card=demonstration[index];
-  landingAnimation?.cancel();
-  landingAnimation=card.animate?.([
-    {translate:'0 0'},
-    {translate:'-3px 2px',offset:.22},
-    {translate:'2px -1px',offset:.57},
-    {translate:'0 0'}
-  ],{duration:270,easing:'ease-out'});
-}
-function drawImpact(now){
-  if(!impact)return;
-  const age=now-impact.at;
-  if(age>=520){impact=null;return;}
-  const radius=lerp(5,35,ease(clamp(age/105)));
-  const opacity=1-ease(clamp((age-320)/200));
-  const {x,y,surface}=impact;
-  include(x,y-viewportTop,40);
-  onSurface(surface,()=>{
-    const cy=y-viewportTop;
-    const spokes=[0,.87,1.76,2.77,3.57,4.62,5.51].map((angle,i)=>[
-      Math.cos(angle)*radius*(i%2?.82:1),Math.sin(angle)*radius*.76
-    ]);
-    pen.beginPath();
-    for(const [dx,dy] of spokes){pen.moveTo(x,cy);pen.lineTo(x+dx,cy+dy);}
-    for(const ring of [.34,.62,.88]){
-      spokes.forEach(([dx,dy],i)=>{
-        const [nx,ny]=spokes[(i+1)%spokes.length];
-        if(!i)pen.moveTo(x+dx*ring,cy+dy*ring);
-        pen.quadraticCurveTo(x+(dx+nx)*ring*.40,cy+(dy+ny)*ring*.40,x+nx*ring,cy+ny*ring);
-      });
-    }
-    pen.strokeStyle='rgba(226,247,255,'+opacity*.83+')';
-    pen.lineWidth=1;
-    pen.stroke();
-  });
-}
-function drawWeb(wrist,start,end,phase,now){
-  if(phase>=castAt && phase<releaseAt){
-    const origin={x:wrist[0],y:wrist[1]+viewportTop};
-    const surface=surfaces.get(end.index);
-    const anchorX=surface?end.x:lerp(start.x,end.x,.83);
-    const anchorY=surface?Math.max(surface.y+20,end.y-26):lerp(start.y,end.y,.22)-Math.min(155,height*.19);
-    const extension=1-(1-clamp((phase-castAt)/.105))**3;
-    const tip={x:lerp(origin.x,anchorX,extension),y:lerp(origin.y,anchorY,extension)};
-    const slack=23*(1-ease(clamp((phase-castAt)/.23)))+4;
-    const points=[origin,{x:lerp(origin.x,tip.x,.5),y:lerp(origin.y,tip.y,.5)+slack*extension},tip];
-    if(extension>=1 && surface && !hasLanded){
-      hasLanded=true;
-      impact={x:anchorX,y:anchorY,surface,at:now};
-      landOnCard(end.index);
-    }
-    web=points;
-    silk(points,.94,surface);
-  }else if(web){
-    releaseWeb(now);
-  }
-}
-function releaseWeb(now){
-  if(!web)return;
-  const [start,middle,end]=web;
-  const points=Array.from({length:webParts+1},(_,i)=>{
-    const t=i/webParts,u=1-t;
-    return {x:u*u*start.x+2*u*t*middle.x+t*t*end.x,
-      y:u*u*start.y+2*u*t*middle.y+t*t*end.y};
-  });
-  fallingWebs.push({points,at:now,heldAt:null});
-  web=null;
-}
-function drawFallingWebs(now,wrist){
-  for(let index=fallingWebs.length-1;index>=0;index--){
-    const strand=fallingWebs[index];
-    const age=Math.max(0,(now-strand.at)/1000);
-    const held=Math.min(age,holdTime);
-    const falling=Math.max(0,age-holdTime);
-    if(age<holdTime && wrist && index===fallingWebs.length-1){
-      strand.heldAt={x:wrist[0],y:wrist[1]+viewportTop};
-    }
-    const {points}=strand, hand=strand.heldAt??points[0];
-    let onFloor=true,top=Infinity,bottom=-Infinity;
-    const rendered=points.map((point,i)=>{
-      const t=i/webParts;
-      const weight=Math.sin(Math.PI*t);
-      const sag=(310*weight+95*t)*(held*held+2*held*falling);
-      const x=point.x+(hand.x-points[0].x)*(1-t)+(t-.5)*Math.min(46,falling*20);
-      const floor=pageFloor-12*weight;
-      const y=Math.min(floor,point.y+(hand.y-points[0].y)*(1-t)+sag+850*falling*falling);
-      onFloor&&=y===floor;
-      top=Math.min(top,y);bottom=Math.max(bottom,y);
-      return {x,y};
-    });
-    if(onFloor){
-      const x=Math.max(26,Math.min(width-26,rendered[Math.floor(webParts/2)].x));
-      webPile.push({x:x/Math.max(1,width),size:Math.min(52,Math.max(16,Math.abs(points.at(-1).x-points[0].x)*.24))});
-      if(webPile.length>36)webPile.shift();
-      fallingWebs.splice(index,1);
-    }else if(top<viewportTop+height+16 && bottom>viewportTop-16){
-      silk(rendered,.87);
-    }
-  }
-}
-function drawWebPile(){
-  if(!webPile.length || pageFloor>viewportTop+height+30)return;
-  const y=pageFloor-viewportTop;
-  pen.beginPath();
-  for(const [index,{x,size}] of webPile.entries()){
-    const center=x*width;
-    const offset=index%4;
-    include(center,y-8,size+8);
-    pen.moveTo(center-size,y-offset);
-    pen.bezierCurveTo(center-size*.58,y-22-offset,center+size*.48,y+3,center+size,y-5-offset);
-    pen.moveTo(center-size*.66,y-5-offset);
-    pen.bezierCurveTo(center+size*.60,y-21,center+size*.29,y+4,center-size*.13,y-2-offset);
-  }
-  pen.strokeStyle='rgba(218,244,255,.64)';
-  pen.lineWidth=1.25;
-  pen.stroke();
-}
-// Frames pre-rendered from the supplied Swing to Land GLB, with projected wrist positions.
-const wrists = [[0.42941,0.3668],[0.43155,0.3633],[0.43377,0.35993],[0.43598,0.35749],[0.43823,0.35526],[0.44046,0.354],[0.44269,0.35309],[0.44473,0.3525],[0.44667,0.35211],[0.44884,0.3517],[0.45124,0.35128],[0.45385,0.35068],[0.45679,0.34978],[0.45979,0.34884],[0.46296,0.34763],[0.4661,0.34656],[0.46895,0.34559],[0.47177,0.34478],[0.47411,0.34461],[0.47638,0.34458],[0.47848,0.34515],[0.48046,0.34591],[0.48223,0.34686],[0.48384,0.34795],[0.48514,0.349],[0.48628,0.35004],[0.48767,0.35068],[0.48937,0.35093],[0.49075,0.35096],[0.49159,0.3506],[0.49211,0.35029],[0.49169,0.34987],[0.49109,0.34979],[0.48993,0.35033],[0.48859,0.35116],[0.48762,0.3539],[0.48656,0.35691],[0.48539,0.36162],[0.48414,0.36681],[0.4814,0.37229],[0.4781,0.37804],[0.47238,0.38412],[0.46501,0.39058],[0.45529,0.39846],[0.44345,0.40812],[0.43204,0.41921],[0.42137,0.43267],[0.41326,0.4467],[0.40966,0.45952],[0.40696,0.47226],[0.40712,0.47946],[0.40688,0.48715],[0.40762,0.4904],[0.40814,0.49419],[0.40841,0.4971],[0.4087,0.50026],[0.40802,0.50314],[0.40728,0.50574],[0.40579,0.50803],[0.40415,0.50971],[0.40279,0.51086],[0.40169,0.5115],[0.40093,0.51197],[0.40026,0.51245],[0.39977,0.51323],[0.39877,0.51523],[0.39756,0.51735],[0.39419,0.52209],[0.39079,0.52608],[0.38513,0.53227],[0.37999,0.53701],[0.37517,0.53991],[0.37109,0.54088],[0.3684,0.54072],[0.36615,0.53988],[0.36482,0.54098],[0.36381,0.54368],[0.36321,0.54751],[0.36309,0.55244],[0.36328,0.55761],[0.36408,0.56308],[0.3648,0.56797],[0.36538,0.57234],[0.3659,0.57577],[0.36612,0.5784],[0.36635,0.57993],[0.36673,0.58144],[0.36713,0.58195],[0.36812,0.58374],[0.36919,0.58513],[0.37117,0.58991],[0.37351,0.59579],[0.37636,0.60196],[0.37957,0.60824],[0.38249,0.61273],[0.38511,0.61542],[0.38725,0.61695],[0.38863,0.61656],[0.39007,0.61589],[0.3915,0.61518],[0.39289,0.61443],[0.39399,0.61412],[0.3951,0.61372],[0.39597,0.61366],[0.39686,0.61354],[0.39758,0.61359],[0.3983,0.61363],[0.39889,0.61393],[0.39947,0.61428],[0.39998,0.61484],[0.40047,0.61549],[0.40092,0.61602],[0.40133,0.61646],[0.4017,0.61684],[0.40199,0.61718],[0.40227,0.61748],[0.40243,0.61776],[0.40261,0.61799],[0.4027,0.61812],[0.4028,0.61824]];
-const crop = {left:227,top:217,width:321,height:471};
-let readySheets = 0;
-let sheets = [];
-let loading = false;
-function loadFrames(){
-  if(loading || preference.matches) return;
-  loading = true;
-  sheets=Array(4);
-  async function loadSheet(index){
-    const image=new Image();
-    image.decoding='async';
-    image.src='/spider-swing/swing-120-'+index+'.webp?v=compact-1';
-    await image.decode();
-    sheets[index]=image;
-    readySheets++;
-    requestDraw();
-  }
-
-  async function load(){
-    // The resting pose is on the last sheet. Show it while the swing loads.
-    await loadSheet(3);
-    for(let i=0;i<3;i++) await loadSheet(i);
-  }
-  load().catch(()=>{});
-}
-
-function frameSource(index){
-  const sheet=sheets[Math.floor(index/30)];
-  const slot=index%30;
-  const width=sheet.width/6,height=sheet.height/5;
-  return [sheet,slot%6*width,Math.floor(slot/6)*height,width,height];
-}
-function drawModel(x,y,scale,direction,previousDirection,phase){
-  const lastFrame=wrists.length-1;
-  const pose=clamp(phase)*lastFrame;
-  const current=Math.round(pose);
-  const takeoff=sheets[Math.floor(current/30)]?
-    ease(clamp(phase/.13))*(1-ease(clamp((phase-.88)/.12))):0;
-  const crouchDirection=phase<.5?previousDirection:direction;
-  const alpha=Math.round(takeoff*32)/32;
-  const key=[scale,alpha,crouchDirection,alpha?current:-1,direction].join(':');
-  if(key!==spriteKey){
-    spriteKey=key;
-    spritePen.clearRect(0,0,spriteWidth,spriteHeight);
-    spritePen.save();
-    spritePen.translate(spriteWidth/2,spriteOriginY);
-    function paint(index,opacity,facing){
-      if(opacity<=0)return;
-      spritePen.save();
-      spritePen.scale(-facing*scale*.4,scale*.4);
-      spritePen.globalAlpha=opacity;
-      spritePen.drawImage(...frameSource(index),crop.left-400,crop.top-400,crop.width,crop.height);
-      spritePen.restore();
-    }
-    paint(lastFrame,1-alpha,crouchDirection);
-    paint(current,alpha,direction);
-    spritePen.restore();
-  }
-  if(spriteX!==x || spriteY!==y){
-    spriteX=x;spriteY=y;
-    sprite.style.transform='translate3d('+(x-spriteWidth/2)+'px,'+(y-spriteOriginY)+'px,0)';
-  }
-  sprite.hidden=false;
-  const idleHand=wrists[lastFrame];
-  const low=Math.floor(pose),high=Math.ceil(pose),fraction=pose-low;
-  const wristX=lerp((idleHand[0]-.5)*crouchDirection,
-    (lerp(wrists[low][0],wrists[high][0],fraction)-.5)*direction,takeoff);
-  const wristY=lerp(idleHand[1],lerp(wrists[low][1],wrists[high][1],fraction),takeoff);
-  return [x-wristX*320*scale,y+(wristY-.5)*320*scale];
-}
-const AudioEngine=window.AudioContext || window.webkitAudioContext;
-const webAudioGestures=['pointerup','touchend','keydown','click'];
-let webAudio, webShotBuffer, loadWebShot;
-function unlockWebAudio(){
-  if(!AudioEngine || paused) return;
-  try{
-    webAudio??=new AudioEngine();
-    if(webAudio.state!=='running') webAudio.resume().catch(()=>{});
-    loadWebShot??=fetch('/sounds/spider_man_thwip.mp3')
-      .then(response=>{
-        if(!response.ok) throw new Error('Web sound unavailable');
-        return response.arrayBuffer();
-      })
-      .then(bytes=>webAudio.decodeAudioData(bytes))
-      .then(buffer=>{webShotBuffer=buffer;})
-      .catch(()=>{loadWebShot=undefined;});
-  }catch{}
-}
-for(const event of webAudioGestures){
-  window.addEventListener(event,unlockWebAudio,{capture:true,passive:true});
-}
-function playWebShot(){
-  if(!webShotBuffer || webShotBuffer.duration<=.52 || webAudio?.state!=='running' || document.hidden) return;
-  const source=webAudio.createBufferSource();
-  source.buffer=webShotBuffer;
-  const volume=webAudio.createGain();
-  volume.gain.value=.9;
-  source.connect(volume);
-  volume.connect(webAudio.destination);
-  source.onended=()=>{source.disconnect();volume.disconnect()};
-  // The source has a half-second of silence before the thwip.
-  source.start(0,.52,Math.min(.34,webShotBuffer.duration-.52));
-}
-let route=[], held=false, lastScrollShot=0, scrollShot=false;
-const knot=document.getElementById('spidey-grip');
-const caption=document.getElementById('spidey-catch-caption');
-let grip=null, flight=null, caught=false, captionTimer;
-function clearGrip(){
-  const id=grip?.id;
-  grip=flight=null;
-  knot.hidden=true;
-  if(typeof id==='number' && knot.hasPointerCapture(id))knot.releasePointerCapture(id);
-}
-function showGrip(points){
-  if(grip || !points || held || move?.action || route.length || paused){
-    if(!grip)knot.hidden=true;
-    return;
-  }
-  const [a,b,c]=points;
-  const x=(a.x+2*b.x+c.x)/4,y=(a.y+2*b.y+c.y)/4-viewportTop;
-  knot.style.transform='translate3d('+Math.round(x-18)+'px,'+Math.round(y-18)+'px,0)';
-  knot.hidden=false;
-}
-function catchWeb(id,x,y){
-  if(!web || !move || route.length || move.action || paused || grip)return;
-  grip={id,x,y,startX:x,startY:y,bodyX:spriteX,bodyY:spriteY,anchor:{...web.at(-1)}};
-  move=null;
-  clearTimeout(patrolTimer);
-  if(!caught){
-    caught=true;caption.textContent='Yo, you caught that?';
-    clearTimeout(captionTimer);
-    captionTimer=setTimeout(()=>{caption.textContent='';},1750);
-  }
-  requestDraw();
-}
-function letGo(cancelled){
-  if(!grip)return;
-  const g=grip;
-  clearGrip();
-  const now=performance.now();
-  releaseWeb(now);
-  if(!cancelled){
-    const dx=g.x-g.startX,dy=g.y-g.startY;
-    flight={at:now,x:spriteX,y:spriteY,endX:Math.max(48,Math.min(width-48,spriteX-dx*1.3)),
-      endY:Math.max(70,Math.min(height-70,spriteY-dy*.75)),lift:Math.min(85,18+Math.hypot(dx,dy)*.32)};
-  }
-  nextMove=now+1300;
-  schedulePatrol(1300);
-  requestDraw();
-}
-knot.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary || e.button!==0)return;
-  catchWeb(e.pointerId,e.clientX,e.clientY);
-  if(grip){knot.setPointerCapture(e.pointerId);e.preventDefault();}
-});
-knot.addEventListener('pointermove',e=>{
-  if(grip?.id!==e.pointerId)return;
-  grip.x=e.clientX;grip.y=e.clientY;requestDraw();
-});
-for(const type of ['pointerup','pointercancel','lostpointercapture']){
-  knot.addEventListener(type,e=>{if(grip?.id===e.pointerId)letGo(type!=='pointerup');});
-}
-knot.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){
-    e.preventDefault();
-    if(grip?.id==='key'){letGo(false);return;}
-    if(!grip && web){const p=web[1];catchWeb('key',p.x,p.y-viewportTop);}
-  }else if(grip?.id==='key' && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
-    e.preventDefault();
-    grip.x+=e.key==='ArrowLeft'?-16:e.key==='ArrowRight'?16:0;
-    grip.y+=e.key==='ArrowUp'?-16:e.key==='ArrowDown'?16:0;
-    requestDraw();
-  }
-});
-knot.addEventListener('blur',()=>{if(grip?.id==='key')letGo(true);});
-function drawInteraction(now){
-  if(!grip && !flight)return false;
-  let wrist;
-  if(grip){
-    const g=grip,dx=g.x-g.startX,dy=g.y-g.startY;
-    const x=Math.max(38,Math.min(width-38,g.bodyX+dx*.32));
-    const y=Math.max(64,Math.min(height-64,g.bodyY+dy*.32));
-    const facing=g.anchor.x>x?1:-1;
-    wrist=drawModel(x,y,width<600?1.08:1.48,facing,facing,.35);
-    web=[{x:wrist[0],y:wrist[1]+viewportTop},{x:g.x,y:g.y+viewportTop},g.anchor];
-    silk([web[0],web[1]],.98);silk([web[1],web[2]],.98);
-    knot.style.transform='translate3d('+(g.x-18)+'px,'+(g.y-18)+'px,0)';
-    caption.style.transform='translate3d('+Math.min(width-145,Math.max(6,x-50))+'px,'+Math.max(10,y-95)+'px,0)';
-  }else{
-    const f=flight,t=clamp((now-f.at)/720),u=ease(t),dir=f.endX>=f.x?1:-1;
-    wrist=drawModel(lerp(f.x,f.endX,u),lerp(f.y,f.endY,u)-Math.sin(Math.PI*t)*f.lift,width<600?1.08:1.48,dir,dir,t);
-    if(t>=1)flight=null;
-  }
-  drawFallingWebs(now,wrist);drawWebPile();drawImpact(now);previousBounds=bounds;
-  if(flight || fallingWebs.length || impact)requestDraw();
-  return true;
-}
-const actionNames=new Set(['left','right','up','down','lap','reverse lap','web','stop','resume']);
-window.addEventListener('spidey-route',({detail})=>{
-  if(paused || !Array.isArray(detail) || !detail.length || detail.length>12 ||
-    !detail.every(action=>actionNames.has(action)))return;
-  clearGrip();
-  route=detail.slice();
-  releaseWeb(performance.now());
-  move=greeting=null;
-  held=false;
-  nextMove=0;
-  window.dispatchEvent(new CustomEvent('spidey-ack',{detail:route[0]}));
-  requestDraw();
-});
-function commandedMove(now,x,y,action){
-  if(action==='stop'){held=true;route=[];return null;}
-  if(action==='resume'){held=false;return planMove(now,x,y);}
-  if(action==='web')return planMove(now,x,y,true);
-  const end={x,y,index:-1};
-  const lap=action.endsWith('lap');
-  if(action==='left')end.x=width*.16;
-  if(action==='right')end.x=width*.84;
-  if(action==='up')end.y=height*.19;
-  if(action==='down')end.y=height*.79;
-  hasCast=hasLanded=false;
-  return {action,start:{x,y},end,at:now,duration:lap?2200:900,top:viewportTop};
-}
-function planMove(now,x,y,preferCard=false){
-  const choices=[];
-  for(const [index,box] of surfaces){
-    if(index===lastAnchor)continue;
-    const top=box.y-viewportTop;
-    const anchorY=Math.max(78,top+38);
-    if(anchorY>Math.min(height-110,top+box.height-20))continue;
-    const anchorX=Math.max(52,Math.min(width-52,box.x+box.width*(x>width/2?.24:.76)));
-    const distance=Math.hypot(anchorX-x,anchorY-y);
-    if(distance>95 && distance<Math.min(560,height*.76))choices.push({x:anchorX,y:anchorY,index});
-  }
-  const edge={x:width*(x>width/2?.12:.88),y:height*(.26+Math.random()*.28),index:-1};
-  const end=choices.length && (preferCard || Math.random()<.82)?choices[Math.floor(Math.random()*choices.length)]:edge;
-  hasCast=hasLanded=false;
-  lastAnchor=end.index;
-  return {start:{x,y},end,at:now,duration:Math.min(1400,780+Math.hypot(end.x-x,end.y-y)),top:viewportTop};
-}
-function schedulePatrol(delay){
-  clearTimeout(patrolTimer);
-  if(!paused&&!document.hidden)patrolTimer=setTimeout(requestDraw,delay);
-}
-function draw(now){
-  frame=0;
-  viewportTop=window.scrollY;
-  clearPrevious();
-  bounds=null;
-  if(paused){
-    clearGrip();
-    web=impact=move=greeting=null;
-    fallingWebs.length=0;
-    landingAnimation?.cancel();
-    sprite.hidden=true;
-    return;
-  }
-  if(drawInteraction(now))return;
-  if(greeting && sheets[3]){
-    knot.hidden=true;
-    const progress=clamp((now-greeting.at)/420);
-    const salute=clamp((now-greeting.at-420)/260);
-    const wave=clamp((now-greeting.at-680)/280);
-    const run=ease(progress);
-    const stride=Math.sin(progress*Math.PI*4)**2*Math.sin(progress*Math.PI)*9;
-    const pose=progress<1?lerp(1,.78,Math.sin(Math.PI*progress)):
-      salute<1?lerp(1,.22,ease(salute)):lerp(.22,1,ease(wave));
-    const x=lerp(greeting.x,greeting.endX,run);
-    const y=lerp(greeting.y,greeting.endY,run)-stride;
-    const wrist=drawModel(x,y,1,greeting.direction,greeting.direction,pose);
-    drawFallingWebs(now,wrist);
-    drawWebPile();
-    previousBounds=bounds;
-    if(now-greeting.at>=1050){
-      nextMove=now+6500;
-      schedulePatrol(6500);
-      greeting=null;
-    }
-    requestDraw();
-    return;
-  }
-  let wrist;
-  if(sheets[3]){
-    const x=sprite.hidden?width*.86:spriteX;
-    const y=sprite.hidden?height*.31:spriteY;
-    if(move && !move.action && !route.length && web && !hasLanded &&
-      move.end.index>=0 && Math.abs(viewportTop-move.top)>Math.min(95,height*.13)){
-      const box=surfaces.get(move.end.index);
-      if(box && box.y+box.height>viewportTop+45 && box.y<viewportTop+height-45){
-        const side=x<box.x+box.width/2?1:-1;
-        const rimX=side>0?box.x+12:box.x+box.width-12;
-        move={action:'miss',start:{x,y},end:{x:rimX,y:Math.max(58,Math.min(height-65,box.y-viewportTop+48)),index:move.end.index},top:viewportTop,at:now,duration:780};
-        landingAnimation?.cancel();
-        landingAnimation=demonstration[move.end.index].animate?.([{rotate:'0deg'},{rotate:(side*.65)+'deg',offset:.24},{rotate:'0deg'}],{duration:460});
-        hasLanded=true;
-      }
-    }
-    if(move && !move.action && !move.scrollCast && Math.abs(viewportTop-move.top)>Math.min(125,height*.19)){
-      releaseWeb(now);
-      move=null;
-      nextMove=now;
-    }
-    if(!move && !held && now>=nextMove && readySheets===sheets.length){
-      if(route.length)move=commandedMove(now,x,y,route.shift());
-      else{
-        move=planMove(now,x,y,scrollShot);
-        move.scrollCast=scrollShot;
-      }
-      scrollShot=false;
-    }
-    if(move){
-      const {start,end,duration,top}=move;
-      const phase=clamp((now-move.at)/duration);
-      const travel=ease(phase);
-      const endY=end.y+top-viewportTop;
-      const lift=Math.sin(Math.PI*travel)*Math.min(48,height*.075);
-      let px=lerp(start.x,end.x,travel),py=lerp(start.y,move.action?end.y:Math.max(65,Math.min(height-65,endY)),travel)-lift;
-      let direction=Math.sign(end.x-start.x)||1;
-      if(move.action==='miss'){
-        const catchUp=ease(clamp(phase/.32));
-        px=lerp(start.x,end.x,catchUp);
-        py=lerp(start.y,end.y,catchUp)+Math.sin(Math.PI*clamp((phase-.24)/.76))*28;
-      }
-      if(move.action?.endsWith('lap')){
-        const rx=width*.32,ry=height*.27,cx=width*.5,cy=height*.48;
-        const initial=Math.atan2((start.y-cy)/ry,(start.x-cx)/rx);
-        const sign=move.action==='reverse lap'?-1:1;
-        const angle=initial+sign*2*Math.PI*ease(clamp((phase-.13)/.87));
-        const entry=ease(clamp(phase/.13));
-        px=lerp(start.x,cx+rx*Math.cos(angle),entry);
-        py=lerp(start.y,cy+ry*Math.sin(angle),entry);
-        direction=Math.sign(-sign*Math.sin(angle))||1;
-      }
-      wrist=drawModel(px,py,
-        width<600?1.08:1.48,direction,direction,phase);
-      if(!hasCast && phase>=castAt && phase<releaseAt){hasCast=true;playWebShot();}
-      if(move.action==='miss'){
-        const anchor={x:end.x,y:end.y+top};
-        const hand={x:wrist[0],y:wrist[1]+viewportTop};
-        web=[hand,{x:(hand.x+anchor.x)/2,y:(hand.y+anchor.y)/2+5},anchor];
-        silk(web,.93,surfaces.get(end.index));
-        if(phase===1)releaseWeb(now);
-      }else drawWeb(wrist,{x:start.x,y:start.y+top},{x:end.x,y:end.y+top,index:end.index},phase,now);
-      if(phase===1){
-        move=null;
-        nextMove=now+(route.length?100:scrollShot?250:4500+Math.random()*4500);
-        schedulePatrol(nextMove-now);
-      }
-    }else if(sprite.hidden){
-      wrist=drawModel(x,y,width<600?1.08:1.48,1,1,1);
-    }
-  }
-  drawFallingWebs(now,wrist);
-  drawWebPile();
-  drawImpact(now);
-  previousBounds=bounds;
-  showGrip(web);
-  if(move || fallingWebs.length || impact)requestDraw();
-}
-
-function requestDraw(){if(!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){cancelAnimationFrame(frame);clearTimeout(patrolTimer);frame=0;}
-  else schedulePatrol(Math.max(0,nextMove-performance.now()));
-  requestDraw();
-});
-preference.addEventListener('change', event=>{
-  paused=event.matches;
-  if(paused)cancelCarry();
-  if(!paused) loadFrames();
-  requestDraw();
-});
-let resizeTimer;
-addEventListener('resize',()=>{
-  clearTimeout(resizeTimer);
-  // Mobile browser chrome can send a resize on each scroll frame.
-  if(innerWidth!==width)resize();
-  else resizeTimer=setTimeout(()=>{if(innerHeight!==height)resize();},160);
-},{passive:true});
-addEventListener('scroll',()=>{
-  const now=performance.now();
-  if(!paused && !held && !route.length && !move?.action && now>=lastScrollShot){
-    scrollShot=true;
-    lastScrollShot=now+900+Math.random()*1100;
-    nextMove=now;
-  }
-  requestDraw();
-},{passive:true});
-window.addEventListener('spidey-greet',({detail})=>{
-  if(!greetingLabel)return;
-  greetingLabel.textContent=detail.text;
-  clearTimeout(greetingTimer);
-  greetingTimer=setTimeout(()=>{greetingLabel.textContent='';},2300);
-  if(paused || detail.command || held || route.length || move?.action)return;
-  const box=greetingLabel.parentElement.getBoundingClientRect();
-  if(grip || flight)return;
-  if(detail.ambient && (box.bottom<0 || box.top>height))return;
-  const endX=Math.max(50,Math.min(width-50,box.right-62));
-  const endY=Math.max(80,Math.min(height-70,box.top-52));
-  const x=sprite.hidden?width-42:Math.max(42,Math.min(width-42,spriteX));
-  const y=sprite.hidden?endY-34:Math.max(75,Math.min(height-80,spriteY));
-  greeting={at:performance.now(),x,y,endX,endY,direction:Math.sign(endX-x)||-1};
-  move=null;
-  releaseWeb(greeting.at);
-  requestDraw();
-});
-const trail=document.getElementById('spidey-trail');
-const stops=new Map(), dwellTimers=new Map();
-function destinationName(el){
-  return (el.querySelector('.song-title,h2,h3')?.textContent || el.getAttribute('aria-label') || el.textContent || 'Visited card').trim().slice(0,56);
-}
-function remember(el){
-  if(stops.has(el)||!el.isConnected||!el.getClientRects().length)return;
-  if(stops.size===6){
-    const first=stops.keys().next().value;
-    stops.get(first).remove();stops.delete(first);
-  }
-  const b=document.createElement('button');
-  b.type='button';b.title='Return to '+destinationName(el);b.setAttribute('aria-label',b.title);
-  b.addEventListener('click',()=>{
-    if(el.isConnected)el.scrollIntoView({block:'center',inline:'center',behavior:paused?'instant':'smooth'});
-    else{b.remove();stops.delete(el);trail.hidden=stops.size<2;}
-  });
-  stops.set(el,b);trail.append(b);trail.hidden=stops.size<2;
-}
-const visits=new IntersectionObserver(entries=>{
-  for(const e of entries){
-    clearTimeout(dwellTimers.get(e.target));dwellTimers.delete(e.target);
-    if(e.isIntersecting && !document.hidden && !stops.has(e.target)){
-      dwellTimers.set(e.target,setTimeout(()=>{dwellTimers.delete(e.target);remember(e.target);},700));
-    }
-  }
-},{rootMargin:'-18% 0px -24% 0px'});
-demonstration.forEach(el=>visits.observe(el));
-document.addEventListener('click',e=>{
-  const item=e.target.closest?.('.cx-row,[data-memory-id],#homeMemories > *,#collectionRail > *');
-  if(item)remember(item);
-},{passive:true});
-const dock=document.getElementById('spidey-track');
+(()=>{function destinationName(el){return (el.querySelector('.song-title,h2,h3')?.textContent || el.getAttribute('aria-label') || 'Now playing').trim().slice(0,56);}
+const dock=document.getElementById('now-playing-share');
 const composer=document.getElementById('cxInput');
 const trackLabel=dock.querySelector('strong'),trackLyric=dock.querySelector('small');
-let song=null,player=null,chatVisible=false,inPlayer=false,delivered=false,carry=null;
+let song=null,player=null,chatVisible=false,inPlayer=false;
 function updateTrack(){
   if(!song || dock.hidden)return;
   const current=player.querySelector('.uf-current');
@@ -1333,43 +618,18 @@ function updateTrack(){
   const detail=lyric || Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
   if(trackLyric.textContent!==detail)trackLyric.textContent=detail;
   const duration=song.duration;
-  dock.style.setProperty('--played',(Number.isFinite(duration)&&duration>0?clamp(song.currentTime/duration)*100:0)+'%');
+  dock.style.setProperty('--played',(Number.isFinite(duration)&&duration>0?Math.max(0,Math.min(1,song.currentTime/duration))*100:0)+'%');
 }
-function cancelCarry(){
-  if(carry){carry.cancel();carry=null;}
-  dock.classList.remove('travelling');
-}
-function syncDock(){
-  const show=song && !song.paused && !song.ended && chatVisible && !inPlayer && !document.hidden;
-  dock.hidden=!show;
-  if(!show){cancelCarry();return;}
-  updateTrack();
-  if(delivered)return;
-  delivered=true;
-  if(paused || sprite.hidden || !dock.animate)return;
-  const target=dock.getBoundingClientRect();
-  const x=Math.max(30,Math.min(width-40,spriteX)),y=Math.max(40,Math.min(height-40,spriteY));
-  const dx=x-target.left,dy=y-target.top;
-  dock.classList.add('travelling');
-  const animation=dock.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.4)',opacity:.3},
-    {transform:'translate(0,0) scale(1)',opacity:1}],{duration:640,easing:'cubic-bezier(.2,.65,.2,1)'});
-  carry=animation;
-  if(!held && !grip && !flight && !route.length && !move?.action){
-    releaseWeb(performance.now());greeting=null;hasCast=hasLanded=false;
-    move={action:'carry',start:{x,y},end:{x:Math.max(46,Math.min(width-46,target.left+24)),y:Math.max(65,target.top-24),index:-1},at:performance.now(),duration:640,top:scrollY};
-    requestDraw();
-  }
-  animation.onfinish=()=>{if(carry===animation)cancelCarry();};
-}
+function syncDock(){dock.hidden=!(song&&!song.paused&&!song.ended&&chatVisible&&!inPlayer&&!document.hidden);if(!dock.hidden)updateTrack();}
 const playerView=new IntersectionObserver(entries=>{
   for(const e of entries)if(e.target===player)inPlayer=e.isIntersecting;
   syncDock();
 });
 const chatView=new IntersectionObserver(entries=>{chatVisible=entries.at(-1).isIntersecting;syncDock();});
-chatView.observe(document.getElementById('spidey-dock-anchor'));
+chatView.observe(document.getElementById('now-playing-anchor'));
 function clearSong(){
   if(song)for(const type of ['timeupdate','seeked'])song.removeEventListener(type,updateTrack);
-  playerView.disconnect();song=player=null;delivered=false;syncDock();
+  playerView.disconnect();song=player=null;syncDock();
 }
 document.addEventListener('play',e=>{
   const el=e.target,card=el.closest?.('#music .song-player');
@@ -1401,17 +661,8 @@ dock.addEventListener('click',()=>{
 document.querySelectorAll('#music .song-player audio[id]').forEach(el=>{
   const card=el.closest('.song-player');if(!card.id)card.id='track-'+el.id;
 });
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){web=null;for(const timer of dwellTimers.values())clearTimeout(timer);dwellTimers.clear();clearGrip();}
-  syncDock();
-});
-const observer=new ResizeObserver(scheduleMeasure);
-observer.observe(document.body);
-demonstration.forEach(card=>observer.observe(card));
-if(document.fonts) document.fonts.ready.then(scheduleMeasure);
-resize();
-loadFrames();
-})();
+
+document.addEventListener('visibilitychange',syncDock);})();
 </script>
 <script>
 (() => {
@@ -1500,34 +751,7 @@ loadFrames();
   syncMotion();
 })();
 </script>
-<script>
-(()=>{
-  const greetings=[
-    ["What's up?",'sup'],
-    ["Just doing my rounds.",'patrol'],
-    ["I see the vibe.",'vibe']
-  ];
-  let timer, previous=-1;
-  function say(line,ambient,command=false){
-    if(document.hidden || [...document.querySelectorAll('audio,video')].some(m=>!m.paused))return;
-    window.dispatchEvent(new CustomEvent('spidey-greet',{detail:{text:line[0],ambient,command}}));
-  }
-  function greet(ambient){
-    previous=(previous+1+Math.floor(Math.random()*(previous<0?greetings.length:greetings.length-1)))%greetings.length;
-    say(greetings[previous],ambient);
-  }
-  function schedule(){
-    clearTimeout(timer);
-    if(!document.hidden)timer=setTimeout(()=>{greet(true);schedule();},45000+Math.random()*45000);
-  }
-  window.addEventListener('spidey-ack',({detail})=>{
-    say(detail==='stop'?["Taking a break.",'stop']:["Watch me swing.",'move'],false,true);
-    schedule();
-  });
-  window.addEventListener('pointerup',()=>{greet(true);schedule();},{once:true});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(timer)schedule();});
-})();
-</script>
+
 <script id="media-single-player-js">
 (()=>{
   const bound=new WeakSet();
