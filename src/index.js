@@ -1480,18 +1480,21 @@ export default {
         let text = "";
         let parentId = null;
         let file = null;
+        let useOlderChat = false;
 
         const ctype = request.headers.get("Content-Type") || "";
         if (ctype.includes("multipart/form-data")) {
           const form = await request.formData();
           text = typeof form.get("message") === "string" ? form.get("message").trim() : "";
           parentId = typeof form.get("parent_id") === "string" && form.get("parent_id") ? form.get("parent_id") : null;
+          useOlderChat = form.get("use_older_chat") === "true";
           const f = form.get("image");
           if (f && typeof f === "object" && typeof f.arrayBuffer === "function" && f.size > 0) file = f;
         } else {
           const body = await request.json();
           text = typeof body.message === "string" ? body.message.trim() : "";
           parentId = body.parent_id || null;
+          useOlderChat = body.use_older_chat === true;
         }
 
         if (text.length > CHAT_MAX_TEXT) {
@@ -1584,7 +1587,7 @@ export default {
         await env.DB.batch(statements);
         if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(notifyChat(user.id));
         await recordAudit(env.DB,user,'message_sent',messageId,{type:file?'image':'text'});
-        const ai = await queueDeepAI(env, ctx, { id: messageId, sender_id: user.id, message: text, parent_id: parentId, image: Boolean(file) }, request);
+        const ai = await queueDeepAI(env, ctx, { id: messageId, sender_id: user.id, message: text, parent_id: parentId, image: Boolean(file), use_older_chat: useOlderChat }, request);
 
         return Response.json({
           success: true,
