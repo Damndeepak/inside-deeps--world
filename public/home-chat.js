@@ -412,9 +412,12 @@ async function submit(){
   const parent=S.replyTo?{id:S.replyTo.id,username:S.replyTo.username,snippet:S.replyTo.snippet,image:S.replyTo.image,deleted:false}:null;
   const spideyMention=/(?:^|[^\p{L}\p{N}_@])@spideyai(?![\p{L}\p{N}_])/iu.test(text);
   const otherMention=/(?:^|[^\p{L}\p{N}_@])@(?:deepai|s\.ai)(?![\p{L}\p{N}_])/iu.test(text);
+  const olderChatControl=$("cxUseOlderChat");
+  const useOlderChat=Boolean(olderChatControl?.checked&&(spideyMention||otherMention||S.replyTo?.ai));
   const forSpidey=spideyMention||(!otherMention&&S.replyTo?.ai&&S.replyTo.username==="Spidey AI");
-  const p={forSpidey,id:"tmp-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),message:text,created_at:new Date().toISOString(),username:S.me?S.me.username:"you",mine:true,image:!!file,localUrl:file?S.fileUrl:"",parent,pending:"sending",_file:file,_parent:parent?parent.id:null};
+  const p={forSpidey,useOlderChat,id:"tmp-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),message:text,created_at:new Date().toISOString(),username:S.me?S.me.username:"you",mine:true,image:!!file,localUrl:file?S.fileUrl:"",parent,pending:"sending",_file:file,_parent:parent?parent.id:null};
   mentionAutocomplete?.close();
+  if(olderChatControl)olderChatControl.checked=false;
   E.input.value="";grow();clearReply();clearFile(true);updateSend();
   S.pending.push(p);reconcile(true);toBottom(true);
   await post(p);
@@ -422,7 +425,7 @@ async function submit(){
 
 async function post(p){
   p.pending="sending";reconcile(false);
-  const fd=new FormData();fd.append("message",p.message);if(p._parent)fd.append("parent_id",p._parent);if(p._file)fd.append("image",p._file,p._file.name||"image.jpg");
+  const fd=new FormData();fd.append("message",p.message);if(p.useOlderChat===true)fd.append("use_older_chat","true");if(p._parent)fd.append("parent_id",p._parent);if(p._file)fd.append("image",p._file,p._file.name||"image.jpg");
   try{
     const r=await fetch("/api/chat/send",{method:"POST",body:fd});
     const d=await r.json().catch(()=>({}));
