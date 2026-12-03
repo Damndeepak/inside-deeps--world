@@ -246,7 +246,7 @@ async function answer(env, source, parent, targets) {
       }
     }
     let history = null;
-    if (env.CHAT_AI_PUBLIC_HISTORY === 'true') {
+    if (env.CHAT_AI_PUBLIC_HISTORY === 'true' && source.use_older_chat === true) {
       try {
         history = publicHistoryMessage(await publicRoomHistory(env.DB, chain, source.id), source.sender_id);
       } catch {
