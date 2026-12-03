@@ -9,7 +9,8 @@
   },
   "vars": {
     "LASTFM_USERNAME": "damndeepak",
-    "DEEP_AI_ENABLED": "true"
+    "DEEP_AI_ENABLED": "true",
+    "CHAT_AI_PUBLIC_HISTORY": "true"
   },
   "d1_databases": [
     {
