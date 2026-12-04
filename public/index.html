@@ -313,15 +313,52 @@ body { color:var(--world-ink); background:#070809 !important; }
 @media(max-width:540px){.deep-hero.world-hero{padding:24px;min-height:270px}.world-hero .world-hero-title{font-size:clamp(38px,11.5vw,62px)}.world-hero-kicker{font-size:10px;letter-spacing:.17em}}
 @media(prefers-reduced-motion:reduce){.deep-social-link,.corner-card,.media-entry-card,.world-button,.cx-send{transition:none!important;transform:none!important}}
 </style>
+<link href="/blue-hour.css?v=1" rel="stylesheet">
 </head>
-<body data-world-motion="premium">
+<body class="blue-hour" data-world-motion="premium">
 <div class="geometric-background" aria-hidden="true"></div><canvas class="holiday-snow" aria-hidden="true"></canvas><noscript><style>.player-skeleton{display:none}.lfm{min-height:180px}</style></noscript><a class="skip-link" href="#mainContent">Skip to content</a>
 <div aria-hidden="true" class="scroll-progress"><span id="scrollProgress"></span></div>
 <main class="wrap" id="mainContent">
 <nav aria-label="Main navigation" class="deep-nav"><a aria-label="Inside Deep’s World home" class="deep-brand" href="/">deep<span>.</span></a><div><a href="#cxChat">Chat</a><a href="#deepExplore">Explore</a></div></nav>
-<header class="deep-hero world-hero">
-  <div><p class="world-hero-kicker">Personal archive / 2026</p><h1 class="world-hero-title">Inside Deep’s <span>World</span></h1></div>
+<header class="deep-hero world-hero" id="blueHour">
+  <div class="bh-inner">
+    <p class="bh-kicker">A personal archive by Deepak</p>
+    <h1 class="world-hero-title bh-title">Inside Deep’s <em>World.</em></h1>
+    <p class="bh-copy">A late-night corner for music, memories, and whoever drops by.</p>
+    <div class="bh-cta"><a class="bh-primary" href="#music">Explore the music</a><a href="#cxChat">Enter the common room</a></div>
+    <div class="bh-showcase" aria-label="A preview of Deep’s World">
+      <div class="bh-screen" id="bhRecords">
+        <div class="bh-visual"><div class="bh-cover" aria-hidden="true">BLUE<br>HOUR</div><div class="bh-record" aria-hidden="true"></div><div><strong>After hours</strong><small>Deep’s listening room</small></div></div>
+      </div>
+      <div class="bh-screen" id="bhLyrics" hidden>
+        <p class="bh-lyrics">One light left on.<br><strong>One more <b>song.</b></strong><br>Then we go home.</p>
+      </div>
+      <div class="bh-screen" id="bhRoom" hidden>
+        <div class="bh-room"><strong>The common room.</strong><p>A track, a thought, a stranger saying hi. Drop in whenever.</p></div>
+      </div>
+      <div class="bh-modes" role="group" aria-label="Preview scenes">
+        <button type="button" aria-controls="bhRecords" aria-pressed="true">Records</button>
+        <button type="button" aria-controls="bhLyrics" aria-pressed="false">Lyrics</button>
+        <button type="button" aria-controls="bhRoom" aria-pressed="false">Chat</button>
+      </div>
+    </div>
+  </div>
 </header>
+<script>(() => {
+  const hero = document.getElementById('blueHour');
+  if (!hero) return;
+  const modes = [...hero.querySelectorAll('.bh-modes button')];
+  for (const selected of modes) {
+    selected.addEventListener('click', () => {
+      for (const button of modes) {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        const scene = document.getElementById(button.getAttribute('aria-controls'));
+        if (scene) scene.hidden = !active;
+      }
+    });
+  }
+})();</script>
 <style>
 #cxChat #cxMentionSpideyAI{background:repeating-conic-gradient(from 12deg at 96% 50%,#c6daff15 0 1deg,transparent 1deg 22deg),linear-gradient(110deg,#522039,#152545);border:1px solid #f678894f}
 #cxChat #cxMentionSpideyAI:hover,#cxChat #cxMentionSpideyAI[aria-selected="true"]{border-color:#ff94a0}
