@@ -314,6 +314,56 @@ body { color:var(--world-ink); background:#070809 !important; }
 @media(prefers-reduced-motion:reduce){.deep-social-link,.corner-card,.media-entry-card,.world-button,.cx-send{transition:none!important;transform:none!important}}
 </style>
 <link href="/blue-hour.css?v=1" rel="stylesheet">
+<style id="blue-hour-scroll-style">
+/* Chapter-based scroll sequence and a playback-driven lyric theme. */
+#bhScroll{--ink:#eef4ff;position:relative;height:325vh;height:325svh;color:var(--ink);margin:34px auto 64px;isolation:isolate}
+#bhScroll *,.bh-lyric-lab *{box-sizing:border-box}
+.bhs-stick{position:sticky;top:clamp(45px,9vh,85px);min-height:min(76vh,680px);min-height:min(76svh,680px);display:flex;flex-direction:column;justify-content:space-between;border-radius:clamp(20px,4vw,39px);overflow:hidden;border:1px solid #8da6cf4d;background:#10182a;box-shadow:0 30px 90px #02081599}
+.bhs-top,.bhs-bottom{display:flex;align-items:center;gap:12px;justify-content:space-between;position:relative;z-index:2;padding:clamp(13px,2.5vw,27px) clamp(15px,4vw,47px);color:#d9e6fb;font:650 12px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bhs-bottom{justify-content:flex-start;gap:16px}
+.bhs-track{display:block;background:#bfd4fc36;border-radius:99px;height:2px;flex:1}
+.bhs-track i{height:100%;width:100%;display:block;transform-origin:left;transform:scaleX(var(--bhs-p,0));border-radius:inherit;background:#e8c7eb}
+.bhs-stack{position:absolute;inset:0;overflow:hidden}
+.bhs-scene{position:absolute;inset:0;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:22px;padding:58px clamp(18px,6vw,85px);opacity:0;visibility:hidden;contain:layout paint style}
+.bhs-scene:first-child{opacity:1;visibility:visible}
+.bhs-scene:nth-child(1){background:radial-gradient(at 80% 70%,#435da9,#172547 47%,#0c1429 89%)}
+.bhs-scene:nth-child(2){background:radial-gradient(at 68% 32%,#693878,#251849 48%,#110f25 86%)}
+.bhs-scene:nth-child(3){background:radial-gradient(at 77% 62%,#554867,#262744 50%,#141a2b 90%)}
+.bhs-scene .bhs-copy,.bhs-scene .bhs-art{transform:translate3d(0,var(--bhs-y,0px),0)}
+.bhs-scene h2{max-width:630px;margin:8px 0 12px;font:750 clamp(35px,6.8vw,88px)/.92 system-ui,sans-serif;letter-spacing:-.078em;color:#faf8ff;text-wrap:balance}
+.bhs-scene h2 em{font:italic 400 1em/.98 Georgia,serif;color:#f2ccdc}
+.bhs-scene p{margin:0;max-width:310px;color:#dce6ff;font:500 clamp(13px,2vw,17px)/1.55 system-ui,sans-serif}
+.bhs-scene .bhs-eyebrow{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9c9fe}
+.bhs-art{display:flex;align-items:center;justify-content:center;min-width:0}
+.bhs-vinyl{width:min(95%,400px);aspect-ratio:1;position:relative;display:grid;place-items:center;isolation:isolate}
+.bhs-disc{width:76%;aspect-ratio:1;border-radius:50%;transform:rotate(calc(var(--bhs-p,0) * 180deg));background:radial-gradient(circle,#ffe5eb 0 2%,#9e5fb5 3% 17%,#111b3a 18% 21%,#52679977 22% 23%,#0c142b 24% 36%,#38507b 37% 38%,#101a32 39% 57%,#394d71 58% 59%,#111b34 60% 100%);box-shadow:0 12px 42px #020612a0;border:1px solid #d2ddff70}
+.bhs-sleeve{position:absolute;left:0;bottom:1%;width:56%;aspect-ratio:1;display:grid;align-items:end;padding:11%;border-radius:10px;border:1px solid #e4ccf98a;background:radial-gradient(circle at 74% 29%,#ffe0cf 0 7%,#f8939255 8% 16%,transparent 20%),linear-gradient(150deg,#5eb2df,#744184,#182744 85%);color:#f7f1ff;font:800 clamp(12px,2vw,24px)/1 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 16px 38px #08051eab;transform:rotate(-10deg)}
+.bhs-type{font:760 clamp(24px,5vw,60px)/1.1 system-ui,sans-serif;letter-spacing:-.06em;color:#c6b7eab5;text-shadow:0 8px 24px #08051f94}
+.bhs-type b{color:#ffd7ed;display:inline-block;transform:scale(calc(1 + var(--bhs-p,0)*.2));text-shadow:0 0 22px #f4a6ea90}
+.bhs-glass{width:min(90%,350px);display:grid;gap:13px;padding:22px;border-radius:26px;background:#a6a9e62a;border:1px solid #d7ccfa54;box-shadow:0 17px 45px #0c0b225e;color:#fff;font:650 clamp(14px,2.2vw,21px)/1.2 system-ui,sans-serif}
+.bhs-glass span{padding:12px;border-radius:12px;background:#1019298a}.bhs-glass span:nth-child(2){margin-left:16%;color:#ffdbed}@media(max-width:620px){
+  #bhScroll{margin:22px auto 38px;height:300vh;height:300svh}
+  .bhs-stick{top:7svh;min-height:78svh}
+  .bhs-scene{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:13px;padding:55px 18px 49px}
+  .bhs-scene h2{font-size:clamp(34px,10vw,53px)}
+  .bhs-vinyl{width:min(68%,245px)}
+  .bhs-type{font-size:clamp(25px,8vw,48px)}
+  .bhs-glass{padding:13px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #bhScroll{height:auto!important}
+ .bhs-stick{position:static;min-height:0}
+ .bhs-stack{position:static;display:grid}
+ .bhs-scene{position:static;min-height:280px;opacity:1!important;visibility:visible!important}
+ .bhs-copy,.bhs-art,.bhs-disc,.bhs-type b,.bh-word.is-focus{transform:none!important}
+ .bhs-top,.bhs-bottom{display:none}
+}
+#bhScroll:not(.bhs-ready){height:auto!important}
+#bhScroll:not(.bhs-ready) .bhs-stick{position:static;min-height:0}
+#bhScroll:not(.bhs-ready) .bhs-stack{position:static}
+#bhScroll:not(.bhs-ready) .bhs-scene{position:static;min-height:280px;opacity:1;visibility:visible}
+#bhScroll:not(.bhs-ready) :is(.bhs-top,.bhs-bottom){display:none}
+</style>
 </head>
 <body class="blue-hour" data-world-motion="premium">
 <div class="geometric-background" aria-hidden="true"></div><canvas class="holiday-snow" aria-hidden="true"></canvas><noscript><style>.player-skeleton{display:none}.lfm{min-height:180px}</style></noscript><a class="skip-link" href="#mainContent">Skip to content</a>
@@ -358,6 +408,53 @@ body { color:var(--world-ink); background:#070809 !important; }
       }
     });
   }
+})();</script>
+<section id="bhScroll" aria-label="Explore Inside Deep’s World">
+  <div class="bhs-stick">
+    <div class="bhs-top" aria-hidden="true"><span>Deep’s World</span><span>Scroll to explore</span></div>
+    <div class="bhs-stack">
+      <article class="bhs-scene">
+        <div class="bhs-copy"><p class="bhs-eyebrow">The listening room</p><h2>One more <em>track.</em></h2><p>A place for the songs that somehow end up on repeat.</p></div>
+        <div class="bhs-art" aria-hidden="true"><div class="bhs-vinyl"><div class="bhs-disc"></div><div class="bhs-sleeve">AFTER<br>HOURS</div></div></div>
+      </article>
+      <article class="bhs-scene">
+        <div class="bhs-copy"><p class="bhs-eyebrow">The lyric visualizer</p><h2>Find the words <em>inside it.</em></h2><p>One line holds focus. One word catches the light.</p></div>
+        <div class="bhs-art" aria-hidden="true"><div class="bhs-type">The city goes<br><b>quiet.</b><br>We stay up.</div></div>
+      </article>
+      <article class="bhs-scene">
+        <div class="bhs-copy"><p class="bhs-eyebrow">The common room</p><h2>Stay a <em>little longer.</em></h2><p>Leave a thought, share a track, or just look around.</p></div>
+        <div class="bhs-art" aria-hidden="true"><div class="bhs-glass"><span>What’s on repeat?</span><span>One I found at 2 AM.</span></div></div>
+      </article>
+    </div>
+    <div class="bhs-bottom" aria-hidden="true"><span id="bhChapter">01 / 03</span><span class="bhs-track"><i></i></span></div>
+  </div>
+</section>
+<script>
+(() => {
+ const scroll=document.getElementById('bhScroll');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(scroll) {
+  scroll.classList.add('bhs-ready');
+  const stick=scroll.querySelector('.bhs-stick'), panels=[...scroll.querySelectorAll('.bhs-scene')], label=scroll.querySelector('#bhChapter');
+  let queued=false;
+  const update=()=>{
+   queued=false;
+   if(reduced.matches){for (const panel of panels){panel.style.opacity='';panel.style.visibility='';panel.style.removeProperty('--bhs-y');}return;}
+   const rect=scroll.getBoundingClientRect(), top=parseFloat(getComputedStyle(stick).top)||0;
+   const p=Math.min(1,Math.max(0,(top-rect.top)/Math.max(1,rect.height-stick.offsetHeight)));
+   const phase=p*(panels.length-1);
+   scroll.style.setProperty('--bhs-p',p.toFixed(4));
+   label.textContent=String(Math.round(phase)+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
+   panels.forEach((panel,i)=>{
+    const d=i-phase, a=Math.max(0,1-Math.abs(d));
+    panel.style.opacity=a.toFixed(3);
+    panel.style.visibility=a>.003?'visible':'hidden';
+    panel.style.setProperty('--bhs-y',(d*44).toFixed(1)+'px');
+   });
+  };
+  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});reduced.addEventListener?.('change',schedule);schedule();
+ }
 })();</script>
 <style>
 #cxChat #cxMentionSpideyAI{background:repeating-conic-gradient(from 12deg at 96% 50%,#c6daff15 0 1deg,transparent 1deg 22deg),linear-gradient(110deg,#522039,#152545);border:1px solid #f678894f}
