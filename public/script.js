@@ -98,3 +98,106 @@
     manage();
   });
 })();
+
+// Snow travels through a continuous wind field. Particles reuse two tiny sprite sheets.
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+  const canvas=document.querySelector('.holiday-snow');
+  const ctx=canvas?.getContext('2d',{alpha:true});
+  if(!ctx)return;
+
+  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+  const smallScreen=matchMedia('(pointer: coarse)');
+  const composer=document.getElementById('cxForm');
+  const spread=(min,max)=>min+Math.random()*(max-min);
+  const TWO_PI=Math.PI*2;
+  const RANGE=[.8,1.45,2.3,3.15,4.1,5.2];
+  let width=0,height=0,scale=1,frame=0,previous=0,sim=0;
+  let wind=17,targetWind=17,gustAt=1.8,flakes=[],keepOut=null,dirty=true;
+  let compact=smallScreen.matches;
+  let fpsStep=compact?32:22;
+  const makeAtlas=(hue,edge)=>{
+    const atlas=document.createElement('canvas');
+    const side=20;atlas.width=side*RANGE.length;atlas.height=side;
+    const pen=atlas.getContext('2d');
+    if(!pen)return null;
+    RANGE.forEach((radius,i)=>{
+      const x=i*side+side/2,y=side/2;
+      const diffuse=pen.createRadialGradient(x,y,radius*.24,x,y,radius*1.62);
+      diffuse.addColorStop(0,hue);diffuse.addColorStop(.54,hue);diffuse.addColorStop(.68,edge);diffuse.addColorStop(1,'transparent');
+      pen.fillStyle=diffuse;pen.fillRect(i*side,0,side,side);
+    });
+    return atlas;
+  };
+  const bright=makeAtlas('#f5fcff','#bacfffb0');
+  const shade=makeAtlas('#fff','#7698dcad');
+  if(!bright||!shade)return;
+
+  const makeFlake=(inside)=>{
+    const n=Math.random(), depth=n*n;
+    return {
+      x:spread(-24,width+24),y:inside?spread(-30,height):-20,
+      depth,fall:17+depth*70+spread(-4,7),
+      phase:spread(0,TWO_PI),frequency:spread(.58,1.8),
+      follow:spread(.85,1.16),size:Math.min(5,Math.floor(depth*5.65)),
+      opacity:spread(.34,.64)+depth*.18,
+    };
+  };
+  function resize(){
+    compact=smallScreen.matches||canvas.clientWidth<620;
+    fpsStep=compact?32:22;
+    width=canvas.clientWidth;height=canvas.clientHeight;
+    if(!width||!height)return;
+    scale=Math.min(compact?1.0:1.25,devicePixelRatio||1);
+    canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+    ctx.setTransform(scale,0,0,scale,0,0);
+    const count=compact?Math.max(31,Math.min(46,Math.round(width*height/7800))):Math.max(57,Math.min(118,Math.round(width*height/10500)));
+    flakes=Array.from({length:count},()=>makeFlake(true));
+    dirty=true;
+  }
+  function draw(now){
+    frame=0;
+    if(quiet.matches||document.hidden)return;
+    if(previous&&now-previous<fpsStep-1){frame=requestAnimationFrame(draw);return;}
+    const dt=previous?Math.min((now-previous)/1000,.06):1/60;
+    previous=now;sim+=dt;
+    if(sim>=gustAt){
+      targetWind=spread(-33,38)+(Math.random()<.19?18:0);
+      gustAt=sim+spread(2.9,6.7);
+    }
+    wind+=(targetWind-wind)*(1-Math.exp(-dt*.85));
+    if(dirty){keepOut=composer?.getBoundingClientRect()||null;dirty=false;}
+    ctx.clearRect(0,0,width,height);
+    const atlas=document.documentElement.dataset.daybreakTheme==='dark'?bright:shade;
+    for(let i=0;i<flakes.length;i++){
+      let p=flakes[i];
+      // One shared gust; depth, eddies, and the flake’s tumble vary the response.
+      const eddy=13*Math.sin(p.y*.003+sim*.58)+7*Math.sin(p.x*.005+sim*.47);
+      const flutter=Math.sin(sim*p.frequency+p.phase)*(5+12*p.depth);
+      p.x+=(wind*p.follow+eddy+flutter)*dt;
+      p.y+=(p.fall+Math.sin(sim*.8+p.phase)*3)*dt;
+      if(p.x < -24)p.x=width+23;else if(p.x>width+24)p.x=-23;
+      if(p.y>height+24){flakes[i]=makeFlake(false);continue;}
+      if(keepOut&&p.y>keepOut.top-14&&p.y<keepOut.bottom+8&&p.x>keepOut.left-6&&p.x<keepOut.right+6)continue;
+      ctx.globalAlpha=p.opacity;
+      ctx.drawImage(atlas,p.size*20,0,20,20,p.x-10,p.y-10,20,20);
+    }
+    ctx.globalAlpha=1;
+    frame=requestAnimationFrame(draw);
+  }
+  function stop(){
+    cancelAnimationFrame(frame);frame=0;previous=0;
+    if(width&&height)ctx.clearRect(0,0,width,height);
+    canvas.dataset.snowRunning='false';
+  }
+  function reconcile(){
+    if(quiet.matches||document.hidden){stop();return;}
+    if(!frame){resize();canvas.dataset.snowRunning='true';frame=requestAnimationFrame(draw);}
+  }
+  addEventListener('resize',()=>{if(!quiet.matches&&!document.hidden)resize();},{passive:true});
+  addEventListener('scroll',()=>{dirty=true;},{passive:true});
+  if(composer&&'ResizeObserver'in window)new ResizeObserver(()=>{dirty=true;}).observe(composer);
+  document.addEventListener('visibilitychange',reconcile);
+  quiet.addEventListener('change',reconcile);
+  reconcile();
+},{once:true});

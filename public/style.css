@@ -363,3 +363,18 @@ html body.daybreak :is(.cx-send,.cx-tool,.song-play,.rail-controls button):disab
 @media(prefers-reduced-motion:reduce){
  html body.daybreak :is(.db-pill,.db-theme,.db-nav-items a,.world-button,.world-link,.cx-send,.cx-tool,.song-play,.rail-controls button,.deep-social-link,#lfm .player-open)::before{transition:none!important}
 }
+
+/* Winter details are decorative only; the chat’s controls remain in front of snow. */
+html body.daybreak .holiday-snow{z-index:3;opacity:.85;pointer-events:none!important}
+html:not([data-daybreak-theme=dark]) body.daybreak .holiday-snow{opacity:.60}
+.winter-eave{position:absolute;inset:0 0 auto;z-index:2;height:clamp(12px,3vw,31px);pointer-events:none;opacity:.67;mask-image:linear-gradient(90deg,#000 0%,#000b 34%,#0003 52%,#000 96%)}
+.winter-eave svg{display:block;width:100%;height:100%}
+html body.daybreak #cxForm{position:relative;overflow:visible}
+.winter-santa-hat{position:absolute;z-index:2;pointer-events:none;left:8px;top:-30px;width:55px;height:auto;transform:rotate(-16deg);transform-origin:46% 83%;overflow:visible;filter:drop-shadow(0 4px 4px #25091782)}
+html body.daybreak #cxForm::after{
+ content:"";position:absolute;inset:-2px 8px auto;height:4px;border-radius:999px;pointer-events:none;
+ background:radial-gradient(ellipse at 8% 100%,#f7feff9d,transparent 53%),linear-gradient(90deg,#eaf9ff08,#eaf9ffb0 11%,#caf0ff22 34%,#eaf9ff04 64%,#e1f2ff8f 92%,#eaf9ff08);
+}
+html body.daybreak #cxMentions:not([hidden])~#cxForm .winter-santa-hat{visibility:hidden}
+@media(max-width:550px){.winter-santa-hat{width:47px;top:-25px;left:7px}.winter-eave{opacity:.53}}
+@media(prefers-reduced-motion:reduce){html body.daybreak .holiday-snow{display:none!important}}

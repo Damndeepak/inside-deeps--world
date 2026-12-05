@@ -314,8 +314,8 @@ body { color:var(--world-ink); background:#070809 !important; }
 @media(prefers-reduced-motion:reduce){.deep-social-link,.corner-card,.media-entry-card,.world-button,.cx-send{transition:none!important;transform:none!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;family=Manrope:wght@400..800&amp;display=swap"/>
-<script src="/script.js?v=daybreak-dark-glass-2"></script>
-<link rel="stylesheet" href="/style.css?v=daybreak-dark-glass-2"/>
+<script src="/script.js?v=daybreak-winter-3"></script>
+<link rel="stylesheet" href="/style.css?v=daybreak-winter-3"/>
 <style id="refractive-liquid-glass">
 /* Optical glass overlay: no changes to layout, application state or data. */
 :root {
@@ -427,6 +427,11 @@ html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gr
  </button></div>
 </nav>
 <header class="deep-hero world-hero db-hero">
+ <div class="winter-eave" aria-hidden="true"><svg viewBox="0 0 1200 36" preserveAspectRatio="none" focusable="false">
+  <defs><linearGradient id="winter-ice" x1="0" x2="0" y2="1"><stop stop-color="#f6fcff"/><stop offset=".48" stop-color="#abe2ff" stop-opacity=".72"/><stop offset="1" stop-color="#97c6ff" stop-opacity=".08"/></linearGradient></defs>
+  <path d="M0 0H1200V8Q1167 8 1145 5l-8 8-3-8q-27 6-55 1l-9 24-4-25-18 4-9-5q-19 4-38 4l-9 13-2-16q-38 4-65 1l-8 29-4-28-10 7-6-8q-40 1-84 3L799 22l-3-15q-50-3-63 2l-7 13-3-15q-52 1-90-1l-10 13-4-13q-47 1-68 2l-6 11-4-10q-29 1-70-2l-8 18-5-19q-30 1-49 0l-9 10-5-11q-32 3-66 0l-9 26-4-24q-18-3-40 2l-6 13-5-12q-23 1-39-1l-8 16-3-16q-25 2-55-3l-8 21-4-22q-27 0-52 5L73 21 69 8 43 7 38 13 34 7 0 8Z" fill="url(#winter-ice)"/>
+  <path d="M0 1H1200" stroke="#effdff" opacity=".64"/>
+ </svg></div>
  <div class="db-visual" aria-hidden="true">
   <div class="db-axis"></div><div class="db-halo"></div><div class="db-disc"><i></i><i></i></div>
   <div class="db-orbit"></div><i class="db-star db-star-a"></i><i class="db-star db-star-b"></i>
@@ -482,6 +487,19 @@ html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gr
 
 <div class="cx-mentions" id="cxMentions" role="listbox" aria-label="Mention suggestions" hidden><button class="cx-mention-option" id="cxMentionDeepAI" type="button" role="option" aria-selected="true" tabindex="-1"><span class="cx-mention-avatar" aria-hidden="true">✦</span><span><strong>@deepAi <small>AI</small></strong><span>Ask the AI</span></span></button><button class="cx-mention-option" id="cxMentionSAI" data-ai-handle="S.Ai" type="button" role="option" tabindex="-1"><span class="cx-mention-avatar" aria-hidden="true">♡</span><span><strong>@S.Ai <small>AI</small></strong><span>Ask the AI</span></span></button><button class="cx-mention-option" id="cxMentionSpideyAI" data-ai-handle="SpideyAI" type="button" role="option" tabindex="-1"><span class="cx-mention-avatar cx-spidey-mask" aria-hidden="true"></span><span><strong>Spidey AI <small>@SpideyAI</small></strong><span>Ask Spidey AI</span></span></button></div>
 <form autocomplete="off" class="cx-form" id="cxForm">
+<svg class="winter-santa-hat" viewBox="0 0 85 60" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="winter-velvet" x1="0" x2="1" y2="1"><stop stop-color="#ff6264"/><stop offset=".48" stop-color="#e02443"/><stop offset="1" stop-color="#961436"/></linearGradient>
+    <linearGradient id="winter-fur" x1="0" x2=".2" y2="1"><stop stop-color="#fffdf8"/><stop offset=".55" stop-color="#fff2ee"/><stop offset="1" stop-color="#c7b8e3"/></linearGradient>
+  </defs>
+  <path d="M14 41C20 34 26 17 37 10 47 3 60 7 67 16c5 6 4 15 8 20l-9 5c-4-10-8-15-13-14l4 14c-13 7-31 8-43 0Z" fill="url(#winter-velvet)" stroke="#ffc3c638" stroke-width="1"/>
+  <path d="M24 34C30 23 37 14 45 12c9-2 15 0 18 4-12-6-23 2-28 8Z" fill="#ffb6b28c"/>
+  <path d="M37 41c6-7 11-15 16-14l4 14Z" fill="#7f123069"/>
+  <path d="M13 38c1-3 5-4 8-3 5 2 10 2 15 1 7-1 13-3 18-5 4-2 8 0 9 4l2 5c1 4-1 7-6 9-15 5-30 8-42 6-5-1-8-4-7-8l1-6c0-1 1-2 2-3Z" fill="url(#winter-fur)" stroke="#fffdf7" stroke-width="1.1"/>
+  <path d="M19 41c10 4 28 0 39-5" fill="none" stroke="#fff" opacity=".76" stroke-linecap="round"/>
+  <circle cx="74" cy="39" r="8.2" fill="url(#winter-fur)" stroke="#fffdf7" stroke-width="1"/>
+  <circle cx="72" cy="36.7" r="2.8" fill="#fff" opacity=".84"/>
+</svg>
 <button aria-label="Attach image" class="cx-attach" id="cxAttach" type="button"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"></path></svg></button>
 <button aria-label="Record voice note" class="world-button cx-mic" id="cxRecord" title="Record up to 60 seconds" type="button">🎙</button>
 <textarea aria-label="Your public message" role="combobox" aria-multiline="true" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="cxMentions" aria-expanded="false" enterkeyhint="send" id="cxInput" maxlength="1000" placeholder="Message everyone…" rows="1"></textarea>
@@ -785,93 +803,7 @@ document.querySelectorAll('#music .song-player audio[id]').forEach(el=>{
 
 document.addEventListener('visibilitychange',syncDock);})();
 </script>
-<script>
-(() => {
-  const canvas = document.querySelector('.holiday-snow');
-  if (matchMedia('(pointer: coarse)').matches) { canvas.hidden=true; return; }
-  const context = canvas.getContext('2d');
-  if (!context) return;
 
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const random = (min, max) => min + Math.random() * (max - min);
-  let width, height, flakes, frame, previous;
-  let snowResume;
-  addEventListener('scroll',()=>{
-    cancelAnimationFrame(frame);
-    frame=undefined;
-    previous=undefined;
-    clearTimeout(snowResume);
-    if(!motion.matches&&!document.hidden)snowResume=setTimeout(startSnow,180);
-  },{passive:true});
-  let wind = 0;
-  let targetWind = 0;
-  let gustStart = 0;
-
-  function resize() {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    const density = 1;
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
-    context.setTransform(density, 0, 0, density, 0, 0);
-    const count = Math.min(90, Math.max(22, Math.round(width * height / 12000)));
-    flakes = Array.from({ length: count }, () => ({
-      x: random(0, width), y: random(0, height), radius: random(.7, 2.2),
-      fall: random(20, 62), phase: random(0, Math.PI * 2), opacity: random(.24, .72)
-    }));
-  }
-
-  function draw(now) {
-    if(previous!==undefined && now-previous<32){
-      frame=requestAnimationFrame(draw);
-      return;
-    }
-    const elapsed = previous === undefined ? 0 : Math.min((now - previous) / 1000, .05);
-    previous = now;
-    if (now >= gustStart) {
-      targetWind = random(-46, 46);
-      gustStart = now + random(2500, 6500);
-    }
-    wind += (targetWind - wind) * (1 - Math.exp(-elapsed / 1.3));
-    context.clearRect(0, 0, width, height);
-    context.fillStyle = '#e9f5ff';
-    for (const flake of flakes) {
-      const sway = Math.sin(now / 850 + flake.phase) * 9;
-      flake.x += (wind * flake.radius / 1.5 + sway) * elapsed;
-      flake.y += flake.fall * elapsed;
-      if (flake.x < -4) flake.x = width + 4;
-      if (flake.x > width + 4) flake.x = -4;
-      if (flake.y > height + 4) {
-        flake.y = -4;
-        flake.x = random(0, width);
-      }
-      context.globalAlpha = flake.opacity;
-      context.beginPath();
-      context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      context.fill();
-    }
-    frame = requestAnimationFrame(draw);
-  }
-
-  function startSnow(){
-    if(frame===undefined&&!motion.matches&&!document.hidden)frame=requestAnimationFrame(draw);
-  }
-  function syncMotion() {
-    clearTimeout(snowResume);
-    cancelAnimationFrame(frame);
-    frame = undefined;
-    previous = undefined;
-    if (motion.matches || document.hidden) return;
-    resize();
-    startSnow();
-  }
-
-  addEventListener('resize', () => { if (!motion.matches&&!document.hidden) resize(); });
-  document.addEventListener('visibilitychange', syncMotion);
-  motion.addEventListener('change', syncMotion);
-  syncMotion();
-})();
-</script>
 
 <script id="media-single-player-js">
 (()=>{
