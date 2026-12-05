@@ -1,0 +1,33 @@
+/* Keep the Black Chrome lighting, but don't repaint oversized layers on a phone. */
+:root.db-hero-out-of-view body.daybreak .db-hero
+  :is(.db-visual,.db-halo,.db-orbit,.orbitpass-bands,.orbitpass-glint,.db-title-shine){
+  animation-play-state:paused!important;
+}
+body.daybreak .holiday-snow[data-snow-running="false"]{visibility:hidden}
+
+@media (max-width:700px), (hover:none) and (pointer:coarse){
+  html body.daybreak.black-chrome .db-sky{
+    background:
+      radial-gradient(ellipse at 96% 10%,#6c9ab24a,transparent 63%),
+      radial-gradient(ellipse at 5% 86%,#6892bc43,transparent 62%),
+      linear-gradient(115deg,var(--db-wash),transparent 74%);
+  }
+  html body.daybreak.black-chrome .db-sky :is(.db-drift,.orbitpass-field),
+  html body.daybreak.black-chrome .db-sky::after,
+  html body.daybreak.black-chrome .db-edge::before,
+  html body.daybreak.black-chrome .orbitpass-spark{display:none!important}
+  html body.daybreak.black-chrome .db-edge::after{
+    animation:none!important;height:42%;width:1px;box-shadow:none;
+  }
+  html body.daybreak.black-chrome .db-edge-a::after{top:6%;opacity:.56}
+  html body.daybreak.black-chrome .db-edge-b::after{top:52%;opacity:.51}
+  html body.daybreak.black-chrome .db-hero :is(.db-halo,.db-orbit,.orbitpass-bands,.orbitpass-glint,.db-title-shine){
+    animation:none!important;
+  }
+  .black-chrome .db-hero .orbitpass-bands{opacity:.34;transform:rotate(-29deg) scaleY(.53);mix-blend-mode:normal}
+  .black-chrome .db-hero .orbitpass-glint{opacity:.26;transform:translate3d(1%,0,0) rotate(19deg);mix-blend-mode:normal}
+  html body.daybreak.black-chrome .db-hero .db-visual{translate:none;scale:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .black-chrome .db-hero .orbitpass-glint{opacity:0}
+}

@@ -1,3 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070707"><link rel="icon" href="/favicon-32.png"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/world.css"><script src="/world-theme.js"></script><script src="/world-ui.js" defer></script><title>On Repeat · Inside Deep’s World</title><link rel="stylesheet" href="/world-motion.css?v=1">
-<script src="/world-motion.js?v=1" defer></script>
-<link rel="stylesheet" href="/chalk-world.css?v=2"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap"/><script defer src="/activity-tracker.js?v=1"></script></head><body class="world-page"><main class="world-wrap"><div class="world-bar"><nav class="world-nav" aria-label="Explore"><a href="/">← Home</a><a href="/on-repeat.html">On repeat</a><a href="/memories.html">Memory wall</a></nav><div class="world-controls" data-theme-controls></div></div><h1>On repeat.</h1><p class="intro">The songs that kept finding their way back. My top 15 tracks over the last 7 days, from Deeplist. Tap a track to open it on YouTube.</p><div class="world-ranking" id="worldRepeat"><p class="world-note">Finding this week’s soundtrack…</p></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#0c1118"><link rel="icon" href="/favicon-32.png"><link rel="manifest" href="/manifest.json">
+ <link rel="stylesheet" href="/on-repeat.css?v=1">
+ <script defer src="/on-repeat.js?v=1"></script>
+ <title>On Repeat · Inside Deep’s World</title>
+</head>
+<body>
+<main>
+ <nav aria-label="Explore"><a href="/#deeplistStats">← Listening leaderboard</a><a href="/#groundControl">Listening now</a></nav>
+ <header>
+  <p class="kicker">Inside Deep’s World / Listening</p>
+  <h1>On Repeat<span>.</span></h1>
+  <p>Top tracks from the last 7 days, ranked by plays shared on this site.</p>
+ </header>
+ <section class="panel" aria-labelledby="repeatTitle">
+  <div class="panel-head"><h2 id="repeatTitle">Top tracks</h2><label for="repeatPlayer">Player <select id="repeatPlayer" aria-label="Player"><option value="owner">Deep</option></select></label></div>
+  <p id="repeatRosterStatus" role="status" hidden></p>
+  <p id="repeatStatus" role="status">Finding this week’s tracks…</p>
+  <ol id="repeatTracks" aria-label="Most played tracks"></ol>
+  <button id="repeatRetry" type="button" hidden>Try again</button>
+ </section>
+ <details class="panel" id="repeatSettings">
+  <summary>Manage my On Repeat sharing</summary>
+  <p>Off by default. Turn it on to publish only your next eligible Deeplist plays as a weekly Top 15. No previous listening is added. Pauses and offline gaps don’t count. Turning it off removes your published weekly list. Reconnecting starts fresh.</p>
+  <p id="repeatShareStatus" role="status"></p>
+  <button id="repeatShare" type="button" hidden></button>
+  <a id="repeatConnect" href="/deeplist.html?connect=1" hidden>Connect Deeplist ↗</a>
+ </details>
+ <noscript><p>Enable JavaScript to view the live weekly chart.</p></noscript>
+</main>
+</body>
+</html>

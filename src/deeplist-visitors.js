@@ -1,4 +1,5 @@
 import {ensureRoyalBadges} from './royal-badges.js';
+import {repeatSchema,clearRepeat,changeRepeatSharing,recordPublicPlay,publicVisitorRepeat} from './deeplist-repeat.js';
 import {linkChatIdentity} from './chat-identity.js';
 import { listeningWrites, publicListeningStats, monthKey } from './deeplist-stats.js';
 const ready = new WeakMap();
@@ -28,12 +29,27 @@ async function readState(request, validate) {
  while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>180000){await reader.cancel();return null;}text+=decoder.decode(value,{stream:true});}
  text+=decoder.decode();try{return validate(JSON.parse(text));}catch{return null;}
 }
-export async function handleVisitorDeeplist(request, env, {hash,validateState,publicState}) {
+export async function handleVisitorDeeplist(request, env, {hash,validateState,publicState,listeningSession}) {
  const url=new URL(request.url),path=url.pathname,method=request.method,visitorScope=url.searchParams.get('scope')==='visitor';
  const addressed=url.searchParams.has('user');
- const relevant=path==='/api/deeplist/stats'||path==='/api/deeplist/name'||path==='/api/deeplist/me'||path==='/api/deeplist/listeners'||(path==='/api/deeplist/pair'&&visitorScope)||(path==='/api/deeplist/state'&&(method==='POST'||addressed))||(addressed&&['/api/deeplist/history','/api/deeplist/on-repeat'].includes(path));
+ const relevant=path==='/api/deeplist/on-repeat-sharing'||path==='/api/deeplist/stats'||path==='/api/deeplist/name'||path==='/api/deeplist/me'||path==='/api/deeplist/listeners'||(path==='/api/deeplist/pair'&&visitorScope)||(path==='/api/deeplist/state'&&(method==='POST'||addressed))||(addressed&&['/api/deeplist/history','/api/deeplist/on-repeat'].includes(path));
  if(!relevant)return null;
  await visitorSchema(env.DB);
+ if(path==='/api/deeplist/on-repeat-sharing'&&['GET','POST'].includes(method)){
+  if(!browserRequest(request,'on-repeat-sharing'))return reply({error:'same_site_session_required'},403);
+  const visitor=await currentVisitor(request,env.DB,hash);
+  if(method==='GET'&&!visitor?.token_hash)return reply({paired:false,sharing:false});
+  if(!visitor?.token_hash)return reply({error:'pairing_required'},401);
+  await repeatSchema(env.DB);
+  if(method==='GET'){
+   const sharing=!!(await env.DB.prepare('SELECT 1 AS enabled FROM deeplist_repeat_consent WHERE channel_id=?').bind(visitor.channel_id).first());
+   return reply({paired:true,sharing,channel:visitor.channel_id});
+  }
+  const input=await readState(request,x=>typeof x?.enabled==='boolean'?x:null);
+  if(!input)return reply({error:'invalid_preference'},400);
+  if(!await changeRepeatSharing(env.DB,visitor,input.enabled,Date.now()))return reply({error:'pairing_required'},401);
+  return reply({paired:true,sharing:input.enabled,channel:visitor.channel_id});
+ }
  if(path==='/api/deeplist/stats'&&method==='GET') {
   const now=Date.now(),month=url.searchParams.get('month')||monthKey(now),period=url.searchParams.get('period')||'month';
   if(!/^(?:20[0-9]{2})-(?:0[1-9]|1[0-2])$/.test(month)||!['month','all'].includes(period))return reply({error:'invalid_period'},400);
@@ -75,24 +91,48 @@ export async function handleVisitorDeeplist(request, env, {hash,validateState,pu
  if(path==='/api/deeplist/pair'&&visitorScope&&['POST','DELETE'].includes(method)) {
   if(!browserRequest(request,'pair'))return reply({error:'same_site_session_required'},403);
   const visitor=await currentVisitor(request,env.DB,hash);if(!visitor)return reply({error:'browser_session_required'},401);
-  if(method==='DELETE'){await env.DB.prepare('UPDATE deeplist_visitors SET token_hash=NULL,payload=NULL,updated_at=0 WHERE channel_id=?').bind(visitor.channel_id).run();return reply({success:true,channel:visitor.channel_id});}
-  const token=secret();await env.DB.prepare('UPDATE deeplist_visitors SET token_hash=?,payload=NULL,updated_at=0 WHERE channel_id=?').bind(await hash(token),visitor.channel_id).run();
+  await repeatSchema(env.DB);
+  if(method==='DELETE'){
+   await env.DB.batch([...clearRepeat(env.DB,visitor.channel_id),env.DB.prepare('UPDATE deeplist_visitors SET token_hash=NULL,payload=NULL,updated_at=0 WHERE channel_id=?').bind(visitor.channel_id)]);
+   return reply({success:true,channel:visitor.channel_id});
+  }
+  const token=secret();
+  await env.DB.batch([...clearRepeat(env.DB,visitor.channel_id),env.DB.prepare('UPDATE deeplist_visitors SET token_hash=?,payload=NULL,updated_at=0 WHERE channel_id=?').bind(await hash(token),visitor.channel_id)]);
   return reply({token,website:url.origin,channel:visitor.channel_id,displayName:visitor.display_name||'',label:label(visitor.channel_id,visitor.display_name),player:`/deeplist.html?user=${visitor.channel_id}`});
  }
  if(path==='/api/deeplist/state'&&method==='POST') {
   const token=(request.headers.get('Authorization')||'').replace(/^Bearer /,'');if(!/^[a-f0-9]{64}$/.test(token))return null;
   const tokenHash=await hash(token);
-  const row=await env.DB.prepare('SELECT channel_id,payload,updated_at FROM deeplist_visitors WHERE token_hash=?').bind(tokenHash).first();if(!row)return null;
+  let row;
+  try{
+   await repeatSchema(env.DB);
+   row=await env.DB.prepare('SELECT v.channel_id,v.payload,v.updated_at,c.enabled_at FROM deeplist_visitors v LEFT JOIN deeplist_repeat_consent c ON c.channel_id=v.channel_id WHERE v.token_hash=?').bind(tokenHash).first();
+  }catch{
+   row=await env.DB.prepare('SELECT channel_id,payload,updated_at FROM deeplist_visitors WHERE token_hash=?').bind(tokenHash).first();
+  }
+  if(!row)return null;
   const state=await readState(request,validateState);if(!state)return reply({error:'invalid_state'},400);
   let old;try{old=JSON.parse(row.payload||'null');}catch{}
   if(state.lines===undefined){state.lines=old?.id===state.id?old.lines||[]:[];state.lyricsVersion=old?.id===state.id?old.lyricsVersion:undefined;}
   if(!state.lyricsVersion)state.lyricsVersion=state.id+':'+await hash(JSON.stringify(state.lines));
-  const now=Date.now();const writes=await env.DB.batch([...listeningWrites(env.DB,row.channel_id,tokenHash,state,now),env.DB.prepare('UPDATE deeplist_visitors SET payload=?,updated_at=? WHERE channel_id=? AND token_hash=? AND updated_at<=?').bind(JSON.stringify(state),now,row.channel_id,tokenHash,now)]);const result=writes.at(-1);
-  if(result.meta?.changes)await env.DB.prepare('INSERT OR IGNORE INTO deeplist_connection_totals(channel_id) VALUES(?)').bind(row.channel_id).run();
+  const now=Date.now();
+  if(row.enabled_at!==null&&row.enabled_at!==undefined){
+   // Never carry a play started under an old opt-in into a newly enabled list.
+   state._history=listeningSession(state,old?._history?.started>=row.enabled_at?old:null,row.updated_at,now);
+  }
+  const writes=await env.DB.batch([...listeningWrites(env.DB,row.channel_id,tokenHash,state,now),env.DB.prepare('UPDATE deeplist_visitors SET payload=?,updated_at=? WHERE channel_id=? AND token_hash=? AND updated_at<=?').bind(JSON.stringify(state),now,row.channel_id,tokenHash,now)]);const result=writes.at(-1);
+  if(result.meta?.changes){
+   await env.DB.prepare('INSERT OR IGNORE INTO deeplist_connection_totals(channel_id) VALUES(?)').bind(row.channel_id).run();
+   if(state._history)try{await recordPublicPlay(env.DB,row.channel_id,tokenHash,state,now);}catch{console.warn('Optional visitor repeat write unavailable');}
+  }
   return result.meta?.changes?reply({connected:true,serverNow:now}):reply({error:'pairing_required'},401);
  }
  if(addressed&&method==='GET') {
   const channel=url.searchParams.get('user');if(!uuid(channel))return reply({error:'invalid_channel'},400);
+  if(path==='/api/deeplist/on-repeat'){
+   await repeatSchema(env.DB);
+   return reply(await publicVisitorRepeat(env.DB,channel,Date.now()));
+  }
   if(path!=='/api/deeplist/state')return reply({error:'visitor_history_not_enabled'},404);
   const row=await env.DB.prepare('SELECT v.payload,v.updated_at,COALESCE(a.display_name,u.username,n.display_name) AS display_name FROM deeplist_visitors v LEFT JOIN deeplist_player_names a ON a.channel_id=v.channel_id LEFT JOIN deeplist_visitor_names n ON n.channel_id=v.channel_id LEFT JOIN deeplist_identity_links l ON l.channel_id=v.channel_id LEFT JOIN users u ON u.id=l.user_id WHERE v.channel_id=? AND v.token_hash IS NOT NULL').bind(channel).first();
   await ensureRoyalBadges(env.DB);

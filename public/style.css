@@ -1006,3 +1006,7 @@ html body.daybreak.black-chrome #memoryFilm .midnight-date{color:#c5d0db;font-va
   border-color:#c8d9e989!important;box-shadow:none!important;
  }
 }
+
+/* The leaderboard shortcut stays beside the existing date and ranking controls. */
+html body.daybreak .repeat-shortcut{gap:6px;padding:0 12px;white-space:nowrap;font-weight:750}
+html body.daybreak #deeplistStats .deeplist-stats-controls{flex-wrap:wrap}

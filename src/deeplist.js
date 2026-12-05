@@ -77,7 +77,7 @@ export async function handleDeeplist(request, env, isAdmin) {
   if (adminResponse) return adminResponse;
   const connectResponse = await handleConnect(request, env, isAdmin, hash);
   if (connectResponse) return connectResponse;
-  const visitorResponse = await handleVisitorDeeplist(request, env, {hash, validateState, publicState});
+  const visitorResponse = await handleVisitorDeeplist(request, env, {hash, validateState, publicState, listeningSession});
   if (visitorResponse) return visitorResponse;
   if (['/api/deeplist/history', '/api/deeplist/on-repeat'].includes(path) && request.method === 'GET') {
     const repeat = path.endsWith('on-repeat');
