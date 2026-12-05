@@ -879,9 +879,10 @@ const fmt=n=>Math.floor(Math.max(0,n)/60)+':'+String(Math.floor(Math.max(0,n))%6
 for(const config of players){
  const a=document.getElementById(config.audio),p=document.getElementById(config.prefix+'Play'),f=document.getElementById(config.prefix+'Fill'),t=document.getElementById(config.prefix+'Time'),tr=document.getElementById(config.prefix+'Track'),box=document.getElementById(config.box);
  let last=-1,raf=0,loading=false,currentLetters=[],ranges=[],happyWords=[],lastPosition=-1,lastWord=-2,lastFrame=0;
- const smooth=config.mode==='words'||config.mode==='steps';
+ const wordTiming=config.mode==='words'||config.mode==='steps';
+ const smooth=wordTiming||config.audio==='daddyAudio'||config.audio==='agAudio';
  if(smooth)a.closest('section').classList.add('uf-smooth-sync');
- const timing=smooth?config.lines.map((line,index)=>line[1].map((w,i)=>config.mode==='words'?w[0]:line[0]+i*config.steps[index])):null;
+ const timing=wordTiming?config.lines.map((line,index)=>line[1].map((w,i)=>config.mode==='words'?w[0]:line[0]+i*config.steps[index])):null;
  const happy=config.audio==='ufAudio';if(happy)a.closest('section').classList.add('uf-wordstorm');
   function lineAt(n){let index=0;for(let i=0;i<config.lines.length;i++)if(n>=config.lines[i][0])index=i;return index}
  function render(index,animate){
