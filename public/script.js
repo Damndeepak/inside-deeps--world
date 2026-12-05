@@ -6,7 +6,7 @@
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const currentlyDark = () => root.dataset.daybreakTheme === 'dark';
   const apply = (dark) => { root.dataset.daybreakTheme = dark ? 'dark' : 'daylight'; };
-  try { apply(localStorage.getItem(key) === 'dark'); } catch { apply(false); }
+  try { apply(localStorage.getItem(key) !== 'daylight'); } catch { apply(true); }
 
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.getElementById('dbTheme');
@@ -15,7 +15,7 @@
       const dark = currentlyDark();
       button.setAttribute('aria-pressed', String(dark));
       button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-      tint?.setAttribute('content', dark ? '#0c0a15' : '#eeecf2');
+      tint?.setAttribute('content', dark ? '#050508' : '#eeecf2');
     }
     sync();
     button.hidden = false;

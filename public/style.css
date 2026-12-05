@@ -289,3 +289,77 @@ html body.daybreak #cxChat :is(.cx-row.mine,.cx-row.ai) .cx-bubble{background:va
 html body.daybreak #cxChat :is(.cx-disclaimer,.cx-more,.cx-hint,.cx-menu,.cx-privacy){color:var(--db-mute)!important}
 html body.daybreak #cxChat .cx-bubble .cx-act:hover{color:var(--db-ink)!important;text-decoration:underline}
 html[data-daybreak-theme=dark] body.daybreak :is(.cx-card,.world-card,.corner-card,.media-entry-card,.deeplist-stats,.public-moments,.song-player,.public-video-player){box-shadow:inset 0 0 0 1px var(--db-line),inset 0 1px #fff3,0 18px 40px -15px #000a!important}
+
+/* Midnight Glass: neutral translucent lenses with a directional specular rim.
+   The ink remains opaque; the surface and rim carry the colour behind them. */
+:root{
+ --db-lens-ink:#221b33;
+ --db-lens-surface:#fffaf6b5;
+ --db-lens-upper:#ffffff99;
+ --db-lens-lower:#9177c329;
+ --db-lens-tint:#d7c9ed55;
+ --db-lens-edge-top:#ffffffed;
+ --db-lens-edge-mid:#8c7cad6b;
+ --db-lens-edge-low:#ffeffeb5;
+ --db-lens-shadow:#392d5a38;
+ --db-lens-strong:#9bb3fa4a;
+}
+:root[data-daybreak-theme=dark]{
+ --db-bg:#050508;--db-wash:#0a0816;--db-panel-top:#211b30ed;--db-panel-end:#0f0d19ed;
+ --db-lens-ink:#fbf8ff;
+ --db-lens-surface:#211d3592;
+ --db-lens-upper:#ede2ff31;
+ --db-lens-lower:#a181e81d;
+ --db-lens-tint:#aebff52e;
+ --db-lens-edge-top:#fffcffd0;
+ --db-lens-edge-mid:#cec2f533;
+ --db-lens-edge-low:#d7bcfe8f;
+ --db-lens-shadow:#03010991;
+ --db-lens-strong:#a4a8ff53;
+}
+html body.daybreak :is(.db-hero,#lfm){
+ --db-lens-ink:#fbf8ff;
+ --db-lens-surface:#141322a1;
+ --db-lens-upper:#e7e2ff37;
+ --db-lens-lower:#b58bfb1e;
+ --db-lens-tint:#b2c4fa39;
+ --db-lens-edge-top:#fffcffd6;
+ --db-lens-edge-mid:#d2c3f048;
+ --db-lens-edge-low:#bde8ff8f;
+ --db-lens-shadow:#0201079c;
+ --db-lens-strong:#a7c1ff52;
+}
+html body.daybreak :is(.db-pill,.db-theme,.db-nav-items a,.world-button,.world-link,.cx-send,.cx-tool,.cx-attach,.cx-mic,.song-play,.rail-controls button,.deep-social-link,.pt-dialog .close,#lfm .player-open,.thoughts-entry .arrow),
+html body.daybreak #cxChat :is(.cx-nickname summary,.cx-more){
+ --db-lens-tint-used:var(--db-lens-tint);
+ position:relative;isolation:isolate;
+ border:1px solid var(--db-lens-edge-mid)!important;
+ border-radius:999px!important;color:var(--db-lens-ink)!important;
+ background:radial-gradient(ellipse at 16% -40%,var(--db-lens-upper),transparent 65%),
+            radial-gradient(ellipse at 90% 112%,var(--db-lens-tint-used),transparent 76%),
+            linear-gradient(170deg,#fff1,transparent 46%,var(--db-lens-lower) 96%),
+            var(--db-lens-surface)!important;
+ box-shadow:inset 0 1px 0 var(--db-lens-edge-mid),inset 0 -1px 0 var(--db-lens-edge-mid),0 5px 13px -5px var(--db-lens-shadow)!important;
+}
+html body.daybreak :is(.db-playlink,.world-button.primary,.cx-send,.song-play,#lfm .player-open){--db-lens-tint-used:var(--db-lens-strong)}
+html body.daybreak :is(.db-nav-items a,.db-theme,.db-pill,.world-button,.world-link,.cx-send,.cx-tool,.cx-attach,.cx-mic,.song-play,.rail-controls button,.deep-social-link,.pt-dialog .close,#lfm .player-open,.thoughts-entry .arrow)::before,
+html body.daybreak #cxChat :is(.cx-nickname summary,.cx-more)::before{
+ content:"";position:absolute;inset:-1px;z-index:1;border-radius:inherit;pointer-events:none;padding:1px;
+ background:linear-gradient(159deg,var(--db-lens-edge-top) 0%,var(--db-lens-edge-mid) 28%,transparent 51%,var(--db-lens-edge-mid) 72%,var(--db-lens-edge-low) 100%);
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude;opacity:.77;transition:opacity .23s var(--db-ease);
+}
+@supports(backdrop-filter:blur(1px)){
+ html body.daybreak :is(.db-pill,.db-theme,.world-button.primary,.cx-send,.song-play,#lfm .player-open,.rail-controls button,.deep-social-link){
+  backdrop-filter:blur(13px) saturate(152%) brightness(1.06)!important;
+ }
+}
+html body.daybreak :is(.db-theme,.db-pill,.cx-send,.song-play) :is(svg,span){position:relative}
+html body.daybreak :is(.db-nav-items a,.db-theme,.db-pill,.world-button,.world-link,.cx-send,.cx-tool,.song-play,.rail-controls button,.deep-social-link,.pt-dialog .close,#lfm .player-open):active:not(:disabled){transform:scale(.96)!important}
+html body.daybreak :is(.cx-send,.cx-tool,.song-play,.rail-controls button):disabled{opacity:.44}
+@media(hover:hover) and (pointer:fine){
+ html body.daybreak :is(.db-pill,.db-theme,.db-nav-items a,.world-button,.world-link,.cx-send,.cx-tool,.song-play,.rail-controls button,.deep-social-link,#lfm .player-open):hover:not(:disabled)::before{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.daybreak :is(.db-pill,.db-theme,.db-nav-items a,.world-button,.world-link,.cx-send,.cx-tool,.song-play,.rail-controls button,.deep-social-link,#lfm .player-open)::before{transition:none!important}
+}
