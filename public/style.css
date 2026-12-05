@@ -378,3 +378,89 @@ html body.daybreak #cxForm::after{
 html body.daybreak #cxMentions:not([hidden])~#cxForm .winter-santa-hat{visibility:hidden}
 @media(max-width:550px){.winter-santa-hat{width:47px;top:-25px;left:7px}.winter-eave{opacity:.53}}
 @media(prefers-reduced-motion:reduce){html body.daybreak .holiday-snow{display:none!important}}
+
+/* Orbital pass. The planet, its surface and the light run on independent clocks. */
+html body.daybreak .db-visual{
+ transform-origin:51% 50%;
+ animation:orbitpass-drift 15.7s -3.4s infinite var(--db-ease) alternate;
+}
+@keyframes orbitpass-drift{
+ 0%{transform:translate3d(-2%,-50%,0) rotate(-2.1deg) scale(.992)}
+ 24%{transform:translate3d(.5%,-52.7%,0) rotate(.8deg) scale(1.01)}
+ 61%{transform:translate3d(1.9%,-48.6%,0) rotate(1.9deg) scale(1.006)}
+ 82%{transform:translate3d(.2%,-49%,0) rotate(1.2deg) scale(.995)}
+ 100%{transform:translate3d(-.8%,-51.2%,0) rotate(-.4deg) scale(1)}
+}
+.orbitpass-bands{
+ position:absolute;inset:-34% -32%;z-index:1;border-radius:50%;pointer-events:none;
+ background:repeating-radial-gradient(ellipse at 54% 48%,transparent 0 15px,#87b0fa18 18px,#c890ff4f 20px,#e3a8ff10 25px,transparent 35px),
+            radial-gradient(ellipse at 61% 45%,#bb93ff25,transparent 53%);
+ mask-image:radial-gradient(ellipse at 51% 53%,#000 27%,transparent 68%);
+ mix-blend-mode:screen;animation:orbitpass-surface 18.1s -6s infinite var(--db-ease) alternate;
+}
+@keyframes orbitpass-surface{
+ 0%{transform:translate3d(-8%,-3%,0) rotate(-35deg) scaleY(.53);opacity:.42}
+ 39%{transform:translate3d(2%,1%,0) rotate(-27deg) scaleY(.50);opacity:.64}
+ 100%{transform:translate3d(9%,5%,0) rotate(-24deg) scaleY(.54);opacity:.48}
+}
+.orbitpass-glint{
+ position:absolute;inset:-10% -25%;z-index:2;pointer-events:none;
+ background:linear-gradient(109deg,transparent 34%,#98ceff12 43%,#f1cdff30 51%,#f1ffff54 56%,#d5a9ff1c 64%,transparent 72%);
+ mix-blend-mode:screen;animation:orbitpass-daylight 11.8s -3.6s infinite;
+}
+@keyframes orbitpass-daylight{
+ 0%,11%{transform:translate3d(-66%,4%,0) rotate(-13deg);opacity:0}
+ 29%{transform:translate3d(-19%,-1%,0) rotate(-9deg);opacity:.53}
+ 46%{transform:translate3d(4%,-4%,0) rotate(-6deg);opacity:.76}
+ 74%{transform:translate3d(42%,-7%,0) rotate(-3deg);opacity:.29}
+ 85%,100%{transform:translate3d(70%,-11%,0) rotate(-1deg);opacity:0}
+}
+html body.daybreak .db-orbit{animation:orbitpass-incline 20.3s -7.6s infinite var(--db-ease) alternate}
+@keyframes orbitpass-incline{
+ 0%{transform:rotate(-32deg) scaleY(.45);opacity:.61}
+ 29%{transform:rotate(-28deg) scaleY(.49);opacity:.9}
+ 70%{transform:rotate(-26deg) scaleY(.47);opacity:.68}
+ 100%{transform:rotate(-30deg) scaleY(.43);opacity:.78}
+}
+.orbitpass-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,#000,#0008 48%,#000)}
+.orbitpass-field i{position:absolute;inset:-55% -40%;background:radial-gradient(ellipse at center,#8d89ff4f 0%,#a563fa20 28%,transparent 68%);animation:orbitpass-field-a 29.7s -10.5s infinite var(--db-ease) alternate}
+.orbitpass-field i:nth-child(2){background:radial-gradient(ellipse at center,#46f6c530,#2db1ec14 29%,transparent 65%);animation:orbitpass-field-b 34.3s -2.3s infinite var(--db-ease) alternate}
+@keyframes orbitpass-field-a{0%{transform:translate3d(-38%,-27%,0) rotate(-22deg) scale(.78,.55);opacity:.77}29%{transform:translate3d(-3%,-12%,0) rotate(-14deg) scale(1.06,.53);opacity:.42}65%{transform:translate3d(25%,8%,0) rotate(5deg) scale(.87,.56);opacity:.67}100%{transform:translate3d(37%,28%,0) rotate(17deg) scale(.92,.72);opacity:.40}}
+@keyframes orbitpass-field-b{0%{transform:translate3d(44%,-11%,0) rotate(26deg) scale(.94,.65);opacity:.44}39%{transform:translate3d(13%,22%,0) rotate(17deg) scale(.85,.59);opacity:.65}63%{transform:translate3d(-12%,13%,0) rotate(8deg) scale(.94,.60);opacity:.35}100%{transform:translate3d(-35%,-15%,0) rotate(-10deg) scale(1.02,.7);opacity:.63}}
+/* Narrow bright cores glide over wider tails. Distinct lengths, pauses and directions. */
+html body.daybreak .db-edge-a::before,html body.daybreak .db-edge-a::after{height:35%;animation:orbitpass-edge-l 13.9s -5.2s infinite}
+html body.daybreak .db-edge-b::before,html body.daybreak .db-edge-b::after{height:26%;animation:orbitpass-edge-r 19.7s -12.4s infinite}
+html body.daybreak .db-edge::before{filter:blur(2.8px)}
+@keyframes orbitpass-edge-l{
+ 0%{transform:translate3d(0,-40vh,0) scaleY(.64);opacity:.04;animation-timing-function:cubic-bezier(.58,.05,.29,1)}
+ 15%{transform:translate3d(0,-4vh,0) scaleY(1.07);opacity:.78;animation-timing-function:cubic-bezier(.16,.62,.4,1)}
+ 31%{transform:translate3d(0,5vh,0) scaleY(.87);opacity:.93;animation-timing-function:cubic-bezier(.54,.04,.19,1)}
+ 49%{transform:translate3d(0,44vh,0) scaleY(1.2);opacity:1;animation-timing-function:cubic-bezier(.11,.71,.34,1)}
+ 63%{transform:translate3d(0,49vh,0) scaleY(.76);opacity:.67;animation-timing-function:cubic-bezier(.61,.04,.45,.91)}
+ 84%{transform:translate3d(0,75vh,0) scaleY(1.03);opacity:.88}
+ 100%{transform:translate3d(0,103vh,0) scaleY(.62);opacity:.01}
+}
+@keyframes orbitpass-edge-r{
+ 0%{transform:translate3d(0,104vh,0) scaleY(.61);opacity:0;animation-timing-function:cubic-bezier(.46,.04,.21,1)}
+ 19%{transform:translate3d(0,69vh,0) scaleY(1.18);opacity:.88;animation-timing-function:cubic-bezier(.18,.52,.37,1)}
+ 37%{transform:translate3d(0,58vh,0) scaleY(.77);opacity:.67;animation-timing-function:cubic-bezier(.37,.09,.23,1)}
+ 52%{transform:translate3d(0,34vh,0) scaleY(1.09);opacity:1;animation-timing-function:cubic-bezier(.12,.66,.33,1)}
+ 68%{transform:translate3d(0,31vh,0) scaleY(.65);opacity:.52;animation-timing-function:cubic-bezier(.57,.05,.37,1)}
+ 87%{transform:translate3d(0,0vh,0) scaleY(.98);opacity:.89}
+ 100%{transform:translate3d(0,-31vh,0) scaleY(.58);opacity:0}
+}
+.orbitpass-spark{position:absolute;left:2px;top:0;width:2px;height:11%;border-radius:999px;pointer-events:none;background:var(--db-edge-color);box-shadow:0 0 8px #a6d9ff;animation:orbitpass-spark-a 8.7s -4.5s infinite}
+.db-edge-b .orbitpass-spark{left:auto;right:2px;animation:orbitpass-spark-b 10.9s -1.8s infinite}
+@keyframes orbitpass-spark-a{0%,21%{transform:translate3d(0,100vh,0) scaleY(.48);opacity:0}30%{opacity:.74}60%{transform:translate3d(0,23vh,0) scaleY(1);opacity:.61}83%,100%{transform:translate3d(0,-14vh,0) scaleY(.65);opacity:0}}
+@keyframes orbitpass-spark-b{0%,28%{transform:translate3d(0,-14vh,0) scaleY(.52);opacity:0}43%{opacity:.67}66%{transform:translate3d(0,63vh,0) scaleY(.9);opacity:.72}91%,100%{transform:translate3d(0,104vh,0) scaleY(.5);opacity:0}}
+@media(max-width:550px){
+ .orbitpass-field i:nth-child(2){animation-duration:42s}
+ html body.daybreak .db-edge::before{filter:blur(1.8px)}
+ .orbitpass-glint{mix-blend-mode:normal}
+}
+:root.db-paused body.daybreak :is(.db-visual,.db-orbit,.orbitpass-bands,.orbitpass-glint,.orbitpass-field i,.orbitpass-spark,.db-edge::before,.db-edge::after){animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ html body.daybreak :is(.db-visual,.db-orbit,.orbitpass-bands,.orbitpass-glint,.orbitpass-field i,.orbitpass-spark,.db-edge::before,.db-edge::after){animation:none!important}
+ .orbitpass-glint,.orbitpass-spark{opacity:0}
+ .orbitpass-bands{opacity:.34;transform:rotate(-29deg) scaleY(.53)}
+}
