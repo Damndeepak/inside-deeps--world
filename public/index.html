@@ -26,7 +26,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Inside Deep's World</title>
-<meta content="#070809" name="theme-color"/>
+<meta content="#eeecf2" name="theme-color"/>
 <link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
@@ -313,14 +313,40 @@ body { color:var(--world-ink); background:#070809 !important; }
 @media(max-width:540px){.deep-hero.world-hero{padding:24px;min-height:270px}.world-hero .world-hero-title{font-size:clamp(38px,11.5vw,62px)}.world-hero-kicker{font-size:10px;letter-spacing:.17em}}
 @media(prefers-reduced-motion:reduce){.deep-social-link,.corner-card,.media-entry-card,.world-button,.cx-send{transition:none!important;transform:none!important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;family=Manrope:wght@400..800&amp;display=swap"/>
+<script src="/script.js?v=daybreak-1"></script>
+<link rel="stylesheet" href="/style.css?v=daybreak-1"/>
 </head>
-<body data-world-motion="premium">
+<body class="daybreak" data-world-motion="premium">
+<div class="db-sky" aria-hidden="true"><div class="db-drift"><i></i><i></i><i></i><i></i></div></div>
+<i class="db-edge db-edge-a" aria-hidden="true"></i><i class="db-edge db-edge-b" aria-hidden="true"></i>
 <div class="geometric-background" aria-hidden="true"></div><canvas class="holiday-snow" aria-hidden="true"></canvas><noscript><style>.player-skeleton{display:none}.lfm{min-height:180px}</style></noscript><a class="skip-link" href="#mainContent">Skip to content</a>
 <div aria-hidden="true" class="scroll-progress"><span id="scrollProgress"></span></div>
 <main class="wrap" id="mainContent">
-<nav aria-label="Main navigation" class="deep-nav"><a aria-label="Inside Deep’s World home" class="deep-brand" href="/">deep<span>.</span></a><div><a href="#cxChat">Chat</a><a href="#deepExplore">Explore</a></div></nav>
-<header class="deep-hero world-hero">
-  <div><p class="world-hero-kicker">Personal archive / 2026</p><h1 class="world-hero-title">Inside Deep’s <span>World</span></h1></div>
+<nav aria-label="Main navigation" class="deep-nav db-nav">
+ <a aria-label="Inside Deep’s World home" class="deep-brand" href="/">deep<span>.</span></a>
+ <div class="db-nav-items"><a href="#cxChat">Chat</a><a href="#deepExplore">Explore</a>
+ <button type="button" id="dbTheme" class="db-theme" aria-label="Dark mode" aria-pressed="false" title="Switch theme" hidden>
+ <svg class="db-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8.4 8.4 0 0 1-11-11A8.5 8.5 0 1 0 20 15Z"/></svg>
+ <svg class="db-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+ </button></div>
+</nav>
+<header class="deep-hero world-hero db-hero">
+ <div class="db-visual" aria-hidden="true">
+  <div class="db-axis"></div><div class="db-halo"></div><div class="db-disc"><i></i><i></i></div>
+  <div class="db-orbit"></div><i class="db-star db-star-a"></i><i class="db-star db-star-b"></i>
+  <span class="db-visual-caption">01 / AFTER DARK</span>
+ </div>
+ <div class="db-hero-copy">
+  <p class="db-overline"><i aria-hidden="true"></i> Personal archive <span>2026</span></p>
+  <h1 class="world-hero-title"><span class="db-first">Inside Deep’s</span> <span class="db-world">World<span class="db-title-shine" aria-hidden="true">World</span></span></h1>
+  <p class="db-lede">Live music, synced lyrics, little memories and conversations worth keeping.</p>
+  <div class="db-actions">
+   <a class="db-pill db-playlink" href="#lfm">Now playing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h3l3-5v10l3-5h5"/></svg></a>
+   <a class="db-pill db-sociallink" href="#deepSocialsTitle">Social links <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+  </div>
+ </div>
+ <a class="db-hero-foot" href="#cxChat"><span>01</span><i></i><span>ENTER THE WORLD</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
 </header>
 <style>
 #cxChat #cxMentionSpideyAI{background:repeating-conic-gradient(from 12deg at 96% 50%,#c6daff15 0 1deg,transparent 1deg 22deg),linear-gradient(110deg,#522039,#152545);border:1px solid #f678894f}
