@@ -316,8 +316,103 @@ body { color:var(--world-ink); background:#070809 !important; }
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;family=Manrope:wght@400..800&amp;display=swap"/>
 <script src="/script.js?v=daybreak-1"></script>
 <link rel="stylesheet" href="/style.css?v=daybreak-1"/>
+<style id="refractive-liquid-glass">
+/* Optical glass overlay: no changes to layout, application state or data. */
+:root {
+ --lg-fill:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.43) 46%,rgba(240,231,255,.56));
+ --lg-rim:rgba(255,255,255,.88);
+ --lg-low:rgba(78,59,127,.21);
+ --lg-shadow:inset 0 1px 1px #fffe,inset 1px 0 1px #fff9,inset -1px -2px 4px #9a79c42b,0 14px 35px -18px #45356e65;
+ --lg-glint:radial-gradient(ellipse at 13% 0%,#fff9,transparent 40%);
+ --lg-control:linear-gradient(145deg,#ffffffd9,#ffffff50);
+ --lg-fallback:#f4f0fa;
+ --lg-blur:20px;
+}
+:root[data-daybreak-theme=dark] {
+ --db-bg:#050508;--db-wash:#0a0816;
+ --lg-fill:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055) 48%,rgba(255,255,255,.085));
+ --lg-rim:rgba(255,255,255,.36);
+ --lg-low:rgba(255,255,255,.13);
+ --lg-shadow:inset 0 1px 1px #fff6,inset 1px 0 1px #d8bfff30,inset -1px -2px 5px #98dcff22,0 18px 40px -18px #000b;
+ --lg-glint:radial-gradient(ellipse at 13% 0%,#ffffff1e,transparent 42%);
+ --lg-control:linear-gradient(145deg,#ffffff20,#ffffff09);
+ --lg-fallback:#1b1728;
+}
+html body.daybreak .geometric-background{z-index:0!important}
+html body.daybreak .db-sky{z-index:1!important}
+html body.daybreak>.wrap{z-index:2!important;background:transparent!important}
+html[data-daybreak-theme=dark] body.daybreak .db-drift i:nth-child(1){--color:#7851efc0}
+html[data-daybreak-theme=dark] body.daybreak .db-drift i:nth-child(2){--color:#ee269d9c}
+html[data-daybreak-theme=dark] body.daybreak .db-drift i:nth-child(3){--color:#11cfe6a0}
+html[data-daybreak-theme=dark] body.daybreak .db-drift i:nth-child(4){--color:#13d39985}
+html body.daybreak .db-drift i{background:radial-gradient(closest-side,var(--color) 0%,transparent 96%)}
+/* Frosted surfaces: two specular edges plus a translucent body. */
+html[data-daybreak-theme] body.daybreak :is(.db-nav,.cx-card,.world-card,.corner-card,.media-entry-card,.deeplist-stats,.public-moments,.activity-panel,.song-player,.public-video-player,.pt-dialog,.lab-dialog,.deep-social-link,.deeplist-listener,.deeplist-listener-card,.deep-app){
+ background:var(--lg-glint),var(--lg-fill)!important;
+ border-color:var(--lg-rim) var(--lg-low) var(--lg-low) var(--lg-rim)!important;
+ box-shadow:var(--lg-shadow)!important;
+ -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(180%)!important;
+ backdrop-filter:blur(var(--lg-blur)) saturate(180%)!important;
+}
+/* Nested glass inherits the parent lighting without stacking expensive blur passes. */
+html[data-daybreak-theme] body.daybreak :is(.world-card,.cx-card,.public-moments) :is(.world-card,.deeplist-listener-card,.deep-social-link,.song-player){
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html[data-daybreak-theme] body.daybreak #lfm{
+ --lg-fill:linear-gradient(145deg,#3c2b686e,#120e2ad9 64%,#1627379c);
+ --lg-glint:radial-gradient(ellipse at 8% 0%,#dac6ff3d,transparent 52%);
+ --lg-rim:#e7d6ff85;--lg-low:#a997dc44;
+ --lg-shadow:inset 0 1px 1px #fff7,inset -1px -2px 4px #98e7ff28,0 18px 38px -14px #190b4480;
+ --lg-fallback:#211b38;
+ background:var(--lg-glint),var(--lg-fill)!important;
+ border-color:var(--lg-rim) var(--lg-low) var(--lg-low) var(--lg-rim)!important;
+ box-shadow:var(--lg-shadow)!important;
+ -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(180%)!important;
+ backdrop-filter:blur(var(--lg-blur)) saturate(180%)!important;
+}
+html[data-daybreak-theme] body.daybreak #lfm.is-playing{border-color:#b7fce4a0 #a89af160 #a89af160 #e1d1ffb0!important}
+html[data-daybreak-theme] body.daybreak .deep-hero.db-hero{
+ background:radial-gradient(ellipse at 85% 30%,#6336b640,transparent 62%),linear-gradient(125deg,#080811d9,#110b23ac 67%,#0e0b1abf)!important;
+ border-color:#f4e5ff63 #bba5e436 #9a8abe36 #f4e5ff63!important;
+ box-shadow:inset 0 1px 1px #ffffff50,inset -2px -2px 7px #a9e4ff20,0 30px 62px #1c102a45!important;
+}
+html[data-daybreak-theme] body.daybreak :is(.world-button:not(.primary),.world-link,.cx-tool,.rail-controls button,.pt-dialog .close,.db-nav-items .db-theme){
+ background:var(--lg-control)!important;
+ border-color:var(--lg-rim) var(--lg-low) var(--lg-low) var(--lg-rim)!important;
+ box-shadow:inset 0 1px 1px #ffffff70,0 3px 11px var(--db-shadow)!important;
+}
+html[data-daybreak-theme] body.daybreak :is(.db-sociallink,.db-playlink){box-shadow:inset 0 1px 1px #ffffff8a,inset -1px -2px 3px #a6dcff30,0 7px 19px #0003}
+html[data-daybreak-theme] body.daybreak #homeMemories .public-memory{
+ border-color:var(--lg-rim)!important;box-shadow:var(--lg-shadow)!important;
+}
+html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gradient(90deg,var(--db-bg),transparent 85%)!important;opacity:.42}
+@media (hover:hover) and (pointer:fine){
+ html[data-daybreak-theme] body.daybreak :is(.db-nav,.corner-card,.media-entry-card,.deep-social-link,.world-button:not(.primary),.world-link):hover{
+  border-color:#e1d3ffaa!important;box-shadow:var(--lg-shadow),0 0 22px #a379ff30!important;
+ }
+}
+/* SVG displacement bends the sampled backdrop, not the text or icons.
+   Use only on the compact navigation on capable desktop browsers. */
+@media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ @supports (backdrop-filter:url("#lg-optics")){
+  html[data-daybreak-theme] body.daybreak .db-nav{
+   backdrop-filter:blur(9px) saturate(180%) url("#lg-optics") blur(3px)!important;
+  }
+ }
+}
+@media (max-width:650px){:root{--lg-blur:12px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html[data-daybreak-theme] body.daybreak :is(.db-nav,.cx-card,.world-card,.corner-card,.media-entry-card,.deeplist-stats,.public-moments,.activity-panel,.song-player,.public-video-player,.pt-dialog,.lab-dialog,.deep-social-link,.deeplist-listener,.deeplist-listener-card,.deep-app,#lfm){background:var(--lg-fallback)!important}
+}
+@media (prefers-reduced-transparency:reduce){
+ html[data-daybreak-theme] body.daybreak :is(.db-nav,.cx-card,.world-card,.corner-card,.media-entry-card,.deeplist-stats,.public-moments,.activity-panel,.song-player,.public-video-player,.pt-dialog,.lab-dialog,.deep-social-link,.deeplist-listener,.deeplist-listener-card,.deep-app,#lfm){
+  background:var(--lg-fallback)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+}
+</style>
 </head>
 <body class="daybreak" data-world-motion="premium">
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><filter id="lg-optics" x="-8%" y="-30%" width="116%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .035" numOctaves="1" seed="8" result="opticalMap"/><feDisplacementMap in="SourceGraphic" in2="opticalMap" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div class="db-sky" aria-hidden="true"><div class="db-drift"><i></i><i></i><i></i><i></i></div></div>
 <i class="db-edge db-edge-a" aria-hidden="true"></i><i class="db-edge db-edge-b" aria-hidden="true"></i>
 <div class="geometric-background" aria-hidden="true"></div><canvas class="holiday-snow" aria-hidden="true"></canvas><noscript><style>.player-skeleton{display:none}.lfm{min-height:180px}</style></noscript><a class="skip-link" href="#mainContent">Skip to content</a>
