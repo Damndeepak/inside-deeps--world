@@ -1010,3 +1010,151 @@ html body.daybreak.black-chrome #memoryFilm .midnight-date{color:#c5d0db;font-va
 /* The leaderboard shortcut stays beside the existing date and ranking controls. */
 html body.daybreak .repeat-shortcut{gap:6px;padding:0 12px;white-space:nowrap;font-weight:750}
 html body.daybreak #deeplistStats .deeplist-stats-controls{flex-wrap:wrap}
+
+/* Openwide: make the rooms feel like sections of the page, not nested widgets. */
+html body.daybreak.black-chrome #mainContent.wrap{
+ width:calc(100% - 2 * clamp(10px,2.4vw,42px));max-width:1740px;
+}
+html body.daybreak.black-chrome #groundControl{
+ padding:clamp(17px,3.4vw,54px);gap:clamp(18px,2.8vw,36px);
+}
+html body.daybreak.black-chrome #groundControl .ground-listeners>.world-heading{
+ margin-bottom:clamp(12px,1.5vw,19px);
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners{
+ --featured-pad:clamp(16px,2.1vw,30px);--featured-cover:clamp(68px,7.8vw,120px);
+ gap:clamp(12px,1.6vw,22px);
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #groundControl .featured-listeners #lfm{
+ --lg-fill:linear-gradient(142deg,#2c4053e3,#101b28eb 60%,#172938e8);
+ --lg-glint:radial-gradient(ellipse at 10% -19%,#b6dcf478,transparent 61%);
+ min-height:270px!important;justify-content:flex-start;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #groundControl #deeplistQueenSlot>.deeplist-listener-card{
+ min-height:270px!important;
+ background:radial-gradient(ellipse at 7% -24%,#f2c9dec9,transparent 65%),linear-gradient(145deg,#503c50,#302638 64%,#3d2e40)!important;
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .player-top{
+ padding-bottom:clamp(10px,1.25vw,17px);border-bottom-color:#d3eaff30;
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .lfm-card{
+ margin-top:clamp(15px,1.95vw,27px);gap:clamp(12px,1.6vw,22px);
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm #lfmBody{
+ margin-bottom:clamp(12px,1.6vw,22px);
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .player-open{
+ min-height:46px;margin-top:auto;
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .lfm-cover,
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .deeplist-listener-cover{
+ border-radius:clamp(12px,1.2vw,19px)!important;
+}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .deeplist-listener-info>small{margin-top:6px}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .frequency-bars{margin-top:clamp(8px,1.45vw,18px)}
+html[data-daybreak-theme] body.daybreak.black-chrome #groundControl #deeplistListeners{
+ gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+}
+html body.daybreak.black-chrome #groundControl #deeplistListeners>.deeplist-listener-card{
+ min-height:109px!important;padding:15px!important;gap:13px;border-radius:17px!important;
+}
+html body.daybreak.black-chrome #groundControl #deeplistListeners .deeplist-listener-info{
+ min-width:0;overflow-wrap:anywhere;
+}
+
+html[data-daybreak-theme] body.daybreak.black-chrome #cxChat{
+ margin-block:clamp(45px,7vw,110px) clamp(25px,4vw,55px);
+ padding:clamp(16px,3.6vw,53px)!important;
+ border:0!important;
+ border-block:1px solid var(--db-line)!important;
+ border-radius:clamp(15px,2.5vw,34px)!important;
+ background:linear-gradient(155deg,#161e27 0%,#11171e 63%,#141c24)!important;
+ box-shadow:none!important;
+}
+html[data-daybreak-theme=daylight] body.daybreak.black-chrome #cxChat{
+ background:linear-gradient(145deg,#f9fbfe,#eef3f8)!important;
+}
+html body.daybreak.black-chrome #cxChat .deep-chat-intro{margin-bottom:clamp(14px,2vw,28px)}
+html body.daybreak.black-chrome #cxChat .deep-chat-intro>p:last-child{margin:11px 0 0;line-height:1.6}
+html body.daybreak.black-chrome #cxChat .cx-head{
+ border-top:1px solid var(--db-line)!important;padding-top:clamp(11px,1.5vw,19px);
+}
+html body.daybreak.black-chrome #cxChat .cx-id{
+ margin:8px 0 0;padding:0!important;flex-wrap:wrap;gap:9px;background:none!important;border:0!important;
+}
+html body.daybreak.black-chrome #cxChat .cx-id .identity-pill{background:var(--db-field);border-color:var(--db-line)}
+html body.daybreak.black-chrome #cxChat .cx-threadwrap{
+ border:0!important;background:none!important;box-shadow:none!important;
+}
+html body.daybreak.black-chrome #cxChat .cx-thread{
+ border:0!important;background:none!important;box-shadow:none!important;
+ height:clamp(375px,58svh,640px);min-height:260px;
+ padding:clamp(12px,2vw,24px) clamp(3px,.9vw,13px) clamp(15px,1.85vw,26px);
+}
+html body.daybreak.black-chrome #cxChat .cx-row.first{margin-top:clamp(12px,1.5vw,20px)}
+html body.daybreak.black-chrome #cxChat .cx-row:not(.first){margin-top:5px}
+html body.daybreak.black-chrome #cxChat .cx-bubble{
+ max-width:min(85%,740px);padding:clamp(10px,1.1vw,15px) clamp(12px,1.5vw,20px);
+ border-color:transparent!important;
+}
+html body.daybreak.black-chrome #cxChat .cx-text{
+ font-size:clamp(14px,1.22vw,17px);line-height:1.56;overflow-wrap:anywhere;
+}
+html body.daybreak.black-chrome #cxChat .cx-composer{
+ background:transparent!important;border:0!important;box-shadow:none!important;min-width:0;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #cxChat #cxForm{
+ gap:clamp(5px,1vw,13px);margin-top:12px;padding:clamp(8px,1.3vw,15px);
+ border-radius:clamp(13px,1.9vw,21px)!important;align-items:end;
+ border:1px solid var(--db-line)!important;background:var(--db-field)!important;
+ box-shadow:inset 0 1px 0 #afc8df1c!important;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #cxChat #cxForm:focus-within{
+ border-color:var(--db-accent)!important;box-shadow:0 0 0 1px var(--db-accent)!important;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #cxChat #cxInput{
+ background:transparent!important;border:0!important;min-height:57px;max-height:150px;
+ padding:14px clamp(9px,1.25vw,16px)!important;font-size:16px;line-height:1.5;
+}
+html body.daybreak.black-chrome #cxChat #cxForm :is(#cxAttach,#cxRecord){
+ width:44px;min-width:44px;min-height:44px;padding:0!important;
+}
+html body.daybreak.black-chrome #cxChat #cxSend{min-height:44px;flex:none;padding-inline:clamp(13px,1.8vw,25px)}
+html body.daybreak.black-chrome #cxChat .cx-foot{margin-top:10px}
+html body.daybreak.black-chrome .private-note{
+ padding:clamp(17px,3.3vw,46px);border-inline:0!important;
+}
+html body.daybreak.black-chrome .private-note form{gap:11px;margin-top:11px}
+html body.daybreak.black-chrome .private-note :is(input,textarea){min-height:47px;padding:12px 15px;}
+html body.daybreak.black-chrome .private-note textarea{min-height:117px}
+html body.daybreak.black-chrome #music .song-player:not(#psychoPlayer){
+ padding:clamp(18px,3vw,36px);min-width:0;
+}
+html body.daybreak.black-chrome #music .song-title{
+ font-size:clamp(21px,2.6vw,35px);line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere;
+}
+html body.daybreak.black-chrome #music .song-controls{gap:clamp(10px,1.5vw,18px)}
+html body.daybreak.black-chrome #music .song-play{width:46px;min-width:46px;min-height:46px;flex:0 0 46px}
+html body.daybreak.black-chrome #music .song-track{height:6px}
+@media(max-width:680px){
+ html body.daybreak.black-chrome #groundControl .featured-listeners{--featured-cover:clamp(64px,20vw,86px)}
+ html[data-daybreak-theme] body.daybreak.black-chrome #groundControl .featured-listeners #lfm,
+ html[data-daybreak-theme] body.daybreak.black-chrome #groundControl #deeplistQueenSlot>.deeplist-listener-card{min-height:215px!important}
+ html[data-daybreak-theme] body.daybreak.black-chrome #cxChat{padding:15px 11px!important}
+ html body.daybreak.black-chrome #cxChat .cx-thread{height:clamp(335px,51svh,475px);padding-inline:1px}
+ html body.daybreak.black-chrome #cxChat .cx-bubble{max-width:calc(100% - 38px)}
+ html body.daybreak.black-chrome #cxChat .cx-row.mine .cx-bubble{max-width:min(91%,740px)}
+ html body.daybreak.black-chrome #cxChat:not(.cx-keyboard) #cxForm{
+  display:grid;grid-template-columns:44px 44px minmax(0,1fr) auto;align-items:center;gap:7px;
+ }
+ html body.daybreak.black-chrome #cxChat:not(.cx-keyboard) #cxInput{grid-column:1/-1;grid-row:1;width:100%;min-height:65px}
+ html body.daybreak.black-chrome #cxChat:not(.cx-keyboard) #cxAttach{grid-column:1;grid-row:2}
+ html body.daybreak.black-chrome #cxChat:not(.cx-keyboard) #cxRecord{grid-column:2;grid-row:2}
+ html body.daybreak.black-chrome #cxChat:not(.cx-keyboard) #cxSend{grid-column:4;grid-row:2}
+ /* Keep the original compact keyboard layout and the thread height set by its viewport handler. */
+ html[data-daybreak-theme] body.daybreak.black-chrome #cxChat.cx-keyboard{padding:8px!important}
+ html[data-daybreak-theme] body.daybreak.black-chrome #cxChat.cx-keyboard #cxForm{display:flex!important;gap:4px;margin-top:6px;padding:5px}
+ html[data-daybreak-theme] body.daybreak.black-chrome #cxChat.cx-keyboard #cxInput{min-height:45px;padding-block:9px!important}
+}
+/* The composer already highlights its entire border when any control has focus. */
+html body.daybreak.black-chrome #cxChat #cxForm #cxInput:focus-visible{outline:none!important}
