@@ -364,6 +364,61 @@ body #homeMemories a:hover img{transform:scale(1.025)}
 @media(max-width:640px){body .deep-nav,body .cx-card,body .world-card,body .corner-card,body .song-player,body #lfm{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(145deg,#171725f5,#0b0b14f5)!important}body #homeMemories{columns:2 120px;column-gap:9px}.lg-orb{opacity:.14}.lg-edge{width:2px}#lg-cursor{display:none}body .world-hero .world-hero-title{font-size:clamp(42px,12vw,76px)!important;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lg-orb,.lg-edge:after,.lg-reveal,.lg-eq i,.lg-disc,body .deep-hero .world-hero-title span{animation:none!important}.lg-tilt{transform:none!important}#lg-cursor{display:none}}
 </style>
+<style id="liquid-glass-v2">
+:root{color-scheme:dark!important;--lg-glass:rgba(255,255,255,.08);--lg-edge:rgba(255,255,255,.25);--lg-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 20px 40px rgba(0,0,0,.50),0 0 30px rgba(0,240,255,.15);--lg-highlight:linear-gradient(to bottom,rgba(255,255,255,.35),rgba(255,255,255,.06) 9%,transparent 30%);--lg-blur:blur(20px) saturate(180%)}
+html,body{background:#050508!important;color:#f7f7ff!important}
+body>.geometric-background{background:transparent!important;opacity:.06!important;pointer-events:none}
+body>.ocean-background{display:none!important}
+#lg-atmosphere{inset:-48px 0!important;background:radial-gradient(ellipse at 12% 22%,#063e48 0%,transparent 53%),radial-gradient(ellipse at 94% 14%,#45104e 0%,transparent 48%),radial-gradient(ellipse at 80% 79%,#26104e 0%,transparent 52%),radial-gradient(ellipse at 5% 94%,#064032 0%,transparent 44%),#050508!important}
+#lg-atmosphere .lg-orb{opacity:.78!important;background:radial-gradient(circle at 50% 50%,var(--tone) 0%,transparent 68%)!important}
+#lg-atmosphere:after{opacity:.48}
+#lg-atmosphere .lg-orb:nth-child(1){--tone:#00f0ff90!important;--size:85vmax!important}
+#lg-atmosphere .lg-orb:nth-child(2){--tone:#ff00e57a!important;--size:66vmax!important}
+#lg-atmosphere .lg-orb:nth-child(3){--tone:#a100ff88!important;--size:78vmax!important}
+#lg-atmosphere .lg-orb:nth-child(4){--tone:#00ff8870!important;--size:57vmax!important}
+body #mainContent{background:transparent!important}
+body #mainContent :is(.deep-nav,.deep-hero,.cx-card,.world-card,.corner-card,.media-entry-card,.deeplist-stats,.public-moments,.activity-panel,.song-player,.public-video-player,.deep-social-link,.public-memory,.deeplist-listener-card,.deep-footer,.memory-film-stage,.public-media-feature),
+body #mainContent #lfm,body #mainContent #cxChat,body #mainContent #deeplistListeners .deeplist-listener-card{
+ background:var(--lg-highlight),var(--lg-glass)!important;
+ border:1px solid var(--lg-edge)!important;border-top-color:rgba(255,255,255,.52)!important;border-bottom-color:rgba(255,255,255,.15)!important;
+ border-radius:24px!important;box-shadow:var(--lg-shadow)!important;
+ -webkit-backdrop-filter:var(--lg-blur)!important;backdrop-filter:var(--lg-blur)!important;
+ color:#f7f7ff!important;
+}
+body #mainContent .deep-nav{border-radius:999px!important;outline:none!important}
+body #mainContent .deep-footer{padding:24px clamp(16px,4vw,36px)!important;margin-block:24px!important}
+body #mainContent .deep-hero{min-height:clamp(320px,46vw,510px)!important}
+body #mainContent .deep-hero:after{content:none!important}
+body #mainContent .world-hero-title{color:#f7f7ff!important;text-shadow:0 8px 35px #05050866!important}
+body #mainContent .world-hero-title span{background-image:linear-gradient(105deg,#eaffff,#00f0ff 32%,#e6baff 65%,#ff70ed)!important}
+body #mainContent .public-moments :is(.world-heading h2,.world-note,.world-link),body #mainContent .public-memory figcaption{color:#f2f0ff!important}
+body #mainContent .deep-footer :is(p,a),body #mainContent .deep-nav a{color:#e9e9ff!important}
+body #mainContent :is(.world-button,.hero-cta,.deep-social-link,.cx-tool,.player-open,.world-link,.cx-send,.rail-controls button){background:linear-gradient(180deg,#ffffff40,transparent 55%),rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.28)!important;border-top-color:#ffffff85!important;box-shadow:inset 0 1px 0 #ffffff50,0 6px 20px #0004,0 0 16px #00f0ff18!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important;color:#f6f7ff!important;border-radius:999px!important}
+body #mainContent .deep-social-link{border-radius:24px!important}
+body #mainContent :is(.world-button.primary,.cx-send){background:linear-gradient(180deg,#ffffff55,transparent 60%),rgba(0,240,255,.16)!important;color:#efffff!important;border-color:#b9ffff80!important}
+body #mainContent #lfm{background:linear-gradient(130deg,#ffffff35,transparent 40%),var(--lg-highlight),rgba(255,255,255,.08)!important;border-color:#b9ffff80!important;border-top-color:#e0ffffb0!important;box-shadow:inset 0 1px 0 #fff9,inset 0 0 30px #b9ffff13,0 24px 64px #0008,0 0 48px #00f0ff33!important}
+body #mainContent #lfm .player-wash{display:none!important}
+body #mainContent #lfm.is-playing,body #mainContent #lfm.lg-playing{border-color:#00ff8890!important}
+body #mainContent [data-royal-player="king"] #lfm,body #mainContent #deeplistListeners [data-royal-player="king"]{border-color:#efc97a!important}
+body #mainContent [data-royal-player="queen"] #lfm,body #mainContent #deeplistListeners [data-royal-player="queen"]{border-color:#ee92ce!important}
+body #mainContent .public-memory{overflow:hidden!important}
+body #mainContent #homeMemories{background:transparent!important}
+body #mainContent .public-memory img{display:block;width:100%;height:auto;border-radius:16px 16px 0 0!important}
+body #mainContent .lg-v2-sweep{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:3}
+body #mainContent .lg-v2-sweep::before{content:"";position:absolute;inset:-10%;background:linear-gradient(110deg,transparent 36%,rgba(255,255,255,.025) 42%,rgba(255,255,255,.19) 49%,rgba(255,255,255,.035) 56%,transparent 64%);transform:translate3d(-110%,0,0);opacity:0;animation:lg-v2-sweep 4s cubic-bezier(.3,.1,.25,1) infinite;animation-delay:var(--lg-phase,0s);animation-play-state:paused}
+body #mainContent .lg-v2-visible>.lg-v2-sweep::before{animation-play-state:running}
+@keyframes lg-v2-sweep{0%,28%{transform:translate3d(-110%,0,0);opacity:0}35%{opacity:1}70%{transform:translate3d(110%,0,0);opacity:.8}75%,100%{transform:translate3d(110%,0,0);opacity:0}}
+body #mainContent .lg-v2-surface{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s}
+@media(hover:hover) and (pointer:fine){
+body #mainContent .lg-v2-surface:not(.deep-nav):not(.cx-card):not(.activity-panel):not(.public-moments):not(.memory-film-stage):hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,-4px,0)}
+body #mainContent .lg-v2-surface:hover{border-color:#00f0ff99!important;box-shadow:inset 0 1px 0 #ffffff80,0 20px 40px #0008,0 0 35px #00f0ff35!important;backdrop-filter:blur(24px) saturate(180%)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important}
+body #mainContent .lg-v2-surface:nth-child(even):hover{border-color:#ff00e599!important;box-shadow:inset 0 1px 0 #ffffff80,0 20px 40px #0008,0 0 35px #ff00e535!important}}
+@media(max-width:640px){body #mainContent :is(.deep-nav,.cx-card,.world-card,.corner-card,.song-player,.public-memory,.deep-footer),body #mainContent #lfm{-webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important}body #mainContent .deep-nav{gap:12px!important}#lg-atmosphere .lg-orb{opacity:.68!important}}
+@supports not ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))){body #mainContent .lg-v2-surface{background:var(--lg-highlight),rgba(19,22,38,.60)!important}}
+@media(prefers-reduced-motion:reduce){body #mainContent .lg-v2-sweep::before{animation:none!important}body #mainContent .lg-v2-surface{transform:none!important}}
+@media(prefers-reduced-transparency:reduce){body #mainContent .lg-v2-surface{background:linear-gradient(145deg,#303547,#191c2b)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+html.page-hidden #lg-atmosphere .lg-orb,html.page-hidden .lg-edge::after,html.page-hidden #mainContent .lg-v2-sweep::before{animation-play-state:paused!important}
+</style>
 </head>
 <body data-world-motion="premium">
 <div class="geometric-background" aria-hidden="true"></div><canvas class="holiday-snow" aria-hidden="true"></canvas><noscript><style>.player-skeleton{display:none}.lfm{min-height:180px}</style></noscript><a class="skip-link" href="#mainContent">Skip to content</a>
@@ -959,6 +1014,15 @@ const cards=document.querySelectorAll(".corner-card,.deep-social-link,.media-ent
 const player=document.getElementById("lfm"),label=document.getElementById("lfmLabel");if(player&&label){const eq=document.createElement("span");eq.className="lg-eq";eq.setAttribute("aria-hidden","true");for(let i=0;i<5;i++){const bar=document.createElement("i");bar.style.setProperty("--i",i);eq.append(bar)}const disc=document.createElement("span");disc.className="lg-disc";disc.setAttribute("aria-hidden","true");label.after(eq,disc);const sync=()=>{const t=label.textContent.trim();player.classList.toggle("lg-playing",/now playing|live|listening now/i.test(t)&&!/offline|not playing|last played/i.test(t))};new MutationObserver(sync).observe(label,{childList:true,characterData:true,subtree:true});sync()}
 if(fine.matches&&!reduced.matches){const cursor=document.createElement("div");cursor.id="lg-cursor";cursor.setAttribute("aria-hidden","true");document.body.append(cursor);let frame=0,x=0,y=0;document.addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;if(!frame)frame=requestAnimationFrame(()=>{frame=0;cursor.style.transform="translate3d("+(x-14)+"px,"+(y-14)+"px,0)";cursor.style.opacity="1"})},{passive:true});document.documentElement.addEventListener("pointerleave",()=>cursor.style.opacity="0")}
 let scrollFrame=0;addEventListener("scroll",()=>{if(scrollFrame||reduced.matches)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;ambient.style.transform="translate3d(0,"+(-Math.min(scrollY*.025,45))+"px,0)"})},{passive:true});document.addEventListener("visibilitychange",()=>{ambient.querySelectorAll(".lg-orb").forEach(e=>e.style.animationPlayState=document.hidden?"paused":"running");document.querySelectorAll(".lg-edge").forEach(e=>e.style.visibility=document.hidden?"hidden":"visible")});
+})();
+</script>
+<script id="liquid-glass-v2-motion">
+(()=>{"use strict";const root=document.getElementById("mainContent");if(!root)return;
+const selector=".deep-nav,.deep-hero,.cx-card,.world-card,.corner-card,.media-entry-card,.deeplist-stats,.public-moments,.activity-panel,.song-player,.public-video-player,.deep-social-link,.public-memory,.deeplist-listener-card,.deep-footer,.memory-film-stage,.public-media-feature,#lfm";
+const observed=new WeakSet();let n=0;const io="IntersectionObserver" in window?new IntersectionObserver(entries=>{entries.forEach(e=>e.target.classList.toggle("lg-v2-visible",e.isIntersecting))},{threshold:0}):null;
+function enhance(el){if(observed.has(el))return;observed.add(el);el.classList.add("lg-v2-surface");if(getComputedStyle(el).position==="static")el.style.position="relative";const old=Array.from(el.children).find(e=>e.classList.contains("lg-shine"));if(old)old.remove();const sweep=document.createElement("span");sweep.className="lg-v2-sweep";sweep.setAttribute("aria-hidden","true");sweep.style.setProperty("--lg-phase",(-((n++*0.67)%4))+"s");el.append(sweep);if(io)io.observe(el);else el.classList.add("lg-v2-visible")}
+root.querySelectorAll(selector).forEach(enhance);new MutationObserver(records=>{for(const rec of records)for(const node of rec.addedNodes){if(node.nodeType!==1||node.classList.contains("lg-v2-sweep"))continue;if(node.matches(selector))enhance(node);node.querySelectorAll(selector).forEach(enhance)}}).observe(root,{childList:true,subtree:true});
+function stopDecorativeOcean(){document.querySelectorAll("body>.ocean-background video").forEach(v=>v.pause())}stopDecorativeOcean();document.addEventListener("visibilitychange",()=>{if(!document.hidden)stopDecorativeOcean()});
 })();
 </script>
 </body></html>
