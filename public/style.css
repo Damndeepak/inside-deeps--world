@@ -871,3 +871,138 @@ html[data-daybreak-theme] body.daybreak.black-chrome .db-hero .db-playlink{
  background:radial-gradient(ellipse at 14% -30%,#f0f9ffb3,transparent 74%),
             radial-gradient(ellipse at 98% 124%,#90daff78,transparent 81%),#364b60df!important;
 }
+
+/* One listening scene: the two featured cards share a footprint, with listeners below. */
+html body.daybreak.black-chrome #groundControl{
+ grid-template-columns:minmax(0,1fr);gap:clamp(17px,2.25vw,32px);
+ align-items:start;
+}
+html body.daybreak.black-chrome #groundControl .ground-copy{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 18px;
+}
+html body.daybreak.black-chrome #groundControl .ground-index{grid-column:1/-1;margin:0}
+html body.daybreak.black-chrome #groundControl .ground-copy>p:last-child{margin:0 0 4px;max-width:29ch}
+html body.daybreak.black-chrome .ground-listeners{display:block;min-width:0}
+html body.daybreak.black-chrome .ground-listeners>.world-heading{margin:0 0 10px}
+html body.daybreak.black-chrome .ground-listeners>.world-heading h2{
+ font-size:clamp(18px,2.35vw,27px)!important;color:#eef5fb!important;-webkit-text-fill-color:#eef5fb!important;letter-spacing:-.04em!important;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome .ground-listeners>.world-heading .world-link{
+ background:linear-gradient(145deg,#3b5168a8,#15232ed9)!important;color:#f2f8fe!important;
+ border-color:#bddefc65!important;padding:0 11px!important;font-size:11px!important;flex:none;
+}
+html body.daybreak.black-chrome .ground-listeners #deeplistConnectionCount{
+ color:#b4c6d6!important;margin:0 0 10px;font-size:11px;
+}
+html body.daybreak.black-chrome .ground-listeners #deeplistConnectionCount:empty{display:none}
+html body.daybreak.black-chrome #groundControl .featured-listeners{
+ --featured-pad:clamp(15px,2vw,24px);--featured-cover:clamp(57px,7.5vw,94px);
+ display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:clamp(10px,1.6vw,19px);align-items:stretch;
+ margin:0 0 clamp(16px,2vw,23px);
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners:has(#deeplistQueenSlot:not([hidden])){
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners>.chalk-live-wrap{
+ display:flex;min-width:0;min-height:0!important;align-items:stretch;align-self:stretch;margin:0!important;padding:0!important;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #groundControl .featured-listeners #lfm{
+ display:flex;flex-direction:column;align-items:stretch;min-height:214px!important;
+ padding:var(--featured-pad)!important;
+}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .lfm-card{grid-template-columns:var(--featured-cover) minmax(0,1fr)}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .player-open{margin-top:auto}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .player-open{align-self:flex-start}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm #lfmBody{margin-bottom:10px}
+html body.daybreak.black-chrome #groundControl .featured-listeners #lfm .player-progress:not([hidden]){margin-bottom:10px}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot:not([hidden]){
+ display:grid;min-width:0;align-items:stretch;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #groundControl #deeplistQueenSlot>.deeplist-listener-card{
+ display:grid!important;grid-template-columns:var(--featured-cover) minmax(0,1fr);align-content:center;align-items:center;
+ text-align:left;gap:clamp(12px,2vw,24px);height:100%;width:100%!important;min-height:214px!important;margin:0!important;
+ padding:var(--featured-pad)!important;box-sizing:border-box;border-radius:26px!important;
+ color:#f9f1f6!important;
+ background:radial-gradient(ellipse at 8% -32%,#f3c7dfa6,transparent 69%),linear-gradient(145deg,#493647 0%,#251f2d 53%,#382b3b 100%)!important;
+ border:1px solid #efd1e3a6!important;border-right-color:#bb8fa76a!important;border-bottom-color:#bb8fa76a!important;
+ box-shadow:inset 0 1px 1px #fbe6f59c,inset 0 -1px 2px #ecc7e138,0 15px 31px -14px #0b030ebf!important;
+ -webkit-backdrop-filter:blur(12px) saturate(130%)!important;backdrop-filter:blur(12px) saturate(130%)!important;
+}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .deeplist-listener-cover{
+ display:grid;place-items:center;width:100%!important;height:auto!important;aspect-ratio:1;min-width:0;
+ margin:0;border-radius:14px!important;background:radial-gradient(ellipse at 65% 25%,#936988,#36263c 72%);color:#fdebf6;
+ border:1px solid #f0cde38a;box-shadow:inset 0 1px 0 #ffeaf2a0,0 9px 22px #1508148c;
+}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .deeplist-listener-info{min-width:0;overflow-wrap:anywhere}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .deeplist-listener-info strong{
+ color:#fff0f8!important;font:700 clamp(17px,2.8vw,35px)/1.12 var(--db-display)!important;letter-spacing:-.045em;
+}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .deeplist-listener-info>span{color:#f3ddea!important;font-size:clamp(12px,1.27vw,15px)}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .deeplist-listener-info>small{color:#eacddd!important}
+html body.daybreak.black-chrome #groundControl #deeplistQueenSlot .frequency-bars{color:#f3bfda}
+html[data-daybreak-theme] body.daybreak.black-chrome #groundControl #deeplistListeners{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px;margin:0;overflow:visible!important;padding:0;
+}
+html body.daybreak.black-chrome #groundControl #deeplistListeners>.deeplist-listener-card{
+ display:flex;align-items:center;gap:10px;width:100%!important;min-width:0!important;min-height:106px!important;
+ padding:11px!important;border-radius:15px!important;color:#eff5ff!important;
+ background:linear-gradient(145deg,#202b35,#111820)!important;border:1px solid #afcde647!important;
+ box-shadow:inset 0 1px 0 #dceeff1e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body.daybreak.black-chrome #groundControl #deeplistListeners>.deeplist-listener-card .deeplist-listener-cover{
+ width:51px!important;height:51px!important;flex:0 0 51px;
+}
+html body.daybreak.black-chrome #groundControl #deeplistListeners :is(.world-note,.deeplist-listener-info span,.deeplist-listener-info small){
+ color:#c4d2e0!important;
+}
+html body.daybreak.black-chrome #groundControl .ground-listeners .rail-footer:has(button:disabled):not(:has(button:not(:disabled))){display:none}
+html body.daybreak.black-chrome .activity-grid:has(#worldHistory){grid-template-columns:minmax(0,1fr)}
+@media(max-width:680px){
+ html body.daybreak.black-chrome #groundControl .ground-copy{grid-template-columns:minmax(0,1fr);gap:5px}
+ html body.daybreak.black-chrome #groundControl .ground-copy>p:last-child{margin:2px 0 0;max-width:unset}
+ html body.daybreak.black-chrome #groundControl .featured-listeners:has(#deeplistQueenSlot:not([hidden])){grid-template-columns:minmax(0,1fr)}
+ html[data-daybreak-theme] body.daybreak.black-chrome #groundControl .featured-listeners #lfm,
+ html[data-daybreak-theme] body.daybreak.black-chrome #groundControl #deeplistQueenSlot>.deeplist-listener-card{min-height:190px!important}
+}
+
+/* Editorial polish: quiet surfaces let the heading, pictures and glass controls lead. */
+html body.daybreak.black-chrome .db-hero::after{
+ content:""!important;position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse at 12% 55%,#03070aa6,transparent 59%),linear-gradient(90deg,#05080c38,transparent 69%)!important;
+}
+html body.daybreak.black-chrome .db-hero .db-lede{ text-shadow:0 1px 8px #020509,0 2px 16px #04080a; }
+html body.daybreak.black-chrome .db-hero h1.world-hero-title{filter:drop-shadow(0 3px 11px #0509128a)}
+@media(max-width:550px){
+ html body.daybreak.black-chrome .db-hero::after{
+  background:linear-gradient(15deg,#05080eaf 8%,#080d15a1 33%,#09101b45 63%,transparent 84%)!important;
+ }
+}
+html[data-daybreak-theme=dark] body.daybreak.black-chrome :is(.cx-card,.world-card,.corner-card,.media-entry-card,.public-video-player,.song-player,.deeplist-stats,.activity-panel,.deep-social-link,.deep-app){
+ background:#141a21!important;border-color:#a8c3da33!important;
+ box-shadow:inset 0 1px 0 #dae9f51b,0 10px 28px -16px #000a!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html[data-daybreak-theme=daylight] body.daybreak.black-chrome :is(.cx-card,.world-card,.corner-card,.media-entry-card,.public-video-player,.song-player,.deeplist-stats,.activity-panel,.deep-social-link,.deep-app){
+ background:#eff3f7!important;border-color:#7c9bb450!important;
+ box-shadow:inset 0 1px 0 #fff,0 10px 28px -19px #253b4c54!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html[data-daybreak-theme] body.daybreak.black-chrome #memoryFilm.midnight-museum{
+ background:#10151b!important;box-shadow:inset 0 1px 0 #e3f5ff21,0 25px 62px -34px #03090eb0!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.daybreak.black-chrome #memoryFilm #homeMemories{gap:clamp(5px,1vw,14px)}
+html[data-daybreak-theme] body.daybreak.black-chrome #memoryFilm #homeMemories .public-memory{
+ border-color:#afc6da35!important;border-radius:clamp(5px,.9vw,12px)!important;background:#090d12;box-shadow:none!important;
+}
+html body.daybreak.black-chrome #memoryFilm #homeMemories .public-memory:first-child>a{background:#0b1017}
+html body.daybreak.black-chrome #memoryFilm #homeMemories .public-memory figcaption{
+ background:#111821;border-top:1px solid #e1edf51f;
+}
+html body.daybreak.black-chrome #memoryFilm #homeMemories .public-memory:first-child .midnight-title{font-size:clamp(13px,1.5vw,18px)}
+html body.daybreak.black-chrome #memoryFilm .midnight-date{color:#c5d0db;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){
+ html[data-daybreak-theme] body.daybreak.black-chrome #memoryFilm #homeMemories .public-memory:is(:hover,:focus-within){
+  border-color:#c8d9e989!important;box-shadow:none!important;
+ }
+}

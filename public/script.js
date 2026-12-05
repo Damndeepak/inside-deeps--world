@@ -121,11 +121,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const quiet=matchMedia('(prefers-reduced-motion: reduce)');
   const smallScreen=matchMedia('(pointer: coarse)');
   const composer=document.getElementById('cxForm');
+  const planet=document.querySelector('.db-hero .db-disc');
   const spread=(min,max)=>min+Math.random()*(max-min);
   const TWO_PI=Math.PI*2;
   const RANGE=[.8,1.45,2.3,3.15,4.1,5.2];
   let width=0,height=0,scale=1,frame=0,previous=0,sim=0;
-  let wind=17,targetWind=17,gustAt=1.8,flakes=[],keepOut=null,dirty=true;
+  let wind=17,targetWind=17,gustAt=1.8,flakes=[],keepOut=null,planetShade=null,dirty=true;
   let compact=smallScreen.matches;
   let fpsStep=compact?32:22;
   const makeAtlas=(hue,edge)=>{
@@ -178,7 +179,13 @@ document.addEventListener('DOMContentLoaded', () => {
       gustAt=sim+spread(2.9,6.7);
     }
     wind+=(targetWind-wind)*(1-Math.exp(-dt*.85));
-    if(dirty){keepOut=composer?.getBoundingClientRect()||null;dirty=false;}
+    if(dirty){
+      keepOut=composer?.getBoundingClientRect()||null;
+      const orb=planet?.getBoundingClientRect();
+      planetShade=orb&&orb.bottom>0&&orb.top<height&&orb.width>0&&orb.height>0?
+        {x:orb.left+orb.width*.5,y:orb.top+orb.height*.5,rx:orb.width*.58,ry:orb.height*.58}:null;
+      dirty=false;
+    }
     ctx.clearRect(0,0,width,height);
     const atlas=document.documentElement.dataset.daybreakTheme==='dark'?bright:shade;
     for(let i=0;i<flakes.length;i++){
@@ -191,7 +198,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if(p.x < -24)p.x=width+23;else if(p.x>width+24)p.x=-23;
       if(p.y>height+24){flakes[i]=makeFlake(false);continue;}
       if(keepOut&&p.y>keepOut.top-14&&p.y<keepOut.bottom+8&&p.x>keepOut.left-6&&p.x<keepOut.right+6)continue;
-      ctx.globalAlpha=p.opacity;
+      // Tone down flakes across the brightest area of the opening shot.
+      let dim=1;
+      if(planetShade){
+        const dx=(p.x-planetShade.x)/planetShade.rx,dy=(p.y-planetShade.y)/planetShade.ry;
+        dim-=.63*Math.max(0,1-dx*dx-dy*dy);
+      }
+      ctx.globalAlpha=p.opacity*dim;
       ctx.drawImage(atlas,p.size*20,0,20,20,p.x-10,p.y-10,20,20);
     }
     ctx.globalAlpha=1;

@@ -20,6 +20,7 @@ async function load(){
   clearExpiries();
   const wanted=new Set((d.listeners||[]).map(v=>v.channel));
   for(const [channel,card] of cards)if(!wanted.has(channel)){card.remove();cards.delete(channel)}
+  if(!queen||(d.listeners||[]).some(visitor=>visitor!==queen))box.querySelector('.listener-empty-note')?.remove();
   if(!cards.size&&d.listeners?.length)box.replaceChildren();
   if(!d.listeners?.length){const message='No other listeners are sharing right now. Connect your Deeplist to join.';if(box.textContent!==message){const empty=document.createElement('p');empty.className='world-note';empty.textContent=message;box.replaceChildren(empty);}}
   let index=0;
@@ -60,6 +61,10 @@ async function load(){
     if(box.children[index]!==card)box.insertBefore(card,box.children[index]||null);
     index++;
    }
+  }
+  if(queen&&index===0&&!box.querySelector('.listener-empty-note')){
+   const note=document.createElement('p');note.className='world-note listener-empty-note';note.textContent='No other listeners are sharing right now.';
+   box.replaceChildren(note);
   }
  failures=0;
  }catch{failures++;if(!cards.size){const message='Connected listeners are unavailable right now.';if(box.textContent!==message)box.textContent=message;}}
