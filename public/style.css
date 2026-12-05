@@ -464,3 +464,223 @@ html body.daybreak .db-edge::before{filter:blur(2.8px)}
  .orbitpass-glint,.orbitpass-spark{opacity:0}
  .orbitpass-bands{opacity:.34;transform:rotate(-29deg) scaleY(.53)}
 }
+
+/* Ground Control: the hero's orbital light passes into the live radio deck. */
+html body.daybreak .deep-hero.db-hero:has(+.ground-control){margin-bottom:0!important}
+html body.daybreak .db-visual{
+ translate:calc(var(--orbit-out,0) * 56px) calc(var(--orbit-out,0) * 96px);
+ scale:calc(1 - var(--orbit-out,0) * .10);
+}
+.ground-control{
+ position:relative;isolation:isolate;display:grid;align-items:center;
+ grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,5vw,75px);
+ margin:clamp(25px,3.8vw,54px) 0 clamp(42px,7vw,90px);padding:clamp(22px,4.2vw,56px);
+ border-radius:clamp(24px,3.4vw,40px);border:1px solid #b6a0f54d;
+ background:radial-gradient(ellipse at 84% -20%,#6c51a559,transparent 65%),linear-gradient(125deg,#100d1b,#0d0b15 70%,#131027);
+ box-shadow:inset 0 1px 0 #ffffff26,0 22px 55px -25px #080513d9;
+ color:#f8f2ff;
+}
+.ground-bridge{
+ position:absolute;z-index:-1;pointer-events:none;top:0;right:3%;width:52%;height:108px;
+ transform:translate3d(0,-64%,0);display:grid;justify-items:center;align-items:start;
+ opacity:calc(.32 + var(--dock-in,1)*.68);
+}
+.ground-bridge::before{
+ content:"";position:absolute;inset:0 0 0;
+ background:radial-gradient(ellipse at 50% 62%,#9c74ff6e,transparent 66%);
+}
+.ground-bridge i{
+ position:relative;width:100%;height:61px;margin-top:38px;
+ border-top:1px solid #ddc6ffae;border-radius:50%;box-shadow:0 -9px 22px -18px #bf9dff;
+ transform:rotate(-6deg) scaleX(calc(.84 + var(--dock-in,1)*.16));
+}
+.ground-bridge span{
+ position:absolute;top:36px;left:51%;width:6px;height:6px;border-radius:50%;background:#fff5ff;
+ box-shadow:0 0 9px 3px #c7a1ff;translate:0 calc((1 - var(--dock-in,1))*-23px);
+}
+.ground-copy,.ground-control .chalk-live-wrap{
+ min-width:0;position:relative;
+ opacity:calc(.76 + var(--dock-in,1)*.24);
+ translate:0 calc((1 - var(--dock-in,1))*16px);
+}
+.ground-index,.midnight-kicker{
+ display:flex;align-items:center;gap:8px;margin:0 0 15px;
+ color:#d0b8f9;font:750 10px/1.4 var(--db-font);letter-spacing:.16em;text-transform:uppercase;
+}
+.ground-index span,.midnight-kicker span{
+ padding:4px 7px;border-radius:5px;background:#d6afff18;border:1px solid #d6afff50;color:#e9d6ff
+}
+html body.daybreak .ground-copy h2{
+ font:700 clamp(38px,5.35vw,81px)/.95 var(--db-display)!important;
+ letter-spacing:-.09em!important;margin:0;color:#fcf7ff!important;-webkit-text-fill-color:#fcf7ff!important;text-shadow:none!important
+}
+html body.daybreak .ground-copy h2 span{color:#c3abff!important;-webkit-text-fill-color:#c3abff!important}
+.ground-control>.chalk-live-wrap{order:0!important;margin:0!important;padding:0!important;min-height:0!important}
+.ground-copy>p:last-child{font:500 clamp(13px,1.4vw,16px)/1.55 var(--db-font);color:#c6b8d8;margin:12px 0 0;max-width:32ch}
+
+html[data-daybreak-theme] body.daybreak .ground-control #lfm{
+ --lg-fill:linear-gradient(135deg,#342948c2 0%,#151226ed 64%,#15172ae8);
+ --lg-glint:radial-gradient(ellipse at 7% -8%,#c0a1ff5e,transparent 54%);
+ --lg-shadow:inset 0 1px 1px #fff7,inset 0 -1px 1px #b2c7ff35,0 15px 32px -14px #010006c9;
+ max-width:none;width:100%;margin:0!important;padding:clamp(13px,2vw,25px)!important;
+ min-height:0!important;scroll-margin-top:26px;
+}
+html[data-daybreak-theme] body.daybreak .ground-control #lfm .player-wash{
+ display:block!important;position:absolute;inset:-16% -8%;z-index:-1;pointer-events:none;
+ background-image:var(--album-art,none);background-size:cover;background-position:center;
+ filter:blur(23px) saturate(150%);mask-image:radial-gradient(ellipse at 76% 32%,#000 10%,transparent 67%);
+ transform:scale(1.12);opacity:.57!important;mix-blend-mode:screen;
+}
+html body.daybreak .ground-control #lfm .player-wash::after{content:none!important}
+html body.daybreak .ground-control #lfm .player-top{
+ display:flex;align-items:center;gap:7px;justify-content:flex-start;flex-wrap:wrap;
+ min-height:25px;padding:0 0 9px;border:0;border-bottom:1px solid #f0dfff32
+}
+html body.daybreak .ground-control #lfm .player-brand{
+ display:inline-flex;align-items:center;gap:8px;margin-right:auto;
+ font:750 clamp(8px,1.05vw,11px)/1.2 var(--db-font)!important;letter-spacing:.145em!important;
+ white-space:nowrap;
+}
+.ground-control .player-brand i{
+ display:inline-block;width:13px;height:10px;border:1px solid #dec9ff9c;border-radius:3px;
+ background:repeating-linear-gradient(90deg,transparent 0 2px,#d6baff66 2px 3px)
+}
+html body.daybreak .ground-control #lfm .lfm-label{
+ display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 8px;
+ border-radius:999px;background:#c0aad21f;border:1px solid #d9c7f445;
+ font:750 9px/1.25 var(--db-font)!important;text-transform:uppercase;letter-spacing:.11em!important;white-space:nowrap;
+ box-shadow:none!important;animation:none!important;
+}
+html body.daybreak .ground-control #lfm.is-playing .lfm-label{background:#41efb327;border-color:#80f8ce69;color:#afffdc!important}
+html body.daybreak .ground-control #lfm .lfm-label::before{
+ display:block;margin:0;width:5px;height:5px;border-radius:50%;content:"";background:#a299b5;box-shadow:none
+}
+html body.daybreak .ground-control #lfm.is-playing .lfm-label::before{background:#83ffca;box-shadow:0 0 9px #6effba}
+html body.daybreak .ground-control #lfm:not(.is-playing) .lfm-label::after{content:none!important}
+html body.daybreak .ground-control #lfm .lfm-card,
+html body.daybreak .ground-control #lfm .player-skeleton{
+ display:grid;grid-template-columns:clamp(58px,8vw,109px) minmax(0,1fr);
+ gap:clamp(12px,2vw,24px);align-items:center;text-align:left;margin:13px 0 0;padding:0;
+}
+html body.daybreak .ground-control #lfm .lfm-cover,
+html body.daybreak .ground-control #lfm .player-skeleton .skeleton-cover{
+ display:grid;place-items:center;aspect-ratio:1;height:auto!important;width:100%!important;
+ border-radius:14px!important;margin:0!important;padding:0;animation:none!important;
+ background:radial-gradient(circle at 70% 25%,#513679,#1c182d 67%);color:#e4d6ff;
+ box-shadow:0 9px 22px #06020e8a,inset 0 1px 0 #fff8;
+ font:700 clamp(26px,5vw,52px)/1 var(--db-display)!important;
+}
+html body.daybreak .ground-control #lfm .lfm-cover::after{
+ inset:0;border:0;border-radius:inherit;background:linear-gradient(143deg,#fcf0ff3b,transparent 28%,transparent 75%,#9680d337);
+}
+html body.daybreak .ground-control #lfm .lfm-cover img{border-radius:inherit}
+html body.daybreak .ground-control #lfm .player-skeleton .skeleton-cover{grid-row:span 2}
+html body.daybreak .ground-control #lfm .lfm-info{min-width:0;text-align:left}
+html body.daybreak .ground-control #lfm .lfm-title{
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;
+ font-size:clamp(17px,2.8vw,35px)!important;
+}
+html body.daybreak .ground-control #lfm .lfm-artist{display:block;margin:4px 0 0;font-size:clamp(11px,1.18vw,14px);overflow-wrap:anywhere}
+html body.daybreak .ground-control #lfm .frequency-name{font-size:8px!important;letter-spacing:.13em!important;margin-bottom:5px}
+html body.daybreak .ground-control #lfm .frequency-bars{
+ display:flex;align-items:center;gap:3px;height:13px;margin:8px 0 0;opacity:.42;
+}
+html body.daybreak .ground-control #lfm .frequency-bars i{width:3px;height:100%;transform:scaleY(.22);border-radius:2px}
+html body.daybreak .ground-control #lfm .frequency-bars i:nth-child(3n){transform:scaleY(.4)}
+html body.daybreak .ground-control #lfm .frequency-bars i:nth-child(n+9){display:none}
+html body.daybreak .ground-control #lfm.is-playing .frequency-bars{opacity:1}
+html body.daybreak .ground-control #lfm.is-playing .frequency-bars i{
+ animation:ground-meter .83s calc(var(--n)*-170ms) ease-in-out infinite alternate;
+}
+@keyframes ground-meter{0%{transform:scaleY(.26)}36%{transform:scaleY(.92)}59%{transform:scaleY(.45)}100%{transform:scaleY(.68)}}
+html body.daybreak .ground-control #lfm .live-lyric{min-height:0;margin:10px 0 0;text-align:left;font-size:clamp(11px,1.4vw,15px)}
+html body.daybreak .ground-control #lfm .player-progress{margin:11px 0 0}
+html body.daybreak .ground-control #lfm .progress-track>span{background:linear-gradient(90deg,#c7abff,#80ebcf)}
+html body.daybreak .ground-control #lfm .player-open{
+ margin:12px 0 0;min-height:44px;width:max-content;max-width:100%;
+ padding:4px 7px 4px 12px!important;gap:9px;font:700 11px/1.2 var(--db-font)!important;
+}
+html body.daybreak .ground-control #lfm .player-open .round-arrow{width:25px;height:25px;font-size:14px}
+
+/* Midnight Museum. Editorial photo sizes preserve source order at every width. */
+html[data-daybreak-theme] body.daybreak #memoryFilm.midnight-museum{
+ position:relative;isolation:isolate;
+ background:radial-gradient(ellipse at 4% -25%,#66539566,transparent 60%),linear-gradient(135deg,#1a1725,#100e18 68%,#181221)!important;
+ border-color:#bfadf45e #ae9ad945 #ae9ad936 #bfadf45e!important;
+ box-shadow:inset 0 1px 1px #ffffff37,0 25px 65px -32px #06020be6!important;
+ color:#f6edfe!important;
+}
+html body.daybreak #memoryFilm .midnight-heading{margin:0 0 clamp(18px,3.2vw,35px);gap:12px}
+html body.daybreak #memoryFilm .midnight-kicker{margin:0 0 10px}
+html body.daybreak #memoryFilm #momentsTitle{
+ color:#fcf4ff!important;-webkit-text-fill-color:#fcf4ff!important;
+ font-size:clamp(32px,5.7vw,76px)!important;
+}
+html body.daybreak #memoryFilm #momentsTitle span{color:#d2b4ff!important;-webkit-text-fill-color:#d2b4ff}
+.midnight-sub{margin:9px 0 0;color:#cdbedb;font:500 clamp(12px,1.4vw,15px)/1.4 var(--db-font)}
+html[data-daybreak-theme] body.daybreak #memoryFilm .world-link{
+ flex:none;gap:6px;padding:0 clamp(10px,2vw,17px);color:#f8ebff!important;
+ background:linear-gradient(137deg,#c0a7f233,#7f69ae25)!important;border-color:#d9c5ff69!important;font:700 11px/1.2 var(--db-font)!important;
+}
+html body.daybreak #memoryFilm #homeMemories{
+ display:grid!important;grid-auto-flow:row;grid-template:repeat(2,clamp(135px,15.5vw,204px)) / repeat(12,minmax(0,1fr));
+ grid-auto-rows:clamp(145px,17vw,216px);gap:clamp(8px,1.25vw,16px);padding:0;overflow:visible!important;
+}
+html body.daybreak #memoryFilm #homeMemories:not(:has(.public-memory)){
+ display:flex!important;min-height:68px;gap:12px;align-items:center;flex-wrap:wrap
+}
+html body.daybreak #memoryFilm #homeMemories .world-note{color:#d7c8e4!important}
+html[data-daybreak-theme] body.daybreak #memoryFilm #homeMemories .public-memory{
+ display:grid;grid-template-rows:minmax(0,1fr) auto;grid-column:span 4;grid-row:span 1;
+ min-width:0;min-height:0;border-radius:clamp(9px,1.4vw,17px)!important;
+ background:#21192c;border-color:#cbb5f94a!important;box-shadow:0 6px 22px #0602116e!important;
+ transition:box-shadow .24s var(--db-ease),border-color .24s var(--db-ease);
+}
+html body.daybreak #memoryFilm #homeMemories .public-memory:first-child{grid-column:span 7;grid-row:span 2}
+html body.daybreak #memoryFilm #homeMemories .public-memory:nth-child(2),
+html body.daybreak #memoryFilm #homeMemories .public-memory:nth-child(3){grid-column:span 5}
+html body.daybreak #memoryFilm #homeMemories .public-memory:only-child{grid-column:1/-1}
+html body.daybreak #memoryFilm #homeMemories .public-memory>a{
+ position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 61% 33%,#604587,#251734 55%,#140d1b);
+}
+html body.daybreak #memoryFilm #homeMemories .public-memory>a::after{
+ content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b031842,transparent 31%,transparent 70%,#0e071f48)
+}
+html body.daybreak #memoryFilm #homeMemories .public-memory img[hidden]{display:none!important}
+.midnight-number,.midnight-open{
+ position:absolute;z-index:1;top:7px;left:7px;display:grid;place-items:center;
+ min-width:23px;height:23px;border:1px solid #fff6;border-radius:50%;background:#170f25b8;
+ color:#f9edff;font:750 9px/1 var(--db-font);
+}
+.midnight-open{left:auto;right:7px;font-size:13px}
+html body.daybreak #memoryFilm #homeMemories .public-memory figcaption{
+ position:static;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 8px;
+ padding:clamp(6px,1.15vw,12px);background:linear-gradient(120deg,#2c233b,#1b1528);
+ font:700 clamp(11px,1.3vw,15px)/1.3 var(--db-font);color:#f8eeff;
+ overflow:visible;white-space:normal;
+}
+.midnight-title{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.midnight-date{flex:none;font:650 10px/1.4 var(--db-font);color:#c7b1df}
+@media(hover:hover) and (pointer:fine){
+ html[data-daybreak-theme] body.daybreak #memoryFilm #homeMemories .public-memory:is(:hover,:focus-within){border-color:#d5b8ffb4!important;box-shadow:0 6px 24px #7f47ce58!important}
+}
+@media(max-width:700px){
+ .ground-control{grid-template-columns:minmax(0,1fr);gap:13px;padding:15px}
+ .ground-index{margin-bottom:9px}.ground-copy>p:last-child{margin-top:7px}
+ .ground-bridge{right:4%;width:60%}
+ html body.daybreak .db-visual{translate:calc(var(--orbit-out,0)*27px) calc(var(--orbit-out,0)*67px)}
+ html body.daybreak #memoryFilm .midnight-heading{flex-wrap:wrap}
+ html body.daybreak #memoryFilm #homeMemories{grid-template:clamp(154px,53vw,305px) / repeat(2,minmax(0,1fr));grid-auto-rows:clamp(122px,41vw,230px)}
+ html[data-daybreak-theme] body.daybreak #memoryFilm #homeMemories .public-memory{grid-column:auto;grid-row:auto}
+ html body.daybreak #memoryFilm #homeMemories .public-memory:first-child{grid-column:1/-1;grid-row:auto}
+ html body.daybreak #memoryFilm #homeMemories .public-memory:nth-child(2),
+ html body.daybreak #memoryFilm #homeMemories .public-memory:nth-child(3){grid-column:auto}
+ html body.daybreak #memoryFilm #homeMemories .public-memory:last-child:nth-child(even){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.daybreak .db-visual,.ground-copy,.ground-control .chalk-live-wrap,.ground-bridge span{translate:none!important;scale:none!important;opacity:1}
+ .ground-bridge i{transform:rotate(-6deg)}
+ html body.daybreak .ground-control #lfm.is-playing .frequency-bars i,
+ html body.daybreak .ground-control #lfm.is-playing .lfm-label::before{animation:none!important}
+ html body.daybreak #memoryFilm #homeMemories .public-memory{transition:none}
+}

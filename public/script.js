@@ -55,6 +55,9 @@
     }
 
     const drift=document.querySelector('.db-drift');
+    const station=document.getElementById('groundControl');
+    const soften=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
+    let planetPassed=-1,stationArrived=-1;
     let active=null, bounds=null, pointerX=0,pointerY=0, ticket=0;
     const reset=()=>{
       active?.style.removeProperty('--db-rx');
@@ -64,6 +67,15 @@
     const draw=()=>{
       ticket=0;
       if(document.hidden||motion.matches)return;
+      if(opener&&station){
+        const viewport=document.documentElement.clientHeight;
+        const hero=opener.getBoundingClientRect();
+        const dock=station.getBoundingClientRect();
+        const passed=Math.round(100*soften((viewport*.7-hero.bottom)/(viewport*.65)));
+        const arrived=Math.round(100*soften((viewport*.96-dock.top)/(viewport*.43)));
+        if(planetPassed!==passed){opener.style.setProperty('--orbit-out',passed/100);planetPassed=passed;}
+        if(stationArrived!==arrived){station.style.setProperty('--dock-in',arrived/100);stationArrived=arrived;}
+      }
       drift?.style.setProperty('--db-offset',-Math.round(Math.min(84,Math.max(0,scrollY*.075)))+'px');
       if(active&&bounds?.width&&bounds?.height){
         const clamp=x=>Math.min(1,Math.max(-1,x));
