@@ -20,3 +20,27 @@
 #cxHistoryResults p{margin:5px 0 0;white-space:pre-wrap;font-size:.9rem}
 #cxHistoryResults mark{background:#ffe39a;color:#241732;border-radius:2px}
 #cxHistoryMore{margin-top:9px}
+#cxHistoryResults .cx-search-jump{display:block;text-align:left;width:100%;min-height:48px;padding:9px 11px;border-color:transparent;background:none;font-weight:400;white-space:normal;overflow-wrap:anywhere}
+#cxHistoryResults li:has(.cx-search-jump){padding:0}
+#cxHistoryResults .cx-search-jump:hover{border-color:#809ed6}
+#cxHistoryResults .cx-search-jump span{display:block}
+#cxHistoryResults .cx-search-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;font-size:.78rem;margin-bottom:5px}
+#cxHistoryResults .cx-search-preview{white-space:pre-wrap}
+#cxHistoryResults .cx-search-go{font-size:.76rem;font-weight:650;margin-top:5px}
+#cxChat.cx-history-mode > :is(.cx-threadwrap,.cx-composer,.cx-reply,.cx-prev,.cx-voice-panel,.cx-foot,#now-playing-share){display:none!important}
+#cxHistoryContext{margin:0 0 12px;padding:12px;border-radius:14px;border:1px solid #a6b6d259;background:#8291b318}
+#cxHistoryContext h3{font-size:1rem;margin:0 0 8px}
+#cxHistoryContext button{min-height:44px;padding:0 12px;border:1px solid #a6b6d259;border-radius:10px;background:#8291b31c;color:inherit;font:inherit;font-size:.8rem;font-weight:650;cursor:pointer}
+#cxHistoryContext button:disabled{opacity:.55;cursor:wait}
+#cxHistoryContext :is(button,ol):focus-visible{outline:2px solid #809ed6;outline-offset:2px}
+.cx-context-nav{display:flex;flex-wrap:wrap;gap:6px}
+#cxContextStatus{margin:8px 0 0;font-size:.82rem}
+#cxContextTimeline{display:flex;flex-direction:column;gap:8px;list-style:none;padding:8px 4px;margin:4px 0 0;max-height:min(49vh,30rem);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#cxContextTimeline:empty{display:none}
+#cxContextTimeline .cx-context-row{width:fit-content;max-width:min(92%,64ch);box-sizing:border-box;padding:8px 12px;border:1px solid #a6b6d23a;border-radius:13px;background:#8291b31c}
+#cxContextTimeline .cx-context-row.is-target{border-color:#91b5f8;box-shadow:inset 0 0 0 1px #91b5f8;background:#6388c84b}
+#cxContextTimeline header{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:.76rem}
+#cxContextTimeline time{opacity:.82}
+#cxContextTimeline p{margin:5px 0 0;white-space:pre-wrap}
+#cxContextTimeline :is(img,audio){display:block;margin-top:6px;max-width:100%}
+#cxContextTimeline img{max-height:180px;width:auto;height:auto;object-fit:contain;border-radius:7px}

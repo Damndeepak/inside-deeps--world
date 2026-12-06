@@ -1401,6 +1401,61 @@ export default {
       }
     }
 
+    // Public timeline window around a search hit (never reads deleted or private archives).
+    if (url.pathname === "/api/chat/context" && request.method === "GET") {
+      const id = url.searchParams.get("id") || "";
+      const direction = url.searchParams.get("direction") || "around";
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(id) || !["around", "older", "newer"].includes(direction)) {
+        return Response.json({ success: false, error: "Invalid message." }, { status: 400, headers: chatHeaders });
+      }
+      try {
+        await ensureChatSchema();
+        await ensureFeatures(env.DB);
+        const anchor = await env.DB.prepare("SELECT created_at FROM messages WHERE id = ?").bind(id).first();
+        if (!anchor) return Response.json({ success: false, error: "That message is no longer available." },
+          { status: 404, headers: chatHeaders });
+        const read = async (op, order, cap) => {
+          const d = await env.DB.prepare(`
+            WITH nearby AS (
+              SELECT id, sender_id, message, created_at FROM messages
+              WHERE (created_at, id) ${op} (?, ?)
+              ORDER BY created_at ${order}, id ${order} LIMIT ?
+            )
+            SELECT m.*, COALESCE(u.username, 'Unknown') AS username,
+              EXISTS (SELECT 1 FROM message_images WHERE message_id=m.id) AS image,
+              EXISTS (SELECT 1 FROM message_audio WHERE message_id=m.id) AS audio
+            FROM nearby m LEFT JOIN users u ON u.id=m.sender_id
+            ORDER BY m.created_at ${order}, m.id ${order}
+          `).bind(anchor.created_at, id, cap).all();
+          return d.results || [];
+        };
+        // message_audio already belongs to the normal public chat feed.
+        let rows, older, newer;
+        if (direction === "around") {
+          const [left, right] = await Promise.all([read("<=", "DESC", 14), read(">", "ASC", 13)]);
+          if (left[0]?.id !== id) return Response.json({ success: false, error: "That message is no longer available." },
+            { status: 404, headers: chatHeaders });
+          rows = left.slice(0, 13).reverse().concat(right.slice(0, 12));
+          older = left.length > 13;
+          newer = right.length > 12;
+        } else {
+          const previous = direction === "older";
+          const page = previous ? await read("<", "DESC", 25) : await read(">", "ASC", 25);
+          rows = page.slice(0, 24);
+          if (previous) rows.reverse();
+          older = previous ? page.length > 24 : true;
+          newer = previous ? true : page.length > 24;
+        }
+        return Response.json({ success: true, older, newer, messages: rows.map(m => ({
+          id: m.id, message: m.message || "", created_at: m.created_at,
+          username: isChatAI(m.sender_id) ? chatAIName(m.sender_id) : m.username,
+          image: Boolean(m.image), audio: Boolean(m.audio)
+        })) }, { headers: chatHeaders });
+      } catch {
+        return Response.json({ success: false, error: "Could not load the chat timeline." }, { status: 500, headers: chatHeaders });
+      }
+    }
+
     // Read-only feed: no writes, no merging. Shows every message in the table.
     if (url.pathname === "/api/chat" && request.method === "GET") {
       try {
