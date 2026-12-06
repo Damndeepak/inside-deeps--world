@@ -1,0 +1,22 @@
+#cxChat .cx-history-search{margin:0 0 12px;min-width:0;color:inherit}
+#cxHistorySearch summary,#cxHistorySearch button{min-height:44px;border:1px solid #a6b6d259;border-radius:12px;background:#8291b31c;color:inherit;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer}
+#cxHistorySearch summary{display:inline-flex;align-items:center;gap:7px;padding:0 14px;list-style:none}
+#cxHistorySearch summary::-webkit-details-marker{display:none}
+#cxHistorySearch[open] summary{border-color:#809ed6}
+#cxHistorySearch form{display:grid;gap:7px;margin-top:12px}
+#cxHistorySearch label{font-size:.82rem;font-weight:650}
+#cxHistorySearch .cx-history-fields{display:flex;gap:8px}
+#cxHistorySearch input{flex:1;min-width:0;width:0;box-sizing:border-box;padding:9px 12px;border:1px solid #a6b6d259;border-radius:12px;background:#8291b31c;color:inherit;font:inherit;font-size:16px}
+#cxHistorySearch input::placeholder{color:inherit;opacity:.65}
+#cxHistorySearch button{padding:0 14px}
+#cxHistorySearch button:disabled{opacity:.65;cursor:wait}
+#cxHistorySearch :is(summary,input,button):focus-visible{outline:2px solid #809ed6;outline-offset:2px}
+#cxHistoryStatus{font-size:.8rem;margin:9px 0}
+#cxHistoryStatus:empty,#cxHistoryResults:empty{display:none}
+#cxHistoryResults{list-style:none;padding:0;margin:0;max-height:min(46vh,34rem);overflow:auto;overflow-wrap:anywhere;display:grid;gap:6px}
+#cxHistoryResults li{min-width:0;padding:10px 12px;border:1px solid #a6b6d233;border-radius:10px;background:#8291b312}
+#cxHistoryResults header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;font-size:.78rem}
+#cxHistoryResults time{opacity:.82}
+#cxHistoryResults p{margin:5px 0 0;white-space:pre-wrap;font-size:.9rem}
+#cxHistoryResults mark{background:#ffe39a;color:#241732;border-radius:2px}
+#cxHistoryMore{margin-top:9px}

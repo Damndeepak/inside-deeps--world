@@ -1368,6 +1368,39 @@ export default {
       }
     }
 
+    // Search the same public, undeleted messages as the Common Room feed.
+    if (url.pathname === "/api/chat/search" && request.method === "GET") {
+      const q = (url.searchParams.get("q") || "").trim();
+      const before = url.searchParams.get("before");
+      const beforeId = url.searchParams.get("before_id");
+      if (!q || q.length > 120 || (before === null) !== (beforeId === null)
+          || (before !== null && (!before || before.length > 40 || !beforeId || beforeId.length > 64))) {
+        return Response.json({ success: false, error: "Enter a search of 1–120 characters." }, { status: 400, headers: chatHeaders });
+      }
+      try {
+        const pageSize = 24;
+        const rows = await env.DB.prepare(`
+          SELECT m.id, m.message, m.created_at, m.sender_id, COALESCE(u.username, 'Unknown') AS username
+          FROM messages m LEFT JOIN users u ON u.id = m.sender_id
+          WHERE instr(lower(m.message), lower(?)) > 0
+            ${before === null ? "" : "AND (m.created_at, m.id) < (?, ?)"}
+          ORDER BY m.created_at DESC, m.id DESC LIMIT ?
+        `).bind(q, ...(before === null ? [] : [before, beforeId]), pageSize + 1).all();
+        const found = rows.results || [];
+        const messages = found.slice(0, pageSize).map(m => ({
+          id: m.id, message: m.message, created_at: m.created_at,
+          username: isChatAI(m.sender_id) ? chatAIName(m.sender_id) : m.username
+        }));
+        const last = messages.at(-1);
+        return Response.json({
+          success: true, messages,
+          next: found.length > pageSize ? { before: last.created_at, before_id: last.id } : null
+        }, { headers: chatHeaders });
+      } catch {
+        return Response.json({ success: false, error: "Could not search chat." }, { status: 500, headers: chatHeaders });
+      }
+    }
+
     // Read-only feed: no writes, no merging. Shows every message in the table.
     if (url.pathname === "/api/chat" && request.method === "GET") {
       try {

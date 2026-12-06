@@ -405,6 +405,7 @@ html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gr
  }
 }
 </style>
+<link rel="stylesheet" href="/chat-history-search.css?v=1">
 </head>
 <body class="daybreak black-chrome" data-world-motion="premium">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><filter id="lg-optics" x="-8%" y="-30%" width="116%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .035" numOctaves="1" seed="8" result="opticalMap"/><feDisplacementMap in="SourceGraphic" in2="opticalMap" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -455,6 +456,16 @@ html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gr
 <div aria-live="polite" class="cx-presence"><span data-online="" id="cxOnline"></span><span id="cxTyping"></span></div>
 <section id="cxAdminOnline" class="cx-admin-online" aria-labelledby="cxAdminOnlineTitle" hidden><h3 id="cxAdminOnlineTitle">Online now · admin only</h3><p>Active in the last minute; updates automatically.</p><ul id="cxAdminOnlineList" aria-live="polite"></ul></section>
 <p class="cx-ai-status" id="cxAiStatus" role="status" aria-live="polite" hidden></p>
+<details id="cxHistorySearch" class="cx-history-search" hidden>
+  <summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg> Search messages</summary>
+  <form id="cxHistoryForm" role="search" aria-label="Search public chat history">
+    <label for="cxHistoryQuery">Search all public chat history</label>
+    <div class="cx-history-fields"><input id="cxHistoryQuery" type="search" maxlength="120" required autocomplete="off" placeholder="Word or phrase"><button type="submit">Search</button></div>
+  </form>
+  <p id="cxHistoryStatus" role="status" aria-live="polite"></p>
+  <ol id="cxHistoryResults" aria-label="Matching messages"></ol>
+  <button id="cxHistoryMore" type="button" hidden>Load older matches</button>
+</details>
 <div class="cx-threadwrap">
 <div aria-live="polite" class="cx-thread" id="cxThread" role="log">
 <button class="cx-more" hidden="" id="cxMore" type="button">load older messages</button>
@@ -632,6 +643,7 @@ html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gr
 <script type="module" src="/deeplist-listeners.js?v=black-chrome-duet-1"></script>
 <script type="module" src="/deeplist-stats.js?v=connection-recovery-1"></script>
 <script type="module" src="/home-chat.js?v=spidey-routes-2"></script>
+<script type="module" src="/chat-history-search.js?v=1"></script>
 <dialog aria-labelledby="ptTitle" class="pt-dialog" id="ptDialog"><div class="pt-dialog-close"><button aria-label="Close dialog" class="close" id="ptClose" type="button">×</button></div><section aria-labelledby="ptTitle" class="world-card pt-section" id="publicThoughts">
 <div class="world-heading"><div><h2 id="ptTitle">Inside Deep’s Mind</h2></div><button class="world-delete" id="ptAdmin" type="button">Admin</button></div>
 
