@@ -406,7 +406,7 @@ html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gr
 }
 </style>
 <link rel="stylesheet" href="/chat-history-search.css?v=2">
-<style id="world-ambient-ribbons-v3">
+<style id="world-ambient-ribbons-v4">
 /* Decorative only: stable at the viewport edges, with two bounded motion layers. */
 html body.daybreak .db-sky .orbitpass-field{display:none!important}
 html body.daybreak .db-sky .world-ribbons{position:absolute;inset:0;overflow:hidden;pointer-events:none;--ribbon-strength:1}
@@ -447,11 +447,41 @@ html body.daybreak .db-sky .world-ribbons{background:
 .world-ribbons .world-ribbon{z-index:1}
 html[data-daybreak-theme=light] body.daybreak .world-ribbons::before,html[data-daybreak-theme=light] body.daybreak .world-ribbons::after{opacity:.38}
 @media(prefers-reduced-motion:reduce){.world-ribbons .world-ribbon-flow{display:none}}
+/* The coloured haze moves inside the space between each line and the edge. */
+.world-ribbons .world-ribbon{width:min(105vw,1640px)}
+.world-gap-current{transform-origin:50% 50%;transform-box:view-box}
+.world-ribbon--ice .world-gap-current{animation:world-gap-tide-a 19s cubic-bezier(.42,0,.38,1) -3s infinite}
+.world-ribbon--orchid .world-gap-current{animation:world-gap-tide-b 27s cubic-bezier(.42,0,.38,1) -7s infinite}
+@keyframes world-gap-tide-a{
+  0%,100%{transform:translate3d(-15%,-7%,0) rotate(-7deg) scale(1.05);opacity:.74}
+  19%{transform:translate3d(-3%,9%,0) rotate(2deg) scale(1.14);opacity:1}
+  37%{transform:translate3d(-9%,14%,0) rotate(-3deg) scale(1.04);opacity:.8}
+  64%{transform:translate3d(18%,-7%,0) rotate(6deg) scale(1.22);opacity:.97}
+  82%{transform:translate3d(4%,2%,0) rotate(1deg) scale(1.14);opacity:.86}
+}
+@keyframes world-gap-tide-b{
+  0%,100%{transform:translate3d(13%,8%,0) rotate(6deg) scale(1.08);opacity:.77}
+  25%{transform:translate3d(-7%,-10%,0) rotate(-3deg) scale(1.22);opacity:1}
+  43%{transform:translate3d(3%,1%,0) rotate(2deg) scale(1.08);opacity:.82}
+  71%{transform:translate3d(-21%,6%,0) rotate(-6deg) scale(1.18);opacity:.98}
+  89%{transform:translate3d(-1%,-5%,0) rotate(2deg) scale(1.13);opacity:.88}
+}
+.world-ribbons .world-bezel-current{position:absolute;inset-block:0;width:clamp(11px,3vw,45px);overflow:hidden;pointer-events:none}
+.world-bezel-current--left{left:0;mask-image:linear-gradient(90deg,#000,transparent)}
+.world-bezel-current--right{right:0;mask-image:linear-gradient(270deg,#000,transparent)}
+.world-bezel-current::before{content:"";position:absolute;inset:-46% 0;opacity:.53;animation:world-bezel-tide 23s ease-in-out -5s infinite}
+.world-bezel-current--left::before{background:linear-gradient(170deg,transparent 15%,#24e1ff 30%,#4163ff99 48%,#9258ffb0 61%,transparent 83%)}
+.world-bezel-current--right::before{background:linear-gradient(8deg,transparent 11%,#ff55c9 29%,#894aff90 52%,#ff9c83be 67%,transparent 88%);animation-duration:31s;animation-delay:-11s;animation-direction:reverse}
+@keyframes world-bezel-tide{0%,100%{transform:translateY(-22%)}27%{transform:translateY(12%)}44%{transform:translateY(3%)}73%{transform:translateY(25%)}}
+html[data-daybreak-theme=light] body.daybreak .world-gap-shape,html[data-daybreak-theme=light] body.daybreak .world-bezel-current{opacity:.57}
+:root.db-paused .world-gap-current,:root.db-paused .world-bezel-current::before,html.page-hidden .world-gap-current,html.page-hidden .world-bezel-current::before{animation-play-state:paused}
+@media(max-width:600px){.world-ribbons .world-ribbon{width:108vw}}
+@media(prefers-reduced-motion:reduce){.world-ribbons .world-gap-current,.world-bezel-current::before{animation:none}}
 </style>
 </head>
 <body class="daybreak black-chrome" data-world-motion="premium">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><filter id="lg-optics" x="-8%" y="-30%" width="116%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .035" numOctaves="1" seed="8" result="opticalMap"/><feDisplacementMap in="SourceGraphic" in2="opticalMap" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
-<div class="db-sky" aria-hidden="true"><div class="world-ribbons" aria-hidden="true"><svg class="world-ribbon world-ribbon--ice" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+<div class="db-sky" aria-hidden="true"><div class="world-ribbons" aria-hidden="true"><i class="world-bezel-current world-bezel-current--left"></i><i class="world-bezel-current world-bezel-current--right"></i><svg class="world-ribbon world-ribbon--ice" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
 <defs>
  <linearGradient id="wr-ice-v1-ink" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#016497" stop-opacity="0.35"/><stop offset="0.2" stop-color="#0879ce" stop-opacity="0.66"/><stop offset="0.39" stop-color="#38dbff" stop-opacity="0.78"/><stop offset="0.61" stop-color="#58c0ed" stop-opacity="0.49"/><stop offset="0.8" stop-color="#946aff" stop-opacity="0.24"/><stop offset="1" stop-color="#946aff" stop-opacity="0"/></linearGradient>
  <filter id="wr-ice-v1-halo" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="24 23"/></filter>
@@ -459,8 +489,16 @@ html[data-daybreak-theme=light] body.daybreak .world-ribbons::before,html[data-d
 <linearGradient id="wr-ice-v1-flow" gradientUnits="userSpaceOnUse" x1="0" x2="425" y1="0" y2="0">
 <stop offset="0" stop-color="#0df4ff" stop-opacity="0"/><stop offset="0.16" stop-color="#0df4ff" stop-opacity="0.25"/><stop offset="0.34" stop-color="#77e9ff" stop-opacity="0.95"/><stop offset="0.49" stop-color="#e8f3ff" stop-opacity="1"/><stop offset="0.64" stop-color="#8585ff" stop-opacity="0.96"/><stop offset="0.82" stop-color="#b05dff" stop-opacity="0.61"/><stop offset="1" stop-color="#b05dff" stop-opacity="0"/>
 <animateTransform attributeName="gradientTransform" type="translate" from="-460 0" to="1100 0" begin="-3s" dur="9s" repeatCount="indefinite"/></linearGradient>
-<linearGradient id="wr-ice-v1-wash"><stop stop-color="#17c9fc" stop-opacity="0"/><stop offset=".18" stop-color="#17c9fc" stop-opacity=".32"/><stop offset=".62" stop-color="#2352cc" stop-opacity=".36"/><stop offset="1" stop-color="#b05dff" stop-opacity="0"/></linearGradient></defs>
+<linearGradient id="wr-ice-v1-wash"><stop stop-color="#17c9fc" stop-opacity="0"/><stop offset=".18" stop-color="#17c9fc" stop-opacity=".32"/><stop offset=".62" stop-color="#2352cc" stop-opacity=".36"/><stop offset="1" stop-color="#b05dff" stop-opacity="0"/></linearGradient><mask id="wr-ice-v1-gapclip" maskUnits="userSpaceOnUse" x="-200" y="-260" width="1400" height="820"><path d="M-76 67 C88 48 158 178 285 157 C380 142 427 67 524 91 C626 116 668 206 791 187 C899 173 972 126 1065 131 L1065 -218 H-76 Z" fill="white" filter="url(#wr-ice-v1-silk)"/></mask>
+<linearGradient id="wr-ice-v1-gapink" gradientUnits="userSpaceOnUse" x1="-150" y1="5" x2="1140" y2="262">
+<stop offset="0" stop-color="#11bbed" stop-opacity="0"/><stop offset="0.12" stop-color="#11bbed" stop-opacity="0.74"/><stop offset="0.27" stop-color="#1bddff" stop-opacity="0.9"/><stop offset="0.44" stop-color="#5870ff" stop-opacity="0.6"/><stop offset="0.62" stop-color="#873fff" stop-opacity="0.82"/><stop offset="0.77" stop-color="#ec66e9" stop-opacity="0.86"/><stop offset="0.9" stop-color="#ff84ac" stop-opacity="0.8"/><stop offset="1" stop-color="#ff84ac" stop-opacity="0"/>
+</linearGradient></defs>
 <path d="M-76 67 C88 48 158 178 285 157 C380 142 427 67 524 91 C626 116 668 206 791 187 C899 173 972 126 1065 131 L1065 -218 H-76 Z" fill="url(#wr-ice-v1-wash)" opacity=".56"/>
+<g class="world-gap-shape" mask="url(#wr-ice-v1-gapclip)" opacity=".76">
+<g class="world-gap-current" fill="url(#wr-ice-v1-gapink)">
+<path d="M-310 -420H1310V700H-310Z" opacity=".48"/>
+<path d="M-270 -20 C-40 -142 161 35 322 -4 S633 -82 800 -12 S1112 44 1280 -18 L1280 108 C1081 177 953 179 815 120 S507 158 329 150 S-40 28 -270 109Z" opacity=".52" filter="url(#wr-ice-v1-halo)"/>
+</g></g>
 <g fill="none" stroke="url(#wr-ice-v1-ink)" stroke-linecap="round">
  <path d="M-76 43 C84 34 131 166 278 163 C369 160 414 70 524 86 C628 101 675 191 795 180 C916 169 962 111 1065 133" stroke-width="138" opacity=".8" filter="url(#wr-ice-v1-halo)"/>
  <path d="M-76 43 C84 34 131 166 278 163 C369 160 414 70 524 86 C628 101 675 191 795 180 C916 169 962 111 1065 133" stroke-width="49" opacity=".73" filter="url(#wr-ice-v1-silk)"/>
@@ -479,8 +517,16 @@ html[data-daybreak-theme=light] body.daybreak .world-ribbons::before,html[data-d
 <linearGradient id="wr-orchid-v1-flow" gradientUnits="userSpaceOnUse" x1="0" x2="425" y1="0" y2="0">
 <stop offset="0" stop-color="#5249ff" stop-opacity="0"/><stop offset="0.16" stop-color="#5249ff" stop-opacity="0.25"/><stop offset="0.34" stop-color="#a552ff" stop-opacity="0.95"/><stop offset="0.49" stop-color="#fff0ff" stop-opacity="1"/><stop offset="0.64" stop-color="#fd50e5" stop-opacity="0.96"/><stop offset="0.82" stop-color="#ffae78" stop-opacity="0.61"/><stop offset="1" stop-color="#ffae78" stop-opacity="0"/>
 <animateTransform attributeName="gradientTransform" type="translate" from="1100 0" to="-460 0" begin="-7s" dur="11.5s" repeatCount="indefinite"/></linearGradient>
-<linearGradient id="wr-orchid-v1-wash"><stop stop-color="#9947f4" stop-opacity="0"/><stop offset=".27" stop-color="#9947f4" stop-opacity=".22"/><stop offset=".64" stop-color="#f75db9" stop-opacity=".36"/><stop offset=".88" stop-color="#ffae78" stop-opacity=".24"/><stop offset="1" stop-color="#ffae78" stop-opacity="0"/></linearGradient></defs>
+<linearGradient id="wr-orchid-v1-wash"><stop stop-color="#9947f4" stop-opacity="0"/><stop offset=".27" stop-color="#9947f4" stop-opacity=".22"/><stop offset=".64" stop-color="#f75db9" stop-opacity=".36"/><stop offset=".88" stop-color="#ffae78" stop-opacity=".24"/><stop offset="1" stop-color="#ffae78" stop-opacity="0"/></linearGradient><mask id="wr-orchid-v1-gapclip" maskUnits="userSpaceOnUse" x="-200" y="-260" width="1400" height="820"><path d="M-55 207 C96 250 182 221 269 198 C362 177 443 250 543 218 C647 185 683 82 776 104 C871 125 911 214 1055 219 L1055 518 H-55 Z" fill="white" filter="url(#wr-orchid-v1-silk)"/></mask>
+<linearGradient id="wr-orchid-v1-gapink" gradientUnits="userSpaceOnUse" x1="-150" y1="5" x2="1140" y2="64">
+<stop offset="0" stop-color="#3359e4" stop-opacity="0"/><stop offset="0.12" stop-color="#3359e4" stop-opacity="0.74"/><stop offset="0.27" stop-color="#6650ff" stop-opacity="0.9"/><stop offset="0.44" stop-color="#a946f8" stop-opacity="0.6"/><stop offset="0.62" stop-color="#ff4eb9" stop-opacity="0.82"/><stop offset="0.77" stop-color="#fc846c" stop-opacity="0.86"/><stop offset="0.9" stop-color="#ffbc86" stop-opacity="0.8"/><stop offset="1" stop-color="#ffbc86" stop-opacity="0"/>
+</linearGradient></defs>
 <path d="M-55 207 C96 250 182 221 269 198 C362 177 443 250 543 218 C647 185 683 82 776 104 C871 125 911 214 1055 219 L1055 518 H-55 Z" fill="url(#wr-orchid-v1-wash)" opacity=".56"/>
+<g class="world-gap-shape" mask="url(#wr-orchid-v1-gapclip)" opacity=".76">
+<g class="world-gap-current" fill="url(#wr-orchid-v1-gapink)">
+<path d="M-310 -420H1310V700H-310Z" opacity=".48"/>
+<path d="M-270 -20 C-40 -142 161 35 322 -4 S633 -82 800 -12 S1112 44 1280 -18 L1280 108 C1081 177 953 179 815 120 S507 158 329 150 S-40 28 -270 109Z" transform="translate(0 366) scale(1 -1)" opacity=".52" filter="url(#wr-orchid-v1-halo)"/>
+</g></g>
 <g fill="none" stroke="url(#wr-orchid-v1-ink)" stroke-linecap="round">
  <path d="M-55 188 C75 237 176 224 268 192 C359 160 429 240 537 217 C643 195 667 82 776 94 C886 106 908 212 1055 211" stroke-width="138" opacity=".85" filter="url(#wr-orchid-v1-halo)"/>
  <path d="M-55 188 C75 237 176 224 268 192 C359 160 429 240 537 217 C643 195 667 82 776 94 C886 106 908 212 1055 211" stroke-width="49" opacity=".73" filter="url(#wr-orchid-v1-silk)"/>
