@@ -406,10 +406,63 @@ html[data-daybreak-theme] body.daybreak .corner-card::after{background:linear-gr
 }
 </style>
 <link rel="stylesheet" href="/chat-history-search.css?v=2">
+<style id="world-ambient-ribbons-v1">
+/* Decorative only: stable at the viewport edges, with two bounded motion layers. */
+html body.daybreak .db-sky .orbitpass-field{display:none!important}
+html body.daybreak .db-sky .world-ribbons{position:absolute;inset:0;overflow:hidden;pointer-events:none;--ribbon-strength:.88}
+.world-ribbons .world-ribbon{position:absolute;display:block;width:min(91vw,1050px);height:clamp(140px,27vw,300px);pointer-events:none;opacity:var(--ribbon-strength)}
+.world-ribbon--ice{top:-35px;left:-5vw;transform-origin:18% 24%;animation:world-ribbon-ice 24s ease-in-out -5s infinite}
+.world-ribbon--orchid{bottom:-38px;right:-6vw;transform-origin:79% 76%;animation:world-ribbon-orchid 31s ease-in-out -12s infinite}
+@keyframes world-ribbon-ice{
+  0%,100%{transform:translate3d(-1%,0,0) rotate(-2deg) scale(1);opacity:calc(var(--ribbon-strength)*.81)}
+  32%{transform:translate3d(2%,7%,0) rotate(2deg) scale(1.05);opacity:var(--ribbon-strength)}
+  66%{transform:translate3d(-3%,3%,0) rotate(-4deg) scale(.97);opacity:calc(var(--ribbon-strength)*.78)}
+}
+@keyframes world-ribbon-orchid{
+  0%,100%{transform:translate3d(2%,1%,0) rotate(2deg) scale(1);opacity:calc(var(--ribbon-strength)*.88)}
+  49%{transform:translate3d(-3%,-7%,0) rotate(-2deg) scale(1.07);opacity:var(--ribbon-strength)}
+  78%{transform:translate3d(-1%,-2%,0) rotate(3deg) scale(.99);opacity:calc(var(--ribbon-strength)*.74)}
+}
+@media(max-width:600px){
+  html body.daybreak .db-sky .world-ribbons{--ribbon-strength:.76}
+  .world-ribbons .world-ribbon{width:108vw;height:clamp(132px,35vw,180px)}
+  .world-ribbon--ice{top:-15px;left:-7vw}
+  .world-ribbon--orchid{bottom:-22px;right:-9vw}
+}
+html[data-daybreak-theme=light] body.daybreak .db-sky .world-ribbons{--ribbon-strength:.58}
+:root.db-paused .world-ribbons .world-ribbon,html.page-hidden .world-ribbons .world-ribbon{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .world-ribbons .world-ribbon{animation:none}
+}
+</style>
 </head>
 <body class="daybreak black-chrome" data-world-motion="premium">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><filter id="lg-optics" x="-8%" y="-30%" width="116%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .035" numOctaves="1" seed="8" result="opticalMap"/><feDisplacementMap in="SourceGraphic" in2="opticalMap" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
-<div class="db-sky" aria-hidden="true"><div class="db-drift"><i></i><i></i><i></i><i></i></div><div class="orbitpass-field"><i></i><i></i></div></div>
+<div class="db-sky" aria-hidden="true"><div class="world-ribbons" aria-hidden="true"><svg class="world-ribbon world-ribbon--ice" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+<defs>
+ <linearGradient id="wr-ice-v1-ink" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#016497" stop-opacity="0.35"/><stop offset="0.2" stop-color="#0879ce" stop-opacity="0.66"/><stop offset="0.39" stop-color="#38dbff" stop-opacity="0.78"/><stop offset="0.61" stop-color="#58c0ed" stop-opacity="0.49"/><stop offset="0.8" stop-color="#946aff" stop-opacity="0.24"/><stop offset="1" stop-color="#946aff" stop-opacity="0"/></linearGradient>
+ <filter id="wr-ice-v1-halo" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="24 23"/></filter>
+ <filter id="wr-ice-v1-silk" x="-10%" y="-35%" width="120%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7 6"/></filter>
+</defs>
+<g fill="none" stroke="url(#wr-ice-v1-ink)" stroke-linecap="round">
+ <path d="M-76 43 C84 34 131 166 278 163 C369 160 414 70 524 86 C628 101 675 191 795 180 C916 169 962 111 1065 133" stroke-width="110" opacity=".8" filter="url(#wr-ice-v1-halo)"/>
+ <path d="M-76 43 C84 34 131 166 278 163 C369 160 414 70 524 86 C628 101 675 191 795 180 C916 169 962 111 1065 133" stroke-width="37" opacity=".48" filter="url(#wr-ice-v1-silk)"/>
+ <path d="M-76 67 C88 48 158 178 285 157 C380 142 427 67 524 91 C626 116 668 206 791 187 C899 173 972 126 1065 131" stroke-width="11" opacity=".42" filter="url(#wr-ice-v1-silk)"/>
+ <path d="M-76 67 C88 48 158 178 285 157 C380 142 427 67 524 91 C626 116 668 206 791 187 C899 173 972 126 1065 131" stroke-width="2.6" opacity=".29"/>
+</g>
+</svg><svg class="world-ribbon world-ribbon--orchid" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+<defs>
+ <linearGradient id="wr-orchid-v1-ink" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5440d7" stop-opacity="0"/><stop offset="0.22" stop-color="#5440d7" stop-opacity="0.24"/><stop offset="0.49" stop-color="#7d4aec" stop-opacity="0.62"/><stop offset="0.68" stop-color="#ac71ff" stop-opacity="0.77"/><stop offset="0.86" stop-color="#ef6cbd" stop-opacity="0.73"/><stop offset="1" stop-color="#ae449e" stop-opacity="0.32"/></linearGradient>
+ <filter id="wr-orchid-v1-halo" x="-12%" y="-45%" width="124%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="24 23"/></filter>
+ <filter id="wr-orchid-v1-silk" x="-10%" y="-35%" width="120%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7 6"/></filter>
+</defs>
+<g fill="none" stroke="url(#wr-orchid-v1-ink)" stroke-linecap="round">
+ <path d="M-55 188 C75 237 176 224 268 192 C359 160 429 240 537 217 C643 195 667 82 776 94 C886 106 908 212 1055 211" stroke-width="110" opacity=".85" filter="url(#wr-orchid-v1-halo)"/>
+ <path d="M-55 188 C75 237 176 224 268 192 C359 160 429 240 537 217 C643 195 667 82 776 94 C886 106 908 212 1055 211" stroke-width="37" opacity=".48" filter="url(#wr-orchid-v1-silk)"/>
+ <path d="M-55 207 C96 250 182 221 269 198 C362 177 443 250 543 218 C647 185 683 82 776 104 C871 125 911 214 1055 219" stroke-width="11" opacity=".42" filter="url(#wr-orchid-v1-silk)"/>
+ <path d="M-55 207 C96 250 182 221 269 198 C362 177 443 250 543 218 C647 185 683 82 776 104 C871 125 911 214 1055 219" stroke-width="2.6" opacity=".29"/>
+</g>
+</svg></div><div class="orbitpass-field"><i></i><i></i></div></div>
 <i class="db-edge db-edge-a" aria-hidden="true"><span class="orbitpass-spark"></span></i><i class="db-edge db-edge-b" aria-hidden="true"><span class="orbitpass-spark"></span></i>
 <div class="geometric-background" aria-hidden="true"></div><canvas class="holiday-snow" aria-hidden="true"></canvas><noscript><style>.player-skeleton{display:none}.lfm{min-height:180px}</style></noscript><a class="skip-link" href="#mainContent">Skip to content</a>
 <div aria-hidden="true" class="scroll-progress"><span id="scrollProgress"></span></div>
