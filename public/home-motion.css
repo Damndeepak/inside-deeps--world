@@ -78,3 +78,66 @@ body:after{display:none}
 @media(max-width:899px){.collection-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:3px 2px 12px;overscroll-behavior-x:contain}.collection-rail>.media-entry{flex:0 0 87%;scroll-snap-align:start}.corner-card{min-height:175px;padding:20px}.activity-grid{grid-template-columns:1fr;gap:28px}.public-memory{flex-basis:min(76vw,340px)}.public-memory img{height:250px}.memory-film-stage{padding-top:12px}.public-moments,.public-media-feature{margin-top:80px}.public-moments .world-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}.public-moments .deep-kicker{font-size:8px;margin-bottom:12px}.thoughts-entry .media-entry-card{padding:18px}.deep-footer{margin-top:52px}}
 @media(max-width:400px){.public-memory img{height:220px}.public-memory figcaption{font-size:11px}.rail-hint{max-width:21ch}.world-heading{flex-wrap:wrap}.thoughts-entry .media-entry-card{gap:12px}.media-sub{line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.cx-in{animation:none!important}.public-memory img,.world-link,.text-link,.thoughts-entry .media-entry-card,.rail-controls button{transition:none!important}.public-memory a:hover img{transform:none}.world-link:hover,.text-link:hover{translate:none}.public-memory-grid,#deeplistListeners,.collection-rail{scroll-snap-type:none}}
+
+/* Animate actual message, track and lyric changes, never page scroll. */
+@media (prefers-reduced-motion:no-preference) {
+  #cxList > .cx-row.cx-in {
+    --entry-side:-7px;
+    animation:deep-message-arrive .36s cubic-bezier(.19,.8,.23,1);
+  }
+  #cxList > .cx-row.mine.cx-in { --entry-side:7px }
+  @keyframes deep-message-arrive {
+    from { opacity:.32; transform:translate3d(var(--entry-side),10px,0) }
+    70% { opacity:1; transform:translate3d(0,-1px,0) }
+    to { transform:none }
+  }
+
+  /* The live player replaces these nodes only when the track changes. */
+  #lfmBody .lfm-card .lfm-cover img {
+    animation:deep-sleeve .64s cubic-bezier(.18,.82,.17,1);
+  }
+  #lfmBody .lfm-card .lfm-title,
+  #lfmBody .lfm-card .lfm-artist {
+    animation:deep-track .46s cubic-bezier(.2,.87,.15,1) backwards;
+  }
+  #lfmBody .lfm-card .lfm-artist { animation-delay:55ms }
+  @keyframes deep-sleeve {
+    from { opacity:.42; transform:scale(1.17) rotate(-5deg) }
+    to { opacity:1; transform:none }
+  }
+  @keyframes deep-track {
+    from { opacity:.32; transform:translate3d(0,.34em,0) }
+    to { opacity:1; transform:none }
+  }
+
+  /* One layer per lyric line. Keep the original timing and letter highlights. */
+  #music .uf-smooth-sync:not(.uf-wordstorm) .uf-current.uf-line-enter {
+    animation:deep-lyric .38s cubic-bezier(.19,.77,.24,1);
+  }
+  @keyframes deep-lyric {
+    0% { opacity:.54; transform:perspective(560px) translate3d(0,.4em,-12px) rotateX(-14deg) }
+    74% { opacity:1; transform:perspective(560px) translate3d(0,-.025em,0) rotateX(1deg) }
+    100% { transform:none }
+  }
+}
+
+/* Fixed aperture for the moving reflection. The outer glow stays unclipped. */
+.db-disc > .db-glint-window {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  clip-path:ellipse(50% 50% at 50% 50%);
+}
+
+/* The existing duplicate text is a light mask. Keep it registered with World. */
+@media (min-width:701px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html body.daybreak .db-hero h1 .db-world .db-title-shine {
+    animation-name:deep-lit-type;
+  }
+  @keyframes deep-lit-type {
+    0%,64% { opacity:0; transform:none; clip-path:polygon(-30% 0,-10% 0,-24% 100%,-44% 100%) }
+    74% { opacity:.42; transform:none }
+    84%,100% { opacity:0; transform:none; clip-path:polygon(126% 0,146% 0,132% 100%,112% 100%) }
+  }
+}
