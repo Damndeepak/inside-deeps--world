@@ -71,6 +71,24 @@ export async function handleDeeplist(request, env, isAdmin) {
     if (new URL(request.url).searchParams.get('lyricsVersion') === state.lyricsVersion) delete state.lines;
     return answer({ connected: true, state: publicState(state), receivedAt: row.updated_at, serverNow: now });
   }
+  // Previous only needs visitor and repeat storage, not identity or control setup.
+  if (path === '/api/deeplist/previous' || path === '/api/deeplist/previous-sharing') {
+    try {
+      return await handleVisitorDeeplist(request, env, {hash,validateState,publicState,listeningSession})
+        ?? reply({error:'method_not_allowed'},405);
+    } catch (error) {
+      console.error('Deeplist Previous storage failed', error);
+      return reply({error:'previous_storage_unavailable'},503);
+    }
+  }
+  if (['/api/deeplist/history', '/api/deeplist/on-repeat'].includes(path) && request.method === 'GET' && !new URL(request.url).searchParams.has('user')) {
+    await schema(env.DB);
+    const repeat = path.endsWith('on-repeat');
+    const rows = repeat
+      ? await env.DB.prepare('SELECT track_id, MAX(name) AS name, MAX(artist) AS artist, MAX(played_at) AS played_at, COUNT(*) AS plays FROM deeplist_plays WHERE played_at >= ? GROUP BY track_id ORDER BY plays DESC, played_at DESC LIMIT 15').bind(Math.floor(Date.now()/1000)-7*86400).all()
+      : await env.DB.prepare('SELECT track_id, name, artist, played_at FROM deeplist_plays ORDER BY played_at DESC, session_id DESC LIMIT 10').all();
+    return reply({ success: true, configured: true, source: 'deeplist', period: repeat ? '7day' : null, tracks: rows.results.map(historyTrack) });
+  }
   await Promise.all([schema(env.DB), ensureIdentitySchema(env.DB),
     path === '/api/deeplist/stats' || (path === '/api/deeplist/state' && request.method === 'POST') ? listeningSchema(env.DB) : Promise.resolve()]);
   const adminResponse = await handlePlayerAdmin(request, env, isAdmin);
@@ -79,13 +97,6 @@ export async function handleDeeplist(request, env, isAdmin) {
   if (connectResponse) return connectResponse;
   const visitorResponse = await handleVisitorDeeplist(request, env, {hash, validateState, publicState, listeningSession});
   if (visitorResponse) return visitorResponse;
-  if (['/api/deeplist/history', '/api/deeplist/on-repeat'].includes(path) && request.method === 'GET') {
-    const repeat = path.endsWith('on-repeat');
-    const rows = repeat
-      ? await env.DB.prepare('SELECT track_id, MAX(name) AS name, MAX(artist) AS artist, MAX(played_at) AS played_at, COUNT(*) AS plays FROM deeplist_plays WHERE played_at >= ? GROUP BY track_id ORDER BY plays DESC, played_at DESC LIMIT 15').bind(Math.floor(Date.now()/1000)-7*86400).all()
-      : await env.DB.prepare('SELECT track_id, name, artist, played_at FROM deeplist_plays ORDER BY played_at DESC, session_id DESC LIMIT 10').all();
-    return reply({ success: true, configured: true, source: 'deeplist', period: repeat ? '7day' : null, tracks: rows.results.map(historyTrack) });
-  }
   if (path === '/api/deeplist/pair' && request.method === 'POST') {
     if (!await isAdmin(request)) return reply({ error: 'admin_required' }, 403);
     const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
