@@ -279,3 +279,38 @@ assert.equal((await adminCall(target,'DELETE',undefined,adminHeaders)).status,40
 console.log('PASS: admin authentication, CSRF, owner/visitor rename persistence across directory/state/rankings, validation, token privacy, deletion and app revocation');
 
 }
+
+// Public chronological history needs its own affirmative grant. No backfill.
+const historyMe=await call(request('/api/deeplist/me','GET',undefined,browserHeaders));
+const historyUser=await historyMe.json();
+const historyCookie=historyMe.headers.get('Set-Cookie').split(';')[0];
+const pref={Cookie:historyCookie,'X-Deeplist-Action':'previous-sharing'};
+const toggle=(enabled,headers=pref)=>call(request('/api/deeplist/previous-sharing','POST',{enabled},headers));
+const previous=async()=> (await call(request('/api/deeplist/previous?user='+historyUser.channel))).json();
+await call(request('/api/deeplist/pair?scope=visitor','POST',undefined,{Cookie:historyCookie,'X-Deeplist-Action':'pair'}));
+assert.equal((await toggle(true)).status,409,'Existing On Repeat recording is required');
+assert.equal((await toggle(true,{...pref,Origin:'https://not-example.com'})).status,403);
+assert.equal((await toggle(true,{'X-Deeplist-Action':'previous-sharing'})).status,401);
+await call(request('/api/deeplist/on-repeat-sharing','POST',{enabled:true},{Cookie:historyCookie,'X-Deeplist-Action':'on-repeat-sharing'}));
+const before=Math.floor(Date.now()/1000)-60;
+const insert=db.sqlite.prepare('INSERT INTO deeplist_visitor_plays(channel_id,session_id,track_id,name,artist,played_at) VALUES(?,?,?,?,?,?)');
+insert.run(historyUser.channel,'before',track.id,'Before public opt-in','Artist',before);
+assert.deepEqual(await previous(),{sharing:false,tracks:[]});
+await toggle(true);
+assert.deepEqual(await previous(),{sharing:true,tracks:[]});
+const start=Date.now();
+Date.now=()=>start+3000;
+try{
+ const after=Math.floor(Date.now()/1000)-1;
+ insert.run(historyUser.channel,'after',track.id,'After public opt-in','Artist',after);
+ insert.run(historyUser.channel,'expired',track.id,'Expired','Artist',after-8*86400);
+ assert.deepEqual(await previous(),{sharing:true,tracks:[{name:'After public opt-in',artist:'Artist',played_at:after}]});
+ assert.equal((await toggle(false)).status,200);
+ assert.deepEqual(await previous(),{sharing:false,tracks:[]});
+ await toggle(true);
+ assert.deepEqual(await previous(),{sharing:true,tracks:[]},'Re-enabling cannot expose previous public rows');
+ await call(request('/api/deeplist/on-repeat-sharing','POST',{enabled:false},{Cookie:historyCookie,'X-Deeplist-Action':'on-repeat-sharing'}));
+ assert.deepEqual(await previous(),{sharing:false,tracks:[]});
+ assert.equal(db.sqlite.prepare('SELECT count(*) AS n FROM deeplist_visitor_plays WHERE channel_id=?').get(historyUser.channel).n,0);
+}finally{Date.now=oldNow;}
+console.log('PASS: Previous is separate opt-in, cookie/origin protected, no backfill, expiry and immediate revocation');

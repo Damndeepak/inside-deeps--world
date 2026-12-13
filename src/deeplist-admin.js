@@ -1,3 +1,4 @@
+import {repeatSchema,clearRepeat} from './deeplist-repeat.js';
 import {ensureRoyalBadges} from './royal-badges.js';
 import {visitorSchema, browserRequest} from './deeplist-visitors.js';
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
@@ -34,7 +35,9 @@ export async function handlePlayerAdmin(request,env,isAdmin){
  if(request.method==='DELETE'){
   if(channel==='owner')return reply({error:'The main player can be renamed or disconnected, but cannot be deleted.'},409);
   // Revoke and remove the channel atomically. In-flight heartbeats cannot recreate it.
+  await repeatSchema(env.DB);
   await env.DB.batch([
+   ...clearRepeat(env.DB,channel),
    env.DB.prepare('DELETE FROM deeplist_visitors WHERE channel_id=?').bind(channel),
    ...['deeplist_player_names','deeplist_visitor_names','deeplist_identity_links','deeplist_connection_totals','deeplist_badges'].map(table=>env.DB.prepare(`DELETE FROM ${table} WHERE channel_id=?`).bind(channel))
   ]);

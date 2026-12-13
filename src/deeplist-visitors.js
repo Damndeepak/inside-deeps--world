@@ -1,5 +1,5 @@
 import {ensureRoyalBadges} from './royal-badges.js';
-import {repeatSchema,clearRepeat,changeRepeatSharing,recordPublicPlay,publicVisitorRepeat} from './deeplist-repeat.js';
+import {repeatSchema,clearRepeat,changeRepeatSharing,recordPublicPlay,publicVisitorRepeat,previousSharing,setPreviousSharing,publicVisitorPrevious} from './deeplist-repeat.js';
 import {linkChatIdentity} from './chat-identity.js';
 import { listeningWrites, publicListeningStats, monthKey } from './deeplist-stats.js';
 const ready = new WeakMap();
@@ -32,9 +32,21 @@ async function readState(request, validate) {
 export async function handleVisitorDeeplist(request, env, {hash,validateState,publicState,listeningSession}) {
  const url=new URL(request.url),path=url.pathname,method=request.method,visitorScope=url.searchParams.get('scope')==='visitor';
  const addressed=url.searchParams.has('user');
- const relevant=path==='/api/deeplist/on-repeat-sharing'||path==='/api/deeplist/stats'||path==='/api/deeplist/name'||path==='/api/deeplist/me'||path==='/api/deeplist/listeners'||(path==='/api/deeplist/pair'&&visitorScope)||(path==='/api/deeplist/state'&&(method==='POST'||addressed))||(addressed&&['/api/deeplist/history','/api/deeplist/on-repeat'].includes(path));
+ const relevant=path==='/api/deeplist/previous-sharing'||path==='/api/deeplist/on-repeat-sharing'||path==='/api/deeplist/stats'||path==='/api/deeplist/name'||path==='/api/deeplist/me'||path==='/api/deeplist/listeners'||(path==='/api/deeplist/pair'&&visitorScope)||(path==='/api/deeplist/state'&&(method==='POST'||addressed))||(addressed&&['/api/deeplist/history','/api/deeplist/on-repeat','/api/deeplist/previous'].includes(path));
  if(!relevant)return null;
  await visitorSchema(env.DB);
+ if(path==='/api/deeplist/previous-sharing'&&['GET','POST'].includes(method)){
+  if(!browserRequest(request,'previous-sharing'))return reply({error:'same_site_session_required'},403);
+  const visitor=await currentVisitor(request,env.DB,hash);
+  if(!visitor?.token_hash)return method==='GET'?reply({paired:false,repeat:false,sharing:false}):reply({error:'pairing_required'},401);
+  await repeatSchema(env.DB);
+  if(method==='GET')return reply(await previousSharing(env.DB,visitor));
+  const data=await readState(request,x=>typeof x?.enabled==='boolean'?x:null);
+  if(!data)return reply({error:'invalid_preference'},400);
+  const status=await setPreviousSharing(env.DB,visitor,data.enabled,Date.now());
+  if(!status.paired)return reply({error:'pairing_required'},401);
+  return data.enabled&&!status.sharing?reply({error:'on_repeat_required'},409):reply(status);
+ }
  if(path==='/api/deeplist/on-repeat-sharing'&&['GET','POST'].includes(method)){
   if(!browserRequest(request,'on-repeat-sharing'))return reply({error:'same_site_session_required'},403);
   const visitor=await currentVisitor(request,env.DB,hash);
@@ -129,6 +141,10 @@ export async function handleVisitorDeeplist(request, env, {hash,validateState,pu
  }
  if(addressed&&method==='GET') {
   const channel=url.searchParams.get('user');if(!uuid(channel))return reply({error:'invalid_channel'},400);
+  if(path==='/api/deeplist/previous'){
+   await repeatSchema(env.DB);
+   return reply(await publicVisitorPrevious(env.DB,channel,Date.now()));
+  }
   if(path==='/api/deeplist/on-repeat'){
    await repeatSchema(env.DB);
    return reply(await publicVisitorRepeat(env.DB,channel,Date.now()));
